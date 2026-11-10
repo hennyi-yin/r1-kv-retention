@@ -1,6 +1,6 @@
 # R1 Task Packages and Milestones
 
-**Course deadline: December 16, 2026. Internal freeze: December 10, 2026.** December 11–15 is reserved for final checks and submission fixes. The three task packages are open for team members to claim.
+**Course deadline: Wednesday, December 16, 2026.** Internal milestones and weekly summaries are due on Tuesdays. Freeze the report and code on **Tuesday, December 8**; December 9–15 is reserved for final checks and submission fixes. The three task packages are open for team members to claim.
 
 ## Research objective
 
@@ -54,24 +54,23 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 | Milestone | Team deadline | Package deliverables | Completion criteria |
 |---|---|---|---|
-| **M1 · Agree on the protocol and interfaces** | **Nov 13** | T1 defines shared episode, schedule, and log interfaces. T2 specifies training settings, seeds, and diagnostics. T3 proposes tasks, splits, and baselines. | A short protocol specifies the research question, primary metrics, resource constraints, data splits, and tuning rules. Pilot cases are excluded from the final test set. |
-| **M2 · Run an end-to-end pilot** | **Nov 20** | T1 implements schedules, correctness checks, and a small launcher. T2 validates one short training job per setting. T3 validates baselines, scoring, and a small natural-text evaluation. | One shared run produces auditable outputs for a comparison table. Eviction timing, capacity, positions, and irreversible deletion checks pass. Full cache confirms task answerability. Freeze sample sizes, configurations, and test splits based on pilot runtime. |
-| **M3 · Complete the main experiments** | **Dec 2** | T1 coordinates the GPU matrix and delivers a run manifest and resource measurements. T2 verifies the nine training outputs. T3 validates matched comparisons and builds the main accuracy table. | Nine main training runs are complete. Evaluation covers unseen schedules, paired early/late drops, and at least one natural-text task. Record accuracy, resident KV bytes, peak GPU memory, and controller overhead on matched inputs and schedules. |
-| **M4 · Finish the report draft** | **Dec 7** | T1 documents reproduction commands and delivers the system-cost table or plot. T2 summarizes training and seed analysis, including the planned ablation if it fits the budget. T3 produces paired uncertainty estimates and failure examples. | The main table can be regenerated from saved outputs. The draft distinguishes variation across test cases from variation across training seeds and documents model, data, and code versions. |
-| **M5 · Freeze the report and code** | **Dec 10** | Cross-review the code, methods, results, figures, and contribution statements. | The report meets the course format, key numbers are traceable, and reproduction commands work. No new experiments are scheduled after the freeze. |
+| **M1 · Agree on the protocol and interfaces** | **Tue, Nov 17** | T1 defines shared episode, schedule, and log interfaces. T2 specifies training settings, seeds, and diagnostics. T3 proposes tasks, splits, and baselines. | A short protocol specifies the research question, primary metrics, resource constraints, data splits, and tuning rules. Pilot cases are excluded from the final test set. |
+| **M2 · Run an end-to-end pilot** | **Tue, Nov 24** | T1 implements schedules, correctness checks, and a small launcher. T2 validates one short training job per setting. T3 validates baselines, scoring, and a small natural-text evaluation. | One shared run produces auditable outputs for a comparison table. Eviction timing, capacity, positions, and irreversible deletion checks pass. Full cache confirms task answerability. Freeze sample sizes, configurations, and test splits based on pilot runtime. |
+| **M3 · Complete the main experiments** | **Tue, Dec 1** | T1 coordinates the GPU matrix and delivers a run manifest and resource measurements. T2 verifies the nine training outputs. T3 validates matched comparisons and builds the main accuracy table. | Nine main training runs are complete. Evaluation covers unseen schedules, paired early/late drops, and at least one natural-text task. Record accuracy, resident KV bytes, peak GPU memory, and controller overhead on matched inputs and schedules. |
+| **M4 · Review and freeze the report and code** | **Tue, Dec 8** | T1 delivers the system-cost table and reproduction commands. T2 summarizes training, seed variation, and any completed ablation. T3 delivers paired uncertainty estimates and failure examples. The team reviews and freezes the report and code. | The main table can be regenerated from saved outputs. The report distinguishes variation across cases from variation across training seeds, documents model and data versions, and meets the course format. |
+| **M5 · Verify the submission package** | **Tue, Dec 15** | Confirm that the frozen report, repository reference, and contribution statements are ready to submit. | All required files open, the repository link works, and the package is ready before the course deadline on Dec 16. No new experiments are due. |
 
 ## Weekly plan
 
-| Week | Target by the weekly check-in | Buffer |
+| Week | Target by Tuesday's check-in | Buffer |
 |---|---|---|
-| **Nov 10–15** | Agree on the protocol and interfaces by Nov 13. Record open decisions about data, budgets, and baselines. | **Nov 14–15:** No new deliverables; resolve handoff questions if needed. |
-| **Nov 16–22** | Complete one end-to-end pilot per training setting by Nov 20. Check natural-text answerability and estimate runtime for the full run. | **Nov 21–22:** Reserve for integration fixes or a pilot rerun. |
-| **Nov 23–29** | Start the main training queue and run shared baselines. Draft methods and set up results tables while jobs run. | **Nov 26–29:** No additional deliverables; queued runs can continue and the window can absorb delays. |
-| **Nov 30–Dec 6** | Finish the main runs and evaluations by Dec 2. Record the first complete comparison and any missing results. | **Dec 3–6:** Reserve for failed jobs and reproduction checks. Do not add new experiment conditions. |
-| **Dec 7–13** | Finish the draft on Dec 7, review it, and freeze the report and code on Dec 10. | **Dec 11–13:** No planned research tasks; reserve for critical fixes. |
-| **Dec 14–16** | Verify the submission package and submit by **Dec 16**. | **Dec 14–15:** Reserved for packaging, format, or submission issues. |
+| **Nov 11–17** | Agree on the protocol and interfaces. Record decisions about data, budgets, and baselines. | **Nov 15–16:** No new deliverables; resolve handoff questions if needed. |
+| **Nov 18–24** | Complete one end-to-end pilot per training setting. Check natural-text answerability and estimate runtime for the full run. Prepare the main run configurations while the pilots run. | **Nov 22–23:** Reserve for integration fixes or pilot reruns. |
+| **Nov 25–Dec 1** | Run the main training and evaluation jobs. Draft methods while jobs run. Record the first complete comparison and flag missing results. | **Nov 29–30:** No new configurations; reserve GPU time for queued jobs and retries. |
+| **Dec 2–8** | Finish analysis and cross-review the report. Freeze code and report on Dec 8. | **Dec 2–4:** Reserve GPU time for failed jobs and reproduction checks only; writing can proceed in parallel. |
+| **Dec 9–15** | Verify the submission package by Dec 15. | **Dec 9–15:** Protected buffer for critical fixes and submission checks. No new research tasks. |
 
-Record actual progress in [Weekly Summaries](WEEKLY_SUMMARIES.md) at each weekly check-in. If a milestone slips, carry forward the blocked item and drop optional experiments before using the final submission buffer.
+Record actual progress in [Weekly Summaries](WEEKLY_SUMMARIES.md) every Tuesday. If a milestone slips, carry forward the blocked item and drop optional experiments before using the final submission buffer. The formal submission is due on **Wednesday, Dec 16**.
 
 ## Experiment scope
 
