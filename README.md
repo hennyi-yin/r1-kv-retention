@@ -33,6 +33,8 @@ These commands train a new policy using the stricter timing, under which evictio
 
 ## Next experiments
 
+See [task packages and milestones](docs/MILESTONES.md) for the team plan.
+
 - Compare fixed, between-episode randomized, and within-episode shock training with multiple seeds.
 - Hold minimum and cumulative budgets comparable while varying shock timing, and reserve unseen trajectories for testing.
 - Add a natural-text retrieval task, match constraints across policies, and report accuracy, resident KV bytes, and policy overhead.
