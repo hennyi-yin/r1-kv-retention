@@ -44,6 +44,7 @@ See [task packages and milestones](docs/MILESTONES.md) for the team plan.
 The versioned T2 implementation adds three training regimes with three policy seeds each, plus a three-seed capacity-delta feature ablation. Its strict synthetic scorer and prefix-only decision boundary follow the T3 M1 proposal. The original pilot runner above is unchanged.
 
 - [Training protocol and T1/T3 interface](docs/T2_PROTOCOL.md)
+- [Comparison with the separately published T2 branch](docs/T2_BRANCH_COMPARISON.md)
 - [Training, validation, and ablation report](docs/T2_REPORT.md)
 - [Twelve checkpoints and their configurations](artifacts/t2_v1/checkpoint_index.json) — filter `role == "main"` for the nine main policies
 - [Audited artifacts, compressed raw records, manifests, and figures](artifacts/t2_v1/)

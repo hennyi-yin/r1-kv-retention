@@ -32,6 +32,8 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 **Delivery (Dec 1):** [T2 report](T2_REPORT.md), [protocol and interface](T2_PROTOCOL.md), and [checkpoint index](../artifacts/t2_v1/checkpoint_index.json). The items below are complete under the documented T2 runtime bridge. A joint check against the finalized T1 runtime and T3 data/scorer remains a shared integration task.
 
+This status is specific to the release in this branch. A separately published T2 prefix-v2 candidate matrix remains distinct; see the [protocol comparison](T2_BRANCH_COMPARISON.md) before treating either as the project's canonical experiment.
+
 - [x] **T2.1 · Define the policy and training interface.** Specify available features, valid eviction actions, reward, and checkpoint format. Adapt the pilot REINFORCE policy to the shared environment.
 - [x] **T2.2 · Configure the three training settings.** Define fixed, per-episode randomized, and within-episode shock schedules. Match case counts and update budgets, and record the realized capacities. Use separate, recorded seeds for policy training and task sampling.
 - [x] **T2.3 · Validate learning on a short run.** Check finite gradients, controller parameter updates, frozen LLM weights, and checkpoint loading. Inspect reward frequency and action distributions so that a failed training setup is distinguishable from a valid negative result.

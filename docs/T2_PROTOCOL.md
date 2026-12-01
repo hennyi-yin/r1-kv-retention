@@ -6,6 +6,8 @@ Status: implementation and real-model training study. This protocol was written 
 
 The current main branch contains only the original runtime. The T3 branch at commit `9a0e7217057c539b28e2a3965692fbbe8433c0cf` contains a proposed evaluation protocol. T2 follows its strict synthetic scorer, non-thinking prompt, protected blocks, 1,024-token prefix, and prefix-only decision boundary. No final shared T1 runtime or T3 dataset implementation was present when this work started.
 
+Final-fetch update: a separate `T2` branch appeared after the runs began. Its implementation and candidate training allocation differ from this release. See [branch comparison and inference check](T2_BRANCH_COMPARISON.md); do not combine the completion counts or data solely by case ID.
+
 `scripts/t2_runtime.py` is a small integration bridge using the original physical-compaction primitives. It is not a claim that T1's full runtime, profiling, or T3's natural-text evaluation is finished. `scripts/r1_feasibility.py` remains unchanged.
 
 ## T2.1: policy, observations, actions and reward

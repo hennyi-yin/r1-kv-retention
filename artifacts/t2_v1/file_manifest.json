@@ -25,6 +25,7 @@
     "data/validation_cases.jsonl.gz": "ab41fa158b5c201fb0f55c7ddcdab87fb60778adc16b7edf250e3f6ad0e4dd87",
     "data/validation_labels.jsonl.gz": "c081cae3d73e8f09d2177923cd84b6afa3e23e8cd6fb4c2e2f5a7d407a8f8983",
     "data/validation_manifest.json": "727c7c1f54ba7a978431b61663911eb1601484d6cfe8aba9d4b33463f67daf8b",
+    "diagnostics/remote_t2_interop.json": "9b34129cddaf6bbb2f11ed7d4a09d289c87229649d690c653e9dbec90adb4383",
     "diagnostics/t2_environment.json": "faf3ea4eb7affceb659e32c28d8a7909868f308643ceedf16368729a32b1fe62",
     "diagnostics/t2_model_verification.json": "96156f4225f4627ece6162a45f59dca8bcfa578d1da5767eee3134e84b4949b9",
     "diagnostics/t2_smoke_v1.json": "1a4e02161af4038ddfbf57389d2e0cb145e9abe991b7c55309ca8f806cc86269",

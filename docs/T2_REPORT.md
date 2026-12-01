@@ -118,6 +118,10 @@ The ablation removes only the explicit capacity-delta feature. Current capacity,
 
 Final generalization, the complete T3 five-schedule matrix, SQuAD/natural-text evaluation and production runtime claims remain outside this T2 delivery. A T1/T3 integration run must verify prompt version, scorer, evidence spans, feature scaling, eligible groups, query freeze and checkpoint IDs. Any protocol changes need a new version, not silent checkpoint relabeling.
 
+## Separately published T2 branch
+
+A final fetch found a new team T2 branch at `02b0f0d`, published after these runs began. Its prefix-v2 pilots and candidate 8,192-episode, batch-32 matrix differ from this BF16, 256-episode-per-run study. This release does not complete or populate that other matrix. A pinned-code inference smoke passed on the same two validation inputs, but this does not establish dataset or precision equivalence. See [protocol comparison and integration evidence](T2_BRANCH_COMPARISON.md). Both branches are preserved for team review.
+
 ## Reproduce and load
 
 See [T2 protocol](T2_PROTOCOL.md) for features and boundary rules. Install CUDA-enabled PyTorch as in the README, then `pip install -r requirements-t2-analysis.txt`. The release records the actual environment.

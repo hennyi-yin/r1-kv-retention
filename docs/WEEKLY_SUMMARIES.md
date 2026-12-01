@@ -16,6 +16,7 @@ Use this log at each **Tuesday check-in** to record what was completed, what the
 - **Blockers or decisions:** T1/T3 need to verify the feature definitions, policy eligibility, prompt/scorer version, manifests, and prefix freeze before integrating the checkpoints into their final evaluation. T2's synthetic IDs follow the proposed seed ranges; join using version and context hash as well as ID.
 - **Next week:** Complete the shared integration check and independent final evaluation, then incorporate the method and limitations into the Dec 8 report freeze. The full T3 five-schedule and natural-text evaluations are separate from this T2 delivery.
 - **Schedule:** T2 delivery is complete. This entry does not certify completion of all T1/T3 work or the overall M3 milestone.
+- **Final-fetch update:** A separate T2 prefix-v2 branch appeared after these runs began. Its candidate matrix is not the same experiment. A two-case inference interoperability smoke passed, but dataset, precision, seeds, rollout budgets and checkpoint-selection rules remain distinct. See the [comparison](T2_BRANCH_COMPARISON.md) before merging results or adopting a canonical configuration.
 
 ## Template for the next weekly check-in
 

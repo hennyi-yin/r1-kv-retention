@@ -1,0 +1,170 @@
+{
+  "remote_commit": "02b0f0d6e5f81d6b2bbbc0760bed91e98c7f5c17",
+  "feature_probes": [
+    {
+      "policy_id": "fixed_seed7917",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "episode_random_seed7917",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "shock_seed7917",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "fixed_seed7918",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "episode_random_seed7918",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "shock_seed7918",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "fixed_seed7919",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "episode_random_seed7919",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "shock_seed7919",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "shock_nodelta_seed7917",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "shock_nodelta_seed7918",
+      "feature_probe_logits_exact": true
+    },
+    {
+      "policy_id": "shock_nodelta_seed7919",
+      "feature_probe_logits_exact": true
+    }
+  ],
+  "paired_episodes": [
+    {
+      "policy_id": "shock_seed7917",
+      "checkpoint_sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e",
+      "case_id": "syn-v1-52000",
+      "schedule_id": "early_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 6316",
+      "remote_prediction": " 6316",
+      "bridge_correct": false,
+      "remote_correct": false,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_seed7917",
+      "checkpoint_sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e",
+      "case_id": "syn-v1-52000",
+      "schedule_id": "late_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 7862",
+      "remote_prediction": " 7862",
+      "bridge_correct": false,
+      "remote_correct": false,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_seed7917",
+      "checkpoint_sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e",
+      "case_id": "syn-v1-52002",
+      "schedule_id": "early_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 6379",
+      "remote_prediction": " 6379",
+      "bridge_correct": true,
+      "remote_correct": true,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_seed7917",
+      "checkpoint_sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e",
+      "case_id": "syn-v1-52002",
+      "schedule_id": "late_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 6379",
+      "remote_prediction": " 6379",
+      "bridge_correct": true,
+      "remote_correct": true,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_nodelta_seed7917",
+      "checkpoint_sha256": "6274c7562a99dae61869a08c9fd1c791b250d1c3fd0512c09a11633c3b14dc5a",
+      "case_id": "syn-v1-52000",
+      "schedule_id": "early_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 6316",
+      "remote_prediction": " 6316",
+      "bridge_correct": false,
+      "remote_correct": false,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_nodelta_seed7917",
+      "checkpoint_sha256": "6274c7562a99dae61869a08c9fd1c791b250d1c3fd0512c09a11633c3b14dc5a",
+      "case_id": "syn-v1-52000",
+      "schedule_id": "late_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 7862",
+      "remote_prediction": " 7862",
+      "bridge_correct": false,
+      "remote_correct": false,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_nodelta_seed7917",
+      "checkpoint_sha256": "6274c7562a99dae61869a08c9fd1c791b250d1c3fd0512c09a11633c3b14dc5a",
+      "case_id": "syn-v1-52002",
+      "schedule_id": "early_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 6379",
+      "remote_prediction": " 6379",
+      "bridge_correct": true,
+      "remote_correct": true,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    },
+    {
+      "policy_id": "shock_nodelta_seed7917",
+      "checkpoint_sha256": "6274c7562a99dae61869a08c9fd1c791b250d1c3fd0512c09a11633c3b14dc5a",
+      "case_id": "syn-v1-52002",
+      "schedule_id": "late_drop",
+      "retained_prefix_equal": true,
+      "prediction_equal": true,
+      "bridge_prediction": " 6379",
+      "remote_prediction": " 6379",
+      "bridge_correct": true,
+      "remote_correct": true,
+      "remote_query_policy_calls": 0,
+      "remote_query_evictions": 0
+    }
+  ],
+  "unique_cases": 2,
+  "scope": "Inference API on same T2 bridge inputs and BF16 model only; not a dataset/precision/training equivalence test",
+  "pass": true
+}
