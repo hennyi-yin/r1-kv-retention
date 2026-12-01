@@ -1,0 +1,42 @@
+{
+  "freeze_id": "t3-m2-freeze-v1",
+  "jobs": 11808,
+  "jobs_by_prompt_and_method": {
+    "qa-closedbook-v1-qwen3-nonthinking-answercue|closed_book": 96,
+    "qa-v1-qwen3-nonthinking-answercue|full_cache": 96,
+    "qa-v1-qwen3-nonthinking-answercue|k_norm": 480,
+    "qa-v1-qwen3-nonthinking-answercue|random": 480,
+    "qa-v1-qwen3-nonthinking-answercue|rl": 4320,
+    "qa-v1-qwen3-nonthinking-answercue|sink_recent": 480,
+    "syn-v1-qwen3-nonthinking-codecue|full_cache": 96,
+    "syn-v1-qwen3-nonthinking-codecue|k_norm": 480,
+    "syn-v1-qwen3-nonthinking-codecue|random": 480,
+    "syn-v1-qwen3-nonthinking-codecue|rl": 4320,
+    "syn-v1-qwen3-nonthinking-codecue|sink_recent": 480
+  },
+  "estimated_gpu_hours_on_reference_gpu": 13.75,
+  "runtime_basis": {
+    "syn": 4.85,
+    "qa": 3.6,
+    "qa|closed_book": 0.78,
+    "syn|full_cache": 4.49,
+    "qa|full_cache": 3.28,
+    "basis": "Measured means from the M2 validation runs on an RTX 4060 Laptop 8 GB in Windows quiet power mode (CPU-bound launch overhead); RL episodes are assumed to cost the same as heuristic episodes plus policy scoring and should be re-timed by T1."
+  },
+  "join_key": [
+    "case_id",
+    "prompt_version",
+    "method_id",
+    "schedule_id",
+    "checkpoint_id"
+  ],
+  "rules": [
+    "Run every job; infrastructure failures are retried, never dropped.",
+    "Use the T3 runtime (scripts/t3/runtime.py) or an implementation verified identical on the replay check.",
+    "RL rows carry training_setting and checkpoint_id from T2's checkpoint index.",
+    "Feed the question in one forward pass (T3 runtime default). The T1 runtime's 32-token query pieces flipped 5/160 validation predictions through BF16 rounding (artifacts/t3_m2/evidence/interop_t1_runtime.json).",
+    "Derive random-baseline case seeds with t3.runtime.case_random_seed (T3 convention), not 814 + sha256(case_id)[:8].",
+    "Score with scripts/t3_run.py score; audit with scripts/t3_run.py check before aggregation."
+  ],
+  "matrix_hash": "sha256:61ad400112972dc3aa6515e43374556f27da2a8311c6796305350124d9a3ad16"
+}

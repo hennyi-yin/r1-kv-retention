@@ -31,6 +31,16 @@ The runner downloads the pinned Qwen3-1.7B revision on first use unless `R1_MODE
 
 These commands train a new policy using the stricter timing, under which eviction happens before the next chunk if the budget drops. The historical pilot trained with post-chunk enforcement; its stricter diagnostic only re-evaluated the frozen policies. Use fresh result directories for new runs. Model weights, generated results, and checkpoints are ignored by Git.
 
+## T3 tasks and evaluation
+
+T3 builds the task splits, scorers, baselines and evaluation. The [T3 M2 report](docs/T3_M2_REPORT.md) covers:
+- the synthetic and SQuAD v1.1 splits;
+- validation results for sink-plus-recent, K-norm and random eviction on five capacity schedules;
+- integrity and cross-runtime checks;
+- the frozen final split and the job matrix for T1.
+
+The code lives in `scripts/t3/`, with `scripts/t3_run.py` as the command line. Run the tests with `python -m pytest -q tests`.
+
 ## Next experiments
 
 See [task packages and milestones](docs/MILESTONES.md) for the team plan.

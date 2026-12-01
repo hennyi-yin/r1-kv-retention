@@ -9,6 +9,30 @@ Use this log at each **Tuesday check-in** to record what was completed, what the
 - **Open decisions:** Agree on task ownership, capacity and logging interfaces, the natural-text task, and the data split.
 - **Next checkpoint:** Confirm the protocol and interfaces on Tuesday, Nov 17. The Nov 15–16 buffer is available for handoff questions.
 
+## Dec 1 · T3 M2: validated tasks, baselines, and frozen final split
+
+- **Completed:** T3.1–T3.3 ([report](T3_M2_REPORT.md)).
+  - Splits: synthetic retrieval with 24 validation and 96 final cases, and SQuAD v1.1 QA split by article with 48 validation and 96 final questions, each from 24 articles. A 256-case training pool is also built.
+  - Scorers and prompts are selected on validation under a pre-registered rule.
+  - Four heuristics ran on all five schedules for every validation case.
+  - The final split, decisions and a T1 job matrix of 11,808 jobs are frozen.
+- **Evidence:**
+  - Full cache reaches 100% EM on synthetic and 77.1% on QA (closed book 18.8%), clearing both answerability gates.
+  - Audits pass: 240/240 reference rows and 1,440/1,440 matrix rows, with 0 invariant failures.
+  - Seed replay reproduces 48/48 episodes.
+  - Cross-runtime checks show identical retained positions and outputs against the T2 bridge (96/96).
+  - Against the T1 shared runtime, eviction and occupancy are identical in 160/160 pairs, including all nine main checkpoints. Five predictions differ only because T1 feeds the question in 32-token pieces. The frozen protocol feeds the whole question in one pass.
+  - Two rebuilds of the final split are byte-identical, with zero overlap against validation, train or the pilot.
+- **Results and limitations:**
+  - On validation, a late drop costs 12.5–29.2 pp of synthetic EM relative to an early drop at the same nominal budget, for every heuristic. The QA contrasts point the same way but are less precise.
+  - Early and late drops have the same token-weighted occupancy, but irreversible deletion leaves 512 vs 384 resident prefix tokens at the query.
+  - Last-layer key-RMS scores barely vary between blocks (median relative range 3–12%). Neither K-norm direction is distinguishable, so the declared direction stands.
+- **Blockers or decisions:**
+  - Two conventions are fixed for the final runs: the T3 random case seed (the algorithms are identical; only the seed derivation differs), and feeding the whole question in one forward pass.
+  - M2 was due Nov 24, so this delivery is a week late.
+- **Next week:** T1 runs the frozen final matrix, with baselines first (about 3.5 GPU-hours on the reference laptop). T3 then scores, audits and builds the main table, the timing plot and paired uncertainty (T3.4–T3.5) for the Dec 8 freeze.
+- **Schedule:** At risk by one week. The final matrix fits in the remaining time without cuts.
+
 ## Template for the next weekly check-in
 
 ```markdown
