@@ -1,0 +1,27 @@
+{
+  "episodes": 427,
+  "measurement": 366,
+  "warmup": 61,
+  "sum_episode_seconds": 778.8034695999959,
+  "queue_wall_seconds": 831.2435204982758,
+  "mean_measurement_episode_seconds": 1.7969043448087416,
+  "successful_policy_ids": [
+    "episode_random_seed7917",
+    "episode_random_seed7918",
+    "episode_random_seed7919",
+    "fixed_seed7917",
+    "fixed_seed7918",
+    "fixed_seed7919",
+    "full_cache",
+    "k_norm",
+    "random",
+    "shock_seed7917",
+    "shock_seed7918",
+    "shock_seed7919",
+    "sink_recent"
+  ],
+  "exact_match_measured": 102,
+  "synthetic_malformed_measured": 32,
+  "all_queues_pass": true,
+  "final_split_opened": false
+}

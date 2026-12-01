@@ -119,6 +119,7 @@ def plot(summary, output):
         bottom = [a+b for a,b in zip(bottom, heights)]
     axes[0].set_ylabel("Median component wall time (ms)")
     axes[0].set_title("Early drop; full cache is unconstrained")
+    axes[0].set_ylim(0, max(bottom)*1.45)
     axes[0].legend(fontsize=7)
     x = list(range(len(names)))
     axes[1].bar([i-.2 for i in x], [v["resident_kv_bytes_at_query_median"]/2**20 for v in values], width=.4, label="KV at question")
@@ -139,6 +140,7 @@ def plot(summary, output):
         ax.bar([i+offset for i in range(len(constrained))], [r["resident_tokens_at_query_median"] for r in selected], width=.4, label=label)
     ax.set_xticks(range(len(constrained)), constrained, rotation=25)
     ax.set_ylabel("Median prefix positions retained at question")
+    ax.set_ylim(0, 650)
     ax.set_title("Matched nominal budgets can have different final occupancy\nRecovery permits new KV; deleted positions never return")
     ax.legend()
     fig.savefig(output/"paired_occupancy.png", dpi=180)

@@ -1,0 +1,241 @@
+{
+  "comparisons": {
+    "compact_vs_mask": {
+      "max_logit_abs": 0.0003509521484375,
+      "mean_js": -5.1805786327463466e-09,
+      "max_js": 4.762737049190946e-08,
+      "argmax_agreement": 1.0
+    },
+    "chunked_vs_full": {
+      "max_logit_abs": 0.0005693435668945312,
+      "mean_js": 1.5670094111186472e-09,
+      "max_js": 7.285395042799792e-08,
+      "argmax_agreement": 1.0
+    },
+    "future_perturbation": {
+      "max_logit_abs": 0.0,
+      "mean_js": 0.0,
+      "max_js": 0.0,
+      "argmax_agreement": 1.0
+    }
+  },
+  "equivalence_precision": "fp32",
+  "episode_precision": "torch.bfloat16",
+  "kv_bytes_before": 58720256,
+  "kv_bytes_after": 21561344,
+  "resident_before": 256,
+  "resident_after": 94,
+  "hidden_query_does_not_change_prefix_selection": true,
+  "prefix_freeze": true,
+  "no_resurrection": true,
+  "timing_pair": {
+    "pass": true,
+    "tokens": 1024,
+    "weighted_budget": 458752,
+    "minimum": 256,
+    "maximum": 512,
+    "early_sha256": "2b327890ae3e39bd135544a06341a77f45b926c7256472924a3bc53b96dbf614",
+    "late_sha256": "324e6757cc7c7ddb1ec18b5991381f922e2f95481a48677e17c5efbc1851ede2"
+  },
+  "pass": true,
+  "provenance": {
+    "runtime": "t1-prefix-runtime-v1",
+    "source_hashes": {
+      "scripts/t1/__init__.py": "7c95f58add29c0f1495c86fda18a41b79b7179d51adf1c6984b6ae9f72f18f41",
+      "scripts/t1/gates.py": "d607c0bf95f6abc2249ba32f8db7f9a0313ef0e09421c5f65e2df2fe4f89e49a",
+      "scripts/t1/policies.py": "bece8ad68cd5201e0fa41b4681464303d42c6aef4182f9b662dcc96900c77594",
+      "scripts/t1/queue.py": "cd87be623f4ac7c7f1f04ab5985fa96993137c7742c3cd4a5a08bec743d91c01",
+      "scripts/t1/runtime.py": "6b348b8287cae4fc8c2373ebd33b7510f556d7f7b82e8c6342daa0050f3b1ed4",
+      "scripts/t1/schedules.py": "44dd3fc92d07f03eab6a9f89f80c4ba5401b156ec70f6853900766cdd2402190",
+      "scripts/t2v2/__init__.py": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+      "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+      "scripts/t2v2/runtime.py": "c57d158697b5538aea40eacfa4213edacf2cbee3fb030863c1d34b0c33bdc730",
+      "scripts/t2v2/tasks.py": "e567803ca4f1e905a8ed4c86c76a0a125bca4d03824347cc0d97ed9f8f2e1b99",
+      "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+      "scripts/t2/eviction.py": "4e1cd0d7a89ed9936b480ef2da18cb9075e5bbf4b0df1c927adec7dbdd6b2e57",
+      "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+      "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+      "scripts/t1_run.py": "31d968837ef6e48582d521e8bf3b0d97a45ae6d2fd1c37ead161afca26379977",
+      "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+      "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+    },
+    "spec_sha256": "e03c3e9433d1d8438ca29d13b62a6874452cee030f9ba58bfc44016b1ab37207",
+    "cases_sha256": "86d5c14b96c194720d00818eed2358f5481ed446519fec85f6ec54c6401c6771",
+    "labels_sha256": "89d801eaa5c04ab0be91cf02365fb0864efb028a39fbc094974aa01b4166ea14",
+    "checkpoint_index_sha256": "5101efcd5887738094c499c78472b3b5461bc8b5e6bdea9465d670e08520f973",
+    "checkpoints": {
+      "fixed_seed7917": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "fixed",
+        "policy_seed": 7917,
+        "config": {
+          "run_id": "fixed_seed7917",
+          "training_setting": "fixed",
+          "policy_seed": 7917,
+          "action_seed": 907917,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "b409078404630d9f4227be0dd4a711ed8145996d1b654f11136b793643d97f09"
+      },
+      "episode_random_seed7917": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "episode_random",
+        "policy_seed": 7917,
+        "config": {
+          "run_id": "episode_random_seed7917",
+          "training_setting": "episode_random",
+          "policy_seed": 7917,
+          "action_seed": 907917,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "a3df969bb23157d25018a81c7a2f3e718b283af99aa75d8fec3ec0e893c81eb4"
+      },
+      "shock_seed7917": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "shock",
+        "policy_seed": 7917,
+        "config": {
+          "run_id": "shock_seed7917",
+          "training_setting": "shock",
+          "policy_seed": 7917,
+          "action_seed": 907917,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e"
+      },
+      "fixed_seed7918": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "fixed",
+        "policy_seed": 7918,
+        "config": {
+          "run_id": "fixed_seed7918",
+          "training_setting": "fixed",
+          "policy_seed": 7918,
+          "action_seed": 907918,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "f4cea40b50915ea54e507e04bd02ae4d3a3126b68234ef1ecb3aa5e19e11739b"
+      },
+      "episode_random_seed7918": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "episode_random",
+        "policy_seed": 7918,
+        "config": {
+          "run_id": "episode_random_seed7918",
+          "training_setting": "episode_random",
+          "policy_seed": 7918,
+          "action_seed": 907918,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "0fc2428b559ee9f9d93bae5a8eef23f3823f4ba931fe4f4e3f6a237548f464e9"
+      },
+      "shock_seed7918": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "shock",
+        "policy_seed": 7918,
+        "config": {
+          "run_id": "shock_seed7918",
+          "training_setting": "shock",
+          "policy_seed": 7918,
+          "action_seed": 907918,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "7da489ea771e49be558025ae82420cbb4938b0a68704d484b01f32d385265bfc"
+      },
+      "fixed_seed7919": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "fixed",
+        "policy_seed": 7919,
+        "config": {
+          "run_id": "fixed_seed7919",
+          "training_setting": "fixed",
+          "policy_seed": 7919,
+          "action_seed": 907919,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "e096f7584d47c7d5f8cd567e82ed1b57bf1a6ba66ec3de457fe8aff15e54eb30"
+      },
+      "episode_random_seed7919": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "episode_random",
+        "policy_seed": 7919,
+        "config": {
+          "run_id": "episode_random_seed7919",
+          "training_setting": "episode_random",
+          "policy_seed": 7919,
+          "action_seed": 907919,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "aa1a2c8b0bcf9d5d3cad8b3913ddba09126fc839a0615abecdef6b3ada605218"
+      },
+      "shock_seed7919": {
+        "checkpoint_family": "r1-t2-policy-v1",
+        "training_setting": "shock",
+        "policy_seed": 7919,
+        "config": {
+          "run_id": "shock_seed7919",
+          "training_setting": "shock",
+          "policy_seed": 7919,
+          "action_seed": 907919,
+          "order_seed": 88001,
+          "mask_capacity_delta": false,
+          "learning_rate": 0.002,
+          "entropy_coefficient": 0.001
+        },
+        "sha256": "730286340293054831d710bb5888595eef9882ee483beea065ebd3b40a45ff19"
+      }
+    },
+    "model_assets": {
+      "pinned_verified_weights": [
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      ],
+      "tokenizer_files": {
+        "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "model_id": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "precision": "bf16",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "cuda_runtime": "12.8"
+  }
+}

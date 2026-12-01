@@ -1,0 +1,1 @@
+{"case_id": "syn-v1-52000", "task_id": "synthetic_code", "split": "validation", "gold_aliases": ["9419"], "evidence_token_span": [237, 241], "position_stratum": "first", "article_id": null, "context_hash": "d7d9534507ce4b20f9c6c42b108acdc0a1e1b8fff3a3bfb71541a390543c2d1f", "prompt_version": "t2-synthetic-v1-nonthinking-codecue"}

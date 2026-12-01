@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "backend": "real_cuda",
+  "runtime_version": "t1-prefix-runtime-v1",
+  "finite_controller_gradients": true,
+  "gradient_norm_before_clip": 0.9049990773200989,
+  "controller_tensors_changed": 4,
+  "llm_frozen_all_parameters": true,
+  "diagnostic_fixed_advantage": 1.0,
+  "counts_as_training_experiment": false,
+  "released_checkpoint_modified": false,
+  "checkpoint": {
+    "checkpoint_family": "r1-t2-policy-v1",
+    "training_setting": "shock",
+    "policy_seed": 7917,
+    "config": {
+      "run_id": "shock_seed7917",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "action_seed": 907917,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    }
+  },
+  "external_repeated_drop_pass": true,
+  "external_schedule_sha256": "82a3a26c50c33d318031787f3051e2a8e794505876cb3e5459b89ae95d353794",
+  "case_id": "syn-v1-52000",
+  "split": "validation",
+  "prefix_freeze": true
+}

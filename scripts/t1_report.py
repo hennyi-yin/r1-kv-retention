@@ -66,7 +66,7 @@ At 1024 prefix tokens, paired early and late drops share 64-token append boundar
 
 ## Resource results
 
-Hardware: {provenance["gpu"]}; PyTorch {provenance["torch"]}, CUDA {provenance["cuda_runtime"]}, Transformers {provenance["transformers"]}. Model: `{provenance["model_id"]}` at revision `{provenance["model_revision"]}`. Episode precision is BF16. All nine small controllers stay loaded for each method.
+Hardware: {provenance["gpu"]}; PyTorch {provenance["torch"]}, CUDA {provenance["cuda_runtime"]}, Transformers {provenance["transformers"]}. Model: `{provenance["model_id"]}` at revision `{provenance["model_revision"]}`. Episode precision is BF16. For the main profile, all nine small controllers stay loaded for each method.
 
 The following table describes early-drop runs; full cache is an unconstrained reference. Each RL family pools three policy seeds (18 observations); each baseline has six observations from three cases and two repetitions. Medians are descriptive, not independent case counts or service latency percentiles.
 
@@ -75,6 +75,8 @@ The following table describes early-drop runs; full cache is an unconstrained re
 {chr(10).join(lines)}
 
 ![System costs](../artifacts/t1_v1/system_costs.png)
+
+On these short early-drop inputs, constrained methods halve prefix KV storage at the question (56 versus 112 MiB), while measured total time is higher than full cache. Candidate/feature computation is a substantial cost in this implementation. These measurements support a KV-storage tradeoff, not a latency-speedup claim.
 
 Matched nominal capacity does not imply equal final resident occupancy. Recovery allows future tokens to be retained; it cannot restore evicted evidence. Actual median prefix occupancy at the question is:
 
@@ -90,7 +92,7 @@ Full per-policy/per-schedule medians and ranges are in [CSV](../artifacts/t1_v1/
 
 One warm-up per method/schedule precedes randomized measured cells. Cleanup and allocator-cache reset happen outside the measured region. CUDA synchronization brackets forward calls, decision/feature computation, and compaction. Total includes host control and diagnostic overhead; it excludes loading, cleanup, task scoring, and output serialization. Component medians need not add to median total. These instrumented timings describe this implementation and single-request workload, not production serving.
 
-Resident KV at the question includes only physically retained prefix tensors. Peak KV also includes pre-compaction append storage and later question/answer KV. GPU allocation peaks include model/controller state, feature/logit/mask/forward workspace, and old/new compaction tensor overlap. Incremental peak subtracts episode base live allocation. Reserved bytes describe allocator reservation and must not be added to live allocation. The prefix cap is not a hard bound on total GPU use: append/compaction workspace is allowed, and question/answer KV grows after the frozen prefix.
+Resident KV at the question includes only physically retained prefix tensors. Peak KV also includes pre-compaction append storage and later question/answer KV. GPU allocation peaks include model/controller state, feature/logit/mask/forward workspace, and old/new compaction tensor overlap. Incremental peak subtracts episode base live allocation. These are PyTorch allocator counters; they exclude driver/context memory and other processes. Reserved bytes describe allocator reservation and must not be added to live allocation. The prefix cap is not a hard bound on total GPU use: append/compaction workspace is allowed, and question/answer KV grows after the frozen prefix.
 
 ## Queue planning and limits
 

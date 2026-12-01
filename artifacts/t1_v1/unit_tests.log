@@ -1,0 +1,18 @@
+test_common_boundaries_and_upstream_parity (test_t1.T1Contracts.test_common_boundaries_and_upstream_parity) ... ok
+test_custom_events_and_invalid_plans (test_t1.T1Contracts.test_custom_events_and_invalid_plans) ... ok
+test_duplicate_cells_and_exclusive_lock (test_t1.T1Contracts.test_duplicate_cells_and_exclusive_lock) ... ok
+test_final_split_and_label_join_are_explicit (test_t1.T1Contracts.test_final_split_and_label_join_are_explicit) ... ok
+test_retry_reuse_and_tamper (test_t1.T1Contracts.test_retry_reuse_and_tamper) ... ok
+test_legacy_checkpoint_rejected (test_t1_policy.CheckpointContracts.test_legacy_checkpoint_rejected) ... ok
+test_native_schema_mask_and_precision_boundary (test_t1_policy.CheckpointContracts.test_native_schema_mask_and_precision_boundary) ... ok
+test_block_protection_and_deferred_compaction_features (test_t2.Contracts.test_block_protection_and_deferred_compaction_features) ... ok
+test_budget_matching_and_holdout (test_t2.Contracts.test_budget_matching_and_holdout) ... ok
+test_external_contract_rejects_final_data_and_duplicate_ids (test_t2.Contracts.test_external_contract_rejects_final_data_and_duplicate_ids) ... ok
+test_mask_and_reload (test_t2.Contracts.test_mask_and_reload) ... ok
+test_matrix_seeds_and_budget (test_t2.Contracts.test_matrix_seeds_and_budget) ... ok
+test_strict_reward (test_t2.Contracts.test_strict_reward) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.087s
+
+OK

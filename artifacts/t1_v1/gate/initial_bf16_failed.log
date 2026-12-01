@@ -1,0 +1,14 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|��������������������| 2/2 [00:00<00:00, 72.62it/s]
+Traceback (most recent call last):
+  File "C:\Users\25696\Documents\ChatGPT\r1-kv-retention\scripts\t1_run.py", line 174, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "C:\Users\25696\Documents\ChatGPT\r1-kv-retention\scripts\t1_run.py", line 134, in main
+    result, records = engineering(model, tok, cases[0], policy)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25696\Documents\ChatGPT\r1-kv-retention\scripts\t1\gates.py", line 61, in engineering
+    raise RuntimeError(str(result))
+RuntimeError: {'comparisons': {'compact_vs_mask': {'max_logit_abs': 2.75, 'mean_js': 0.00011836363410111517, 'max_js': 0.0004875913728028536, 'argmax_agreement': 0.90625}, 'chunked_vs_full': {'max_logit_abs': 4.34375, 'mean_js': 9.734291234053671e-05, 'max_js': 0.0006246217526495457, 'argmax_agreement': 0.9375}, 'future_perturbation': {'max_logit_abs': 0.0, 'mean_js': 0.0, 'max_js': 0.0, 'argmax_agreement': 1.0}}, 'kv_bytes_before': 29360128, 'kv_bytes_after': 10780672, 'resident_before': 256, 'resident_after': 94, 'hidden_query_does_not_change_prefix_selection': True, 'prefix_freeze': True, 'no_resurrection': True, 'timing_pair': {'pass': True, 'tokens': 1024, 'weighted_budget': 458752, 'minimum': 256, 'maximum': 512, 'early_sha256': '2b327890ae3e39bd135544a06341a77f45b926c7256472924a3bc53b96dbf614', 'late_sha256': '324e6757cc7c7ddb1ec18b5991381f922e2f95481a48677e17c5efbc1851ede2'}, 'pass': False}

@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "returncode": 0,
+  "queue_files_unchanged": true,
+  "files_checked": 447,
+  "stdout": "{\"expected\": 427, \"success\": 427, \"failed\": 0, \"pass\": true}\n",
+  "stderr": "`torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading checkpoint shards: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 2/2 [00:00<00:00, 103.26it/s]\n"
+}

@@ -51,6 +51,18 @@ The versioned T2 implementation adds three training regimes with three policy se
 
 Use `scripts/t2_train.py` for new runs, `scripts/t2_validate.py` for the validation comparison, and `scripts/t2_policy.py` to load a checkpoint. Run `python -m unittest discover -s tests -v` for the CPU contracts and `python scripts/t2_check_release.py` to verify the published artifacts. Analysis dependencies are pinned in `requirements-t2-analysis.txt`; install CUDA PyTorch as above.
 
-This delivery uses a documented T2 runtime bridge. Final integration with the shared T1 environment, the full T3 test matrix, and natural-text evaluation remain separate tasks. The recorded validation results are not final-test results.
+This training delivery uses a documented T2 runtime bridge. Shared T1 runtime integration and profiling are now available below. The full T3 final-test matrix and natural-text evaluation remain separate tasks. The recorded validation results are not final-test results.
+
+## T1 shared runtime and profiling delivery
+
+T1.1–T1.7 are complete for the versioned BF16 systems study: nine trained policies and all reference methods run through the shared prefix runtime. The release includes configurable capacity plans, correctness gates, a resumable atomic queue, synchronized resource measurements, and reference reproduction.
+
+- [T1 report and system-cost results](docs/T1_REPORT.md)
+- [Shared interface, measurement protocol, and commands](docs/T1_PROTOCOL.md)
+- [Audited raw records, manifests, plots, and source snapshots](artifacts/t1_v1/)
+
+All 471 queue episodes completed, 13 CPU tests passed, four reference comparisons reproduced predictions and retained positions, and resume left all 447 queue files unchanged. CPU-only artifact verification: `python scripts/t1_verify_release.py`.
+
+The measurements show a memory/time tradeoff on this short workload: early-drop prefix KV is 56 MiB versus full cache's 112 MiB, while the instrumented retention implementation is slower. Matched early/late nominal budgets produce different final occupancy (512 versus 384 positions), which is reported explicitly. Natural-text and independent final evaluation remain open T3 work.
 
 Related work: [Learning to Evict from Key-Value Cache](https://arxiv.org/html/2602.10238v2), [ForesightKV](https://arxiv.org/html/2602.03203v1), and [DistillCache](https://arxiv.org/html/2608.08878v1).

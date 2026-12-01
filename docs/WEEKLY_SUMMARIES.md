@@ -18,6 +18,14 @@ Use this log at each **Tuesday check-in** to record what was completed, what the
 - **Schedule:** T2 delivery is complete. This entry does not certify completion of all T1/T3 work or the overall M3 milestone.
 - **Final-fetch update:** A separate T2 prefix-v2 branch appeared after these runs began. Its candidate matrix is not the same experiment. A two-case inference interoperability smoke passed, but dataset, precision, seeds, rollout budgets and checkpoint-selection rules remain distinct. See the [comparison](T2_BRANCH_COMPARISON.md) before merging results or adopting a canonical configuration.
 
+## Dec 1 · T1 runtime, integration, and profiling delivery
+
+- **Completed:** T1.1–T1.7 delivered under the versioned BF16 systems protocol. The main profile completed 427 episodes, the separate native T3-format integration queue completed 36, and reference reproduction completed eight. All 471 records passed audit. Thirteen CPU tests, a real training-gradient check, an external repeated-drop plan, and completed-queue resume passed. See the [T1 report](T1_REPORT.md) and [protocol](T1_PROTOCOL.md).
+- **Evidence:** All nine released BF16 main checkpoints run through the team's shared physical eviction implementation. Four measured reference cells reproduce predictions and retained/deleted positions. Resume preserves all 447 queue files. The portable artifact verifies 58 file hashes and reconstructs the original per-cell result hashes.
+- **Results and limitations:** Early-drop prefix KV is 56 MiB versus 112 MiB for full cache, but the instrumented retention implementation is slower on this short workload. Early/late budgets are nominally matched; irreversible deletion leaves median final prefix occupancy of 512/384 positions. Initial BF16 numerical equivalence failed the argmax criterion; FP32 cache/mask equivalence and BF16 episode invariants pass separately, with the failure preserved.
+- **Next checkpoint:** T3 supplies the frozen natural-text and independent final JSONL/specs for the same launcher. The native FP16 candidate matrix remains a separate study until its own completed checkpoints and precision-specific gate are available. Integrate the systems section into the Dec 8 report freeze.
+- **Schedule:** T1 systems delivery is complete. Overall M3 is not certified complete: natural-text and final task-quality evaluation remain open. Tuesday checkpoints and the Dec 9–15 submission buffer are unchanged.
+
 ## Template for the next weekly check-in
 
 ```markdown

@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "episodes": 36,
+  "warmup": 9,
+  "measurement": 27,
+  "rows_checked": 36,
+  "manifest_source_and_file_hashes_verified": true,
+  "pair_checks": [
+    {
+      "pass": true,
+      "tokens": 1024,
+      "weighted_budget": 458752,
+      "minimum": 256,
+      "maximum": 512,
+      "early_sha256": "2b327890ae3e39bd135544a06341a77f45b926c7256472924a3bc53b96dbf614",
+      "late_sha256": "324e6757cc7c7ddb1ec18b5991381f922e2f95481a48677e17c5efbc1851ede2"
+    },
+    {
+      "pass": true,
+      "tokens": 1024,
+      "weighted_budget": 458752,
+      "minimum": 256,
+      "maximum": 512,
+      "early_sha256": "2b327890ae3e39bd135544a06341a77f45b926c7256472924a3bc53b96dbf614",
+      "late_sha256": "324e6757cc7c7ddb1ec18b5991381f922e2f95481a48677e17c5efbc1851ede2"
+    },
+    {
+      "pass": true,
+      "tokens": 1024,
+      "weighted_budget": 458752,
+      "minimum": 256,
+      "maximum": 512,
+      "early_sha256": "2b327890ae3e39bd135544a06341a77f45b926c7256472924a3bc53b96dbf614",
+      "late_sha256": "324e6757cc7c7ddb1ec18b5991381f922e2f95481a48677e17c5efbc1851ede2"
+    }
+  ]
+}
