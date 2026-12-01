@@ -1,0 +1,36 @@
+{
+  "dataset_id": "t2-cuda-bridge-validation-profiling-three-cases",
+  "cases": "configs/t1/benchmark/cases.jsonl",
+  "labels": "configs/t1/benchmark/labels.jsonl",
+  "checkpoint_index": "artifacts/t2_v1/checkpoint_index.json",
+  "checkpoint_base": "artifacts/t2_v1",
+  "policy_ids": [
+    "fixed_seed7917",
+    "episode_random_seed7917",
+    "shock_seed7917",
+    "fixed_seed7918",
+    "episode_random_seed7918",
+    "shock_seed7918",
+    "fixed_seed7919",
+    "episode_random_seed7919",
+    "shock_seed7919",
+    "sink_recent",
+    "k_norm",
+    "random",
+    "full_cache"
+  ],
+  "schedules": [
+    "fixed_256",
+    "fixed_448",
+    "fixed_512",
+    "early_drop",
+    "late_drop"
+  ],
+  "repeats": 2,
+  "order_seed": 31415,
+  "baseline_seed": 814,
+  "precision": "bf16",
+  "profile": true,
+  "allow_final": false,
+  "measurement_protocol": "warmup-per-policy-schedule-empty-cache-before-cell-sync-per-component-v1"
+}

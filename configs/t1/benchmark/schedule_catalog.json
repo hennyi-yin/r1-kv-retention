@@ -1,0 +1,3344 @@
+{
+  "695": {
+    "fixed_256": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 256
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 256
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 256
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 256
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 256
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 256
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 256
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 256
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 256
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 256
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 256
+      }
+    ],
+    "fixed_384": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 384
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 384
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 384
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 384
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 384
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 384
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 384
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 384
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 384
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 384
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 384
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 384
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 384
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 384
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 384
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 384
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 384
+      }
+    ],
+    "fixed_448": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 448
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 448
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 448
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 448
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 448
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 448
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 448
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 448
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 448
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 448
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 448
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 448
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 448
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 448
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 448
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 448
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 448
+      }
+    ],
+    "fixed_512": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 512
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 512
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 512
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 512
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 512
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 512
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 512
+      }
+    ],
+    "early_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 512
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 256
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 256
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 512
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 512
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 512
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 512
+      }
+    ],
+    "id_shock": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 512
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 512
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 256
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 256
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 256
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 512
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 512
+      }
+    ],
+    "late_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 512
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 347,
+        "capacity": 512
+      },
+      {
+        "start": 347,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 433,
+        "capacity": 512
+      },
+      {
+        "start": 433,
+        "end": 434,
+        "capacity": 512
+      },
+      {
+        "start": 434,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 520,
+        "capacity": 256
+      },
+      {
+        "start": 520,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 607,
+        "capacity": 256
+      },
+      {
+        "start": 607,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 512
+      }
+    ],
+    "repeated_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 173,
+        "capacity": 512
+      },
+      {
+        "start": 173,
+        "end": 192,
+        "capacity": 256
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 256
+      },
+      {
+        "start": 256,
+        "end": 260,
+        "capacity": 256
+      },
+      {
+        "start": 260,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 521,
+        "capacity": 512
+      },
+      {
+        "start": 521,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 608,
+        "capacity": 256
+      },
+      {
+        "start": 608,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 695,
+        "capacity": 512
+      }
+    ]
+  },
+  "1024": {
+    "fixed_256": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 256
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 256
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 256
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 256
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 256
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 256
+      }
+    ],
+    "fixed_384": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 384
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 384
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 384
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 384
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 384
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 384
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 384
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 384
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 384
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 384
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 384
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 384
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 384
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 384
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 384
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 384
+      }
+    ],
+    "fixed_448": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 448
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 448
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 448
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 448
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 448
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 448
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 448
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 448
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 448
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 448
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 448
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 448
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 448
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 448
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 448
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 448
+      }
+    ],
+    "fixed_512": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      }
+    ],
+    "early_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      }
+    ],
+    "id_shock": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      }
+    ],
+    "late_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      }
+    ],
+    "repeated_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      }
+    ]
+  },
+  "1025": {
+    "fixed_256": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 256
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 256
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 256
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 256
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 256
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 256
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 256
+      }
+    ],
+    "fixed_384": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 384
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 384
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 384
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 384
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 384
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 384
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 384
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 384
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 384
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 384
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 384
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 384
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 384
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 384
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 384
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 384
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 384
+      }
+    ],
+    "fixed_448": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 448
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 448
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 448
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 448
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 448
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 448
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 448
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 448
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 448
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 448
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 448
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 448
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 448
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 448
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 448
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 448
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 448
+      }
+    ],
+    "fixed_512": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 512
+      }
+    ],
+    "early_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 512
+      }
+    ],
+    "id_shock": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 512
+      }
+    ],
+    "late_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 512
+      }
+    ],
+    "repeated_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1025,
+        "capacity": 512
+      }
+    ]
+  },
+  "2048": {
+    "fixed_256": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 256
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 256
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 256
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 256
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 256
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 256
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 256
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 256
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 256
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 256
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 256
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 256
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 256
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 256
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 256
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 256
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 256
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 256
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 256
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 256
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 256
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 256
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 256
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 256
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 256
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 256
+      }
+    ],
+    "fixed_384": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 384
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 384
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 384
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 384
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 384
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 384
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 384
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 384
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 384
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 384
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 384
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 384
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 384
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 384
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 384
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 384
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 384
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 384
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 384
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 384
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 384
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 384
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 384
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 384
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 384
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 384
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 384
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 384
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 384
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 384
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 384
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 384
+      }
+    ],
+    "fixed_448": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 448
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 448
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 448
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 448
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 448
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 448
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 448
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 448
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 448
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 448
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 448
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 448
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 448
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 448
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 448
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 448
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 448
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 448
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 448
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 448
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 448
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 448
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 448
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 448
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 448
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 448
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 448
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 448
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 448
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 448
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 448
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 448
+      }
+    ],
+    "fixed_512": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 512
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 512
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 512
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 512
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 512
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 512
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 512
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 512
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 512
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 512
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 512
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 512
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 512
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 512
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 512
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 512
+      }
+    ],
+    "early_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 256
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 256
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 256
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 256
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 256
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 256
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 256
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 256
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 512
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 512
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 512
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 512
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 512
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 512
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 512
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 512
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 512
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 512
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 512
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 512
+      }
+    ],
+    "id_shock": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 256
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 256
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 256
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 256
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 256
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 256
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 256
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 256
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 512
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 512
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 512
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 512
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 512
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 512
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 512
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 512
+      }
+    ],
+    "late_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 512
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 512
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 512
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 512
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 512
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 512
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 512
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 512
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 256
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 256
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 256
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 256
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 256
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 256
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 256
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 256
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 512
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 512
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 512
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 512
+      }
+    ],
+    "repeated_drop": [
+      {
+        "start": 0,
+        "end": 64,
+        "capacity": 512
+      },
+      {
+        "start": 64,
+        "end": 128,
+        "capacity": 512
+      },
+      {
+        "start": 128,
+        "end": 192,
+        "capacity": 512
+      },
+      {
+        "start": 192,
+        "end": 256,
+        "capacity": 512
+      },
+      {
+        "start": 256,
+        "end": 320,
+        "capacity": 512
+      },
+      {
+        "start": 320,
+        "end": 384,
+        "capacity": 512
+      },
+      {
+        "start": 384,
+        "end": 448,
+        "capacity": 512
+      },
+      {
+        "start": 448,
+        "end": 512,
+        "capacity": 512
+      },
+      {
+        "start": 512,
+        "end": 576,
+        "capacity": 256
+      },
+      {
+        "start": 576,
+        "end": 640,
+        "capacity": 256
+      },
+      {
+        "start": 640,
+        "end": 704,
+        "capacity": 256
+      },
+      {
+        "start": 704,
+        "end": 768,
+        "capacity": 256
+      },
+      {
+        "start": 768,
+        "end": 832,
+        "capacity": 512
+      },
+      {
+        "start": 832,
+        "end": 896,
+        "capacity": 512
+      },
+      {
+        "start": 896,
+        "end": 960,
+        "capacity": 512
+      },
+      {
+        "start": 960,
+        "end": 1024,
+        "capacity": 512
+      },
+      {
+        "start": 1024,
+        "end": 1088,
+        "capacity": 512
+      },
+      {
+        "start": 1088,
+        "end": 1152,
+        "capacity": 512
+      },
+      {
+        "start": 1152,
+        "end": 1216,
+        "capacity": 512
+      },
+      {
+        "start": 1216,
+        "end": 1280,
+        "capacity": 512
+      },
+      {
+        "start": 1280,
+        "end": 1344,
+        "capacity": 512
+      },
+      {
+        "start": 1344,
+        "end": 1408,
+        "capacity": 512
+      },
+      {
+        "start": 1408,
+        "end": 1472,
+        "capacity": 512
+      },
+      {
+        "start": 1472,
+        "end": 1536,
+        "capacity": 512
+      },
+      {
+        "start": 1536,
+        "end": 1600,
+        "capacity": 256
+      },
+      {
+        "start": 1600,
+        "end": 1664,
+        "capacity": 256
+      },
+      {
+        "start": 1664,
+        "end": 1728,
+        "capacity": 256
+      },
+      {
+        "start": 1728,
+        "end": 1792,
+        "capacity": 256
+      },
+      {
+        "start": 1792,
+        "end": 1856,
+        "capacity": 512
+      },
+      {
+        "start": 1856,
+        "end": 1920,
+        "capacity": 512
+      },
+      {
+        "start": 1920,
+        "end": 1984,
+        "capacity": 512
+      },
+      {
+        "start": 1984,
+        "end": 2048,
+        "capacity": 512
+      }
+    ]
+  }
+}
