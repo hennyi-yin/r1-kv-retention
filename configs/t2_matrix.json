@@ -1,0 +1,138 @@
+{
+  "schema": "r1-t2-matrix-v1",
+  "training_cases": 256,
+  "training_seed_range": [
+    51000,
+    51255
+  ],
+  "validation_seed_range": [
+    52000,
+    52023
+  ],
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "checkpoint_selection": "last update, fixed in advance; no test selection",
+  "decision_boundary": "prefix-only-v1",
+  "reward": "strict four ASCII digits; exact match",
+  "jobs": [
+    {
+      "run_id": "fixed_seed7917",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "action_seed": 907917,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "episode_random_seed7917",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "action_seed": 907917,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "shock_seed7917",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "action_seed": 907917,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "fixed_seed7918",
+      "training_setting": "fixed",
+      "policy_seed": 7918,
+      "action_seed": 907918,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "episode_random_seed7918",
+      "training_setting": "episode_random",
+      "policy_seed": 7918,
+      "action_seed": 907918,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "shock_seed7918",
+      "training_setting": "shock",
+      "policy_seed": 7918,
+      "action_seed": 907918,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "fixed_seed7919",
+      "training_setting": "fixed",
+      "policy_seed": 7919,
+      "action_seed": 907919,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "episode_random_seed7919",
+      "training_setting": "episode_random",
+      "policy_seed": 7919,
+      "action_seed": 907919,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "shock_seed7919",
+      "training_setting": "shock",
+      "policy_seed": 7919,
+      "action_seed": 907919,
+      "order_seed": 88001,
+      "mask_capacity_delta": false,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "shock_nodelta_seed7917",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "action_seed": 907917,
+      "order_seed": 88001,
+      "mask_capacity_delta": true,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "shock_nodelta_seed7918",
+      "training_setting": "shock",
+      "policy_seed": 7918,
+      "action_seed": 907918,
+      "order_seed": 88001,
+      "mask_capacity_delta": true,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    },
+    {
+      "run_id": "shock_nodelta_seed7919",
+      "training_setting": "shock",
+      "policy_seed": 7919,
+      "action_seed": 907919,
+      "order_seed": 88001,
+      "mask_capacity_delta": true,
+      "learning_rate": 0.002,
+      "entropy_coefficient": 0.001
+    }
+  ]
+}
