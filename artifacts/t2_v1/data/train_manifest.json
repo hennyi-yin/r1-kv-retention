@@ -1,0 +1,10 @@
+{
+  "split": "train",
+  "count": 256,
+  "case_seed_start": 51000,
+  "prompt_version": "t2-synthetic-v1-nonthinking-codecue",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "cases_sha256": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+  "labels_sha256": "1ffe4ff665cfc9357299db74501c35f61474ef8e07c46b7e8fa1103698dd3598",
+  "final_test_generated": false
+}

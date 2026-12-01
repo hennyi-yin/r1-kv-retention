@@ -12,7 +12,7 @@ The current main branch contains only the original runtime. The T3 branch at com
 
 - The frozen model is Qwen3-1.7B BF16 at revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`.
 - A 9→32→1 Tanh MLP scores eligible blocks (353 trainable parameters). Features, in order: relative original position, last-layer key RMS / 10, value RMS / 10, resident tokens / 1024, current capacity / 1024, capacity change since the previous chunk / 1024, block token count / 16, original block index / 128, and constant 1.
-- Actions are sequential draws from a categorical distribution over the current eligible blocks. Groups use `original_position // 16`; groups containing positions below 8 or within the last 48 original positions are protected. The sampled block is physically deleted across layers and heads before choosing the next block. Greedy evaluation uses the highest eviction score; the lowest block ID breaks ties.
+- Actions are sequential draws from a categorical distribution over the current eligible blocks. Groups use `original_position // 16`; groups containing positions below 8 or within the last 48 original positions are protected. Each sampled block is removed from the available set before choosing the next block. Greedy evaluation uses the highest eviction score; the lowest block ID breaks ties.
 - Implementation detail: within one eviction event, selection removes each block from the candidate set and updates occupancy immediately, but batches physical tensor compaction until the event ends. There is no model forward between those decisions; surviving block statistics and protected anchors are unchanged. Conditional action probabilities still use the current candidate set.
 - During prefill, enforce a falling capacity before the next chunk and enforce the active capacity again after appending it. Stop all policy calls and eviction before revealing the question. Question and generated tokens can increase occupancy beyond the prefix budget.
 - The policy sees neither the query, gold answer, target position, case identity nor any future schedule values. The runner passes only cached-block features to the policy. Scoring happens after generation; evidence metadata is used only for offline validation analysis.
@@ -22,7 +22,7 @@ The current main branch contains only the original runtime. The T3 branch at com
 
 Use 256 synthetic cases, IDs `syn-v1-51000` through `syn-v1-51255`. Each independently generated context has 44 uniformly formatted records and a 1,024-token prefix. Targets cycle across the first, middle and last record thirds; the counts are 86/85/85. Padding uses neutral tokens and the assembled input is checked against the full chat template. All settings see the same cases in the same shuffled order.
 
-The generator is explicitly versioned as `t2-synthetic-v1-nonthinking-codecue`. It is a T2 bridge dataset, not an independently finalized T3 release even though its ID range follows T3's proposal. Exported manifests include context hashes, token spans and prompt version so T3 can check compatibility. Do not join a different generator's cases by ID alone.
+The generator is explicitly versioned as `t2-synthetic-v1-nonthinking-codecue`. It is a T2 bridge dataset, not an independently finalized T3 release even though its ID range follows T3's proposal. Exported manifests include context hashes, token spans and prompt version so T3 can check compatibility. Here `context_hash` is the SHA-256 of the UTF-8 token-ID array serialized with comma-space separators (Python's integer-list representation). Do not join a different generator's cases by ID alone.
 
 | Training setting | Capacity schedule | Mean nominal capacity |
 |---|---|---:|
@@ -48,7 +48,7 @@ Train three more `shock` policies with capacity-delta feature index 5 set to zer
 
 ## Validation and handoff
 
-Use 24 cases with seeds 52000–52023, balanced 8 per position stratum, and held-out early/late drops starting at chunks 6/10. Both have nominal budget 458,752 token-capacity units. Compare the 12 checkpoints plus sink/recent, maximum K-RMS (the direction in T3's proposal) and random eviction; full cache runs once per case. Report seed variation and validation-only paired case intervals. These cases are not an independent final test after analysis, and the T2 validation is not the full T3 evaluation matrix.
+Use 24 cases with seeds 52000–52023, balanced 8 per position stratum, and held-out early/late drops starting at chunks 6/10. Both have nominal budget 458,752 token-capacity units. Compare the 12 checkpoints plus sink/recent, maximum K-RMS (the direction in T3's proposal) and random eviction; full cache runs once per case. Also reconstruct three untrained policies from the same initialization seeds to distinguish actual learning from greedy selection induced by initialization. These controls are declared before viewing validation. Report seed variation and validation-only paired case intervals. These cases are not an independent final test after analysis, and the T2 validation is not the full T3 evaluation matrix.
 
 The final seed range 53000–53999 and natural-text cases remain untouched. The handoff includes nine main and three ablation checkpoints, their hashes, exact job configurations, data manifests, source hashes, raw learning records, a checkpoint index, and a report.
 

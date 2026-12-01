@@ -1,0 +1,39 @@
+{
+  "config": {
+    "run_id": "smoke_shock",
+    "training_setting": "shock",
+    "policy_seed": 7917,
+    "action_seed": 907917,
+    "order_seed": 88001,
+    "mask_capacity_delta": false,
+    "learning_rate": 0.002,
+    "entropy_coefficient": 0.001
+  },
+  "source_hashes": {
+    "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+    "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+    "scripts/t2_train.py": "2e406eb220c17e5af45af1594ebfaeb84a4b36fbf2d4c8d4e6508303939ee299",
+    "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+    "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+  },
+  "task_hash": "64c4cb06fc98fb530d979e57f815920233ff3ebcfee200a52c669da061ece77d",
+  "checkpoint_sha256": "f371985b59475eaa59879f484f47aff2687787f00aebbbf6e27822f85ea2672f",
+  "updates": 16,
+  "correct": 5,
+  "format_failures": 0,
+  "controller_delta_l2": 0.13574111331503425,
+  "checks": {
+    "finite_gradients": true,
+    "nonzero_controller_delta": true,
+    "checkpoint_exact_logits": true,
+    "llm_frozen": true,
+    "llm_gradient_count": 0,
+    "prefix_only": true,
+    "all_nonresurrection_checks_pass": true
+  },
+  "peak_allocated_bytes": 3568052224,
+  "wall_seconds": 14.723389099999622,
+  "mean_nominal_capacity": 448.0,
+  "mean_realized_prefix_occupancy": 318.0,
+  "mean_action_normalized_entropy": 0.9999737205058667
+}

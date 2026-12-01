@@ -4,11 +4,13 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 from t2_policy import RetentionPolicy, load_policy, save_policy
-from t2_runtime import capacities, schedule_for, strict_code_reward
+from t2_runtime import block_features, capacities, schedule_for, strict_code_reward
+from t2_train import external_training_cases
 
 
 class Contracts(unittest.TestCase):
@@ -47,6 +49,40 @@ class Contracts(unittest.TestCase):
             rows = [r for r in main if r["training_setting"] == setting]
             self.assertEqual(len(set(r["policy_seed"] for r in rows)), 3)
         self.assertTrue(all(r["order_seed"] == 88001 for r in main))
+
+    def test_block_protection_and_deferred_compaction_features(self):
+        positions = torch.arange(192)
+        layer = SimpleNamespace(keys=torch.randn(1, 2, 192, 4), values=torch.randn(1, 2, 192, 4))
+        cache = SimpleNamespace(layers=[layer])
+        candidates, features = block_features(cache, positions, 128, -64)
+        self.assertEqual(candidates.tolist(), list(range(1, 9)))
+        # Delete a non-protected interior block. Features of survivors must be
+        # unchanged except the resident occupancy component, which is updated.
+        chosen = candidates[2]
+        keep = positions//16 != chosen
+        shrunk = SimpleNamespace(layers=[SimpleNamespace(keys=layer.keys[:, :, keep, :],
+                                                        values=layer.values[:, :, keep, :])])
+        after_ids, after_features = block_features(shrunk, positions[keep], 128, -64)
+        expected = features[candidates != chosen].clone()
+        expected[:, 3] = int(keep.sum())/1024
+        self.assertTrue(torch.equal(after_ids, candidates[candidates != chosen]))
+        self.assertTrue(torch.allclose(expected, after_features, atol=1e-7))
+
+    def test_external_contract_rejects_final_data_and_duplicate_ids(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            case = dict(case_id="x", task_id="synthetic_code", split="final", prefix_ids=[1]*1024,
+                        query_ids=[2], decode={"strategy": "greedy"})
+            label = dict(case_id="x", task_id="synthetic_code", split="final", gold_aliases=["1234"])
+            (base/"cases").write_text(json.dumps(case)+"\n")
+            (base/"labels").write_text(json.dumps(label)+"\n")
+            with self.assertRaises(ValueError):
+                external_training_cases(base/"cases", base/"labels", base/"out", 1)
+            case["split"] = label["split"] = "train"
+            (base/"cases").write_text((json.dumps(case)+"\n")*2)
+            (base/"labels").write_text((json.dumps(label)+"\n")*2)
+            with self.assertRaises(ValueError):
+                external_training_cases(base/"cases", base/"labels", base/"out", 2)
 
 
 if __name__ == "__main__":

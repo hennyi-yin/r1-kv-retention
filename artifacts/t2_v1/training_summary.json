@@ -1,0 +1,487 @@
+{
+  "schema": "r1-t2-policy-v1",
+  "features": [
+    "relative_position",
+    "key_rms_div10",
+    "value_rms_div10",
+    "resident_div1024",
+    "capacity_div1024",
+    "capacity_delta_div1024",
+    "block_fraction",
+    "block_index_div128",
+    "constant"
+  ],
+  "main_runs": 9,
+  "ablation_runs": 3,
+  "runs": [
+    {
+      "config": {
+        "run_id": "fixed_seed7917",
+        "training_setting": "fixed",
+        "policy_seed": 7917,
+        "action_seed": 907917,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "b409078404630d9f4227be0dd4a711ed8145996d1b654f11136b793643d97f09",
+      "updates": 256,
+      "correct": 74,
+      "format_failures": 18,
+      "controller_delta_l2": 0.6016025367331631,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3558057984,
+      "wall_seconds": 257.95370009999897,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 364.0,
+      "mean_action_normalized_entropy": 0.9999640258392717
+    },
+    {
+      "config": {
+        "run_id": "episode_random_seed7917",
+        "training_setting": "episode_random",
+        "policy_seed": 7917,
+        "action_seed": 907917,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "a3df969bb23157d25018a81c7a2f3e718b283af99aa75d8fec3ec0e893c81eb4",
+      "updates": 256,
+      "correct": 60,
+      "format_failures": 17,
+      "controller_delta_l2": 0.581754203028663,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568108544,
+      "wall_seconds": 306.9823940999995,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 362.0,
+      "mean_action_normalized_entropy": 0.9997971492100763
+    },
+    {
+      "config": {
+        "run_id": "shock_seed7917",
+        "training_setting": "shock",
+        "policy_seed": 7917,
+        "action_seed": 907917,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e",
+      "updates": 256,
+      "correct": 82,
+      "format_failures": 12,
+      "controller_delta_l2": 0.7050765384579611,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568052224,
+      "wall_seconds": 300.9755976999986,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 318.0,
+      "mean_action_normalized_entropy": 0.9990821498777464
+    },
+    {
+      "config": {
+        "run_id": "fixed_seed7918",
+        "training_setting": "fixed",
+        "policy_seed": 7918,
+        "action_seed": 907918,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "f4cea40b50915ea54e507e04bd02ae4d3a3126b68234ef1ecb3aa5e19e11739b",
+      "updates": 256,
+      "correct": 64,
+      "format_failures": 22,
+      "controller_delta_l2": 0.7968584510039842,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3558057984,
+      "wall_seconds": 304.1380616999995,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 364.0,
+      "mean_action_normalized_entropy": 0.9960968534140875
+    },
+    {
+      "config": {
+        "run_id": "episode_random_seed7918",
+        "training_setting": "episode_random",
+        "policy_seed": 7918,
+        "action_seed": 907918,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "0fc2428b559ee9f9d93bae5a8eef23f3823f4ba931fe4f4e3f6a237548f464e9",
+      "updates": 256,
+      "correct": 70,
+      "format_failures": 15,
+      "controller_delta_l2": 0.7184978775031651,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568108544,
+      "wall_seconds": 283.3364468,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 362.0,
+      "mean_action_normalized_entropy": 0.9981305367432319
+    },
+    {
+      "config": {
+        "run_id": "shock_seed7918",
+        "training_setting": "shock",
+        "policy_seed": 7918,
+        "action_seed": 907918,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "7da489ea771e49be558025ae82420cbb4938b0a68704d484b01f32d385265bfc",
+      "updates": 256,
+      "correct": 81,
+      "format_failures": 21,
+      "controller_delta_l2": 0.9464155464519654,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568052224,
+      "wall_seconds": 302.01266419999956,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 318.0,
+      "mean_action_normalized_entropy": 0.9997188043246272
+    },
+    {
+      "config": {
+        "run_id": "fixed_seed7919",
+        "training_setting": "fixed",
+        "policy_seed": 7919,
+        "action_seed": 907919,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "e096f7584d47c7d5f8cd567e82ed1b57bf1a6ba66ec3de457fe8aff15e54eb30",
+      "updates": 256,
+      "correct": 68,
+      "format_failures": 15,
+      "controller_delta_l2": 0.8591463542912628,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3558057984,
+      "wall_seconds": 256.3900910000011,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 364.0,
+      "mean_action_normalized_entropy": 0.9992115778095275
+    },
+    {
+      "config": {
+        "run_id": "episode_random_seed7919",
+        "training_setting": "episode_random",
+        "policy_seed": 7919,
+        "action_seed": 907919,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "aa1a2c8b0bcf9d5d3cad8b3913ddba09126fc839a0615abecdef6b3ada605218",
+      "updates": 256,
+      "correct": 64,
+      "format_failures": 16,
+      "controller_delta_l2": 0.8313234892378718,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568108544,
+      "wall_seconds": 307.4867559999984,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 362.0,
+      "mean_action_normalized_entropy": 0.9997837840436765
+    },
+    {
+      "config": {
+        "run_id": "shock_seed7919",
+        "training_setting": "shock",
+        "policy_seed": 7919,
+        "action_seed": 907919,
+        "order_seed": 88001,
+        "mask_capacity_delta": false,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "730286340293054831d710bb5888595eef9882ee483beea065ebd3b40a45ff19",
+      "updates": 256,
+      "correct": 85,
+      "format_failures": 18,
+      "controller_delta_l2": 0.7328888607616415,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568052224,
+      "wall_seconds": 300.965284599999,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 318.0,
+      "mean_action_normalized_entropy": 0.9998319450198183
+    },
+    {
+      "config": {
+        "run_id": "shock_nodelta_seed7917",
+        "training_setting": "shock",
+        "policy_seed": 7917,
+        "action_seed": 907917,
+        "order_seed": 88001,
+        "mask_capacity_delta": true,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "6274c7562a99dae61869a08c9fd1c791b250d1c3fd0512c09a11633c3b14dc5a",
+      "updates": 256,
+      "correct": 82,
+      "format_failures": 12,
+      "controller_delta_l2": 0.6931863458076898,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568052224,
+      "wall_seconds": 310.2152707999994,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 318.0,
+      "mean_action_normalized_entropy": 0.9990837771879868
+    },
+    {
+      "config": {
+        "run_id": "shock_nodelta_seed7918",
+        "training_setting": "shock",
+        "policy_seed": 7918,
+        "action_seed": 907918,
+        "order_seed": 88001,
+        "mask_capacity_delta": true,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "954e21861c3c22156d74d8aab5029de13e509b8ba9bd6f6eb02346b6f1f63b69",
+      "updates": 256,
+      "correct": 81,
+      "format_failures": 22,
+      "controller_delta_l2": 0.9699638878582657,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568052224,
+      "wall_seconds": 304.87557690000176,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 318.0,
+      "mean_action_normalized_entropy": 0.9996594146844998
+    },
+    {
+      "config": {
+        "run_id": "shock_nodelta_seed7919",
+        "training_setting": "shock",
+        "policy_seed": 7919,
+        "action_seed": 907919,
+        "order_seed": 88001,
+        "mask_capacity_delta": true,
+        "learning_rate": 0.002,
+        "entropy_coefficient": 0.001
+      },
+      "source_hashes": {
+        "scripts/t2_policy.py": "b978cb18e2add01f7df338e9d11851a1afd1feb26dd015ed26a0545a6b921561",
+        "scripts/t2_runtime.py": "85726b25df2f9ccf36cc920e77e034b4c9b9fd1561549e76b729273ac606766c",
+        "scripts/t2_train.py": "c9a1a8bb69c29455fc463e690ae4a461e5e6146b62fe156fc0bbc22642f7ca7f",
+        "scripts/r1_common.py": "e486e2d6b80b7efc29bde2fc3c71eab592470815b539325a514da468b72fa78d",
+        "scripts/r1_feasibility.py": "740207497905dd62b4d76ae7f1018a0783d611f6835cfb1c3365b3893d203723"
+      },
+      "task_hash": "c14513774daafe9e2df0aaaba32bdbfb1281807d69d217b104a19628fe136ef5",
+      "checkpoint_sha256": "415fdc1f2b8d857dcab7267e3e5fababf422ea3f68f480210ac51f9cb5748c95",
+      "updates": 256,
+      "correct": 85,
+      "format_failures": 18,
+      "controller_delta_l2": 0.6200750466167955,
+      "checks": {
+        "finite_gradients": true,
+        "nonzero_controller_delta": true,
+        "checkpoint_exact_logits": true,
+        "llm_frozen": true,
+        "llm_gradient_count": 0,
+        "prefix_only": true,
+        "all_nonresurrection_checks_pass": true
+      },
+      "peak_allocated_bytes": 3568052224,
+      "wall_seconds": 307.57213240000056,
+      "mean_nominal_capacity": 448.0,
+      "mean_realized_prefix_occupancy": 318.0,
+      "mean_action_normalized_entropy": 0.9998314812693494
+    }
+  ],
+  "final_test_generated": false
+}

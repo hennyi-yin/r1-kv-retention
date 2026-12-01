@@ -30,11 +30,13 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 ### T2 · RL training and ablation
 
-- [ ] **T2.1 · Define the policy and training interface.** Specify available features, valid eviction actions, reward, and checkpoint format. Adapt the pilot REINFORCE policy to the shared environment.
-- [ ] **T2.2 · Configure the three training settings.** Define fixed, per-episode randomized, and within-episode shock schedules. Match case counts and update budgets, and record the realized capacities. Use separate, recorded seeds for policy training and task sampling.
-- [ ] **T2.3 · Validate learning on a short run.** Check finite gradients, controller parameter updates, frozen LLM weights, and checkpoint loading. Inspect reward frequency and action distributions so that a failed training setup is distinguishable from a valid negative result.
-- [ ] **T2.4 · Define and verify the main training matrix.** Give T1 the nine job configurations, track completed checkpoints against that matrix, and summarize learning curves and variation across three policy seeds. Select settings on validation data before opening the final test split.
-- [ ] **T2.5 · Analyze one focused ablation if the schedule permits.** Compare the same controller with and without capacity-change or history features under the same training budget. Report the result and any learning limitations.
+**Delivery (Dec 1):** [T2 report](T2_REPORT.md), [protocol and interface](T2_PROTOCOL.md), and [checkpoint index](../artifacts/t2_v1/checkpoint_index.json). The items below are complete under the documented T2 runtime bridge. A joint check against the finalized T1 runtime and T3 data/scorer remains a shared integration task.
+
+- [x] **T2.1 · Define the policy and training interface.** Specify available features, valid eviction actions, reward, and checkpoint format. Adapt the pilot REINFORCE policy to the shared environment.
+- [x] **T2.2 · Configure the three training settings.** Define fixed, per-episode randomized, and within-episode shock schedules. Match case counts and update budgets, and record the realized capacities. Use separate, recorded seeds for policy training and task sampling.
+- [x] **T2.3 · Validate learning on a short run.** Check finite gradients, controller parameter updates, frozen LLM weights, and checkpoint loading. Inspect reward frequency and action distributions so that a failed training setup is distinguishable from a valid negative result.
+- [x] **T2.4 · Define and verify the main training matrix.** Give T1 the nine job configurations, track completed checkpoints against that matrix, and summarize learning curves and variation across three policy seeds. Select settings on validation data before opening the final test split.
+- [x] **T2.5 · Analyze one focused ablation if the schedule permits.** Compare the same controller with and without capacity-change or history features under the same training budget. Report the result and any learning limitations.
 
 **Done when:** T1 can run the declared training configurations and T3 can load every final policy without changing the environment or scorer.
 

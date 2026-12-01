@@ -39,4 +39,17 @@ See [task packages and milestones](docs/MILESTONES.md) for the team plan.
 - Hold minimum and cumulative budgets comparable while varying shock timing, and reserve unseen trajectories for testing.
 - Add a natural-text retrieval task, match constraints across policies, and report accuracy, resident KV bytes, and policy overhead.
 
+## T2 training and ablation delivery
+
+The versioned T2 implementation adds three training regimes with three policy seeds each, plus a three-seed capacity-delta feature ablation. Its strict synthetic scorer and prefix-only decision boundary follow the T3 M1 proposal. The original pilot runner above is unchanged.
+
+- [Training protocol and T1/T3 interface](docs/T2_PROTOCOL.md)
+- [Training, validation, and ablation report](docs/T2_REPORT.md)
+- [Twelve checkpoints and their configurations](artifacts/t2_v1/checkpoint_index.json) — filter `role == "main"` for the nine main policies
+- [Audited artifacts, compressed raw records, manifests, and figures](artifacts/t2_v1/)
+
+Use `scripts/t2_train.py` for new runs, `scripts/t2_validate.py` for the validation comparison, and `scripts/t2_policy.py` to load a checkpoint. Run `python -m unittest discover -s tests -v` for the CPU contracts and `python scripts/t2_check_release.py` to verify the published artifacts. Analysis dependencies are pinned in `requirements-t2-analysis.txt`; install CUDA PyTorch as above.
+
+This delivery uses a documented T2 runtime bridge. Final integration with the shared T1 environment, the full T3 test matrix, and natural-text evaluation remain separate tasks. The recorded validation results are not final-test results.
+
 Related work: [Learning to Evict from Key-Value Cache](https://arxiv.org/html/2602.10238v2), [ForesightKV](https://arxiv.org/html/2602.03203v1), and [DistillCache](https://arxiv.org/html/2608.08878v1).

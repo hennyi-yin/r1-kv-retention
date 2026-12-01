@@ -1,0 +1,16 @@
+{
+  "schedules": [
+    "early_drop",
+    "late_drop"
+  ],
+  "case_count": 24,
+  "evaluation_seed_start": 650000,
+  "initial_policy_seeds": [
+    7917,
+    7918,
+    7919
+  ],
+  "source_sha256": "6044dc968eac2ef232be8264f3473fad8503d9ee0f381bd02a7c101a46ea5dc0",
+  "checkpoint_selection": "none; predeclared last update",
+  "final_test_generated": false
+}

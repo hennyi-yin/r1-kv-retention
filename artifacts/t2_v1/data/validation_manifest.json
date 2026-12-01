@@ -1,0 +1,10 @@
+{
+  "split": "validation",
+  "count": 24,
+  "case_seed_start": 52000,
+  "prompt_version": "t2-synthetic-v1-nonthinking-codecue",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "cases_sha256": "880148ac39bf7c94fccda9e5b3a322fc5824127526f04c869d00fbfb7b5803b3",
+  "labels_sha256": "b0c797f4feb1b4d63dcf889c1b4de92bed7ee1e59fbf4314c8ce78338a7030af",
+  "final_test_generated": false
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 from r1_common import ROOT, append, dump, load, sha
-from t2_policy import load_policy
+from t2_policy import RetentionPolicy, load_policy
 from t2_runtime import run_episode
 from t2_train import decode_row, prepare_cases
 
@@ -21,6 +21,12 @@ def main():
     if output.exists() and any(output.iterdir()):
         raise RuntimeError("Validation requires a fresh output directory")
     index = json.loads((root/"completion_index.json").read_text(encoding="utf-8"))
+    output.mkdir(parents=True, exist_ok=True)
+    (output/"source.py").write_bytes(Path(__file__).read_bytes())
+    dump(output/"protocol.json", {"schedules": ["early_drop", "late_drop"],
+         "case_count": args.limit, "evaluation_seed_start": 650000,
+         "initial_policy_seeds": [7917, 7918, 7919], "source_sha256": sha(__file__),
+         "checkpoint_selection": "none; predeclared last update", "final_test_generated": False})
     model, tok = load()
     pairs = prepare_cases(tok, output/"data/validation", args.limit, "validation")
     train_manifest = json.loads((root/"data/train/manifest.json").read_text(encoding="utf-8"))
@@ -29,6 +35,9 @@ def main():
         raise RuntimeError("Training/validation context overlap")
     specs = [("full_cache", None, None)]
     specs += [(m, None, None) for m in ["sink_recent", "k_norm", "random"]]
+    for seed in [7917, 7918, 7919]:
+        specs.append(("rl", None, {"run_id": f"initial_seed{seed}", "policy_seed": seed,
+                                   "training_setting": "initial", "mask_capacity_delta": False}))
     for run in index["runs"]:
         checkpoint = root/"runs"/run["config"]["run_id"]/"policy.pt"
         if sha(checkpoint) != run["checkpoint_sha256"]:
@@ -36,7 +45,13 @@ def main():
         specs.append(("rl", checkpoint, run["config"]))
     cells = []
     for method, checkpoint, config in specs:
-        policy = load_policy(checkpoint, "cuda")[0] if checkpoint else None
+        if checkpoint:
+            policy = load_policy(checkpoint, "cuda")[0]
+        elif config:
+            torch.manual_seed(config["policy_seed"])
+            policy = RetentionPolicy().cuda().eval()
+        else:
+            policy = None
         policy_id = config["run_id"] if config else method
         schedules = ["fixed_512"] if method == "full_cache" else ["early_drop", "late_drop"]
         for schedule in schedules:
@@ -46,7 +61,8 @@ def main():
                 row = decode_row(tok, row, label)
                 row.update(policy_id=policy_id, policy_seed=config["policy_seed"] if config else None,
                            training_setting=config["training_setting"] if config else None,
-                           mask_capacity_delta=config["mask_capacity_delta"] if config else None)
+                           mask_capacity_delta=config["mask_capacity_delta"] if config else None,
+                           evaluation_seed=650000+i)
                 evidence = label["evidence_token_span"]
                 row["evidence_fully_retained"] = set(range(*evidence)).issubset(row["prefix_positions"])
                 append(output/"episodes.jsonl", row)
