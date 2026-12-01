@@ -20,3 +20,10 @@ Use this log at each **Tuesday check-in** to record what was completed, what the
 - Next week: [Deliverables and target dates]
 - Schedule: [On track / at risk; any buffer used or optional work dropped]
 ```
+
+## Tuesday, December 1, 2026 · T2 compatibility update
+
+- **Completed:** Adopted the T3 branch protocol in versioned prefix-v2 code; strict scoring, non-thinking Code cue, prefix freeze, shared capacity/protection rules, checkpoint index and atomic update recovery. Three real Qwen/MPS/FP16 short runs passed; selected-prompt format failures were zero. See [acceptance report](T2_T3_MILESTONE_20261201.md).
+- **Learning result:** Each selected-prompt run used 16 episodes and two updates. ID validation remained 7/12 executions on six matched cases. This validates the pipeline, not RL superiority.
+- **Integration:** Local candidate branch `codex/t2-t3-prefix-v2` starts from T3 commit `9a0e721`; independent source checks, regression tests and a real T3-schema external-case run passed.
+- **Outstanding:** Nine main checkpoints remain 0/9; optional ablation deferred. Target-environment resource budget, natural-task/closed-book/final evaluator and full profiling must be integrated before project-wide M2/M3 completion. Final data remain closed.

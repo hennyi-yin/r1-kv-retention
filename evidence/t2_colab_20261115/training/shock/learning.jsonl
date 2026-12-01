@@ -1,0 +1,12 @@
+{"update": 1, "episodes": 8, "loss": -11.184611320495605, "reward_mean": 0.25, "entropy": 2.626328945159912, "grad_norm_preclip": 0.10322346538305283, "baseline_after_update": 0.475}
+{"update": 2, "episodes": 16, "loss": -15.661823272705078, "reward_mean": 0.125, "entropy": 2.6263465881347656, "grad_norm_preclip": 0.3108595907688141, "baseline_after_update": 0.44}
+{"update": 3, "episodes": 24, "loss": 8.226513862609863, "reward_mean": 0.625, "entropy": 2.626335620880127, "grad_norm_preclip": 0.33687669038772583, "baseline_after_update": 0.4585}
+{"update": 4, "episodes": 32, "loss": 24.14248275756836, "reward_mean": 1.0, "entropy": 2.626324415206909, "grad_norm_preclip": 0.2824735641479492, "baseline_after_update": 0.51265}
+{"update": 5, "episodes": 40, "loss": -11.755791664123535, "reward_mean": 0.25, "entropy": 2.6262991428375244, "grad_norm_preclip": 0.05062862113118172, "baseline_after_update": 0.48638500000000007}
+{"update": 6, "episodes": 48, "loss": -5.008206367492676, "reward_mean": 0.375, "entropy": 2.6262710094451904, "grad_norm_preclip": 0.2671729624271393, "baseline_after_update": 0.47524650000000007}
+{"update": 7, "episodes": 56, "loss": 6.664852142333984, "reward_mean": 0.625, "entropy": 2.626236915588379, "grad_norm_preclip": 0.03467022627592087, "baseline_after_update": 0.49022185000000007}
+{"update": 8, "episodes": 64, "loss": 22.740554809570312, "reward_mean": 1.0, "entropy": 2.626193046569824, "grad_norm_preclip": 0.045606579631567, "baseline_after_update": 0.541199665}
+{"update": 9, "episodes": 72, "loss": -24.184667587280273, "reward_mean": 0.0, "entropy": 2.6261677742004395, "grad_norm_preclip": 0.052486591041088104, "baseline_after_update": 0.48707969850000005}
+{"update": 10, "episodes": 80, "loss": -21.785587310791016, "reward_mean": 0.0, "entropy": 2.6261098384857178, "grad_norm_preclip": 0.13971593976020813, "baseline_after_update": 0.43837172865000007}
+{"update": 11, "episodes": 88, "loss": 13.876703262329102, "reward_mean": 0.75, "entropy": 2.626089334487915, "grad_norm_preclip": 0.07901216298341751, "baseline_after_update": 0.46953455578500003}
+{"update": 12, "episodes": 96, "loss": 23.651294708251953, "reward_mean": 1.0, "entropy": 2.626053810119629, "grad_norm_preclip": 0.05237582325935364, "baseline_after_update": 0.5225811002065}

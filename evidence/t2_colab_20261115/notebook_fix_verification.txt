@@ -1,0 +1,9 @@
+Command: .venv-mps/bin/python -m pytest tests -q
+Observed result: 32 passed in 3.78s (exit 0).
+Notebook: nbformat.validate passed and all Python cells parsed.
+Regression scope: repeated upload, source hash mismatch/path traversal, independent output directories, lost globals, complete evaluation reuse, and source-independent output download.
+
+2026-11-16 final analysis verification:
+Command: .venv-mps/bin/python -m pytest tests -q
+Observed result: 40 passed in 3.72s (exit 0).
+Notebook/code parse, all results-report links, unchanged complete-archive CRC/SHA256, and paired diagnostic assertions passed. Three generated analysis figures visually checked. No new GPU runs or ZIP packages created during result analysis.

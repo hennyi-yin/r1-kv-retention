@@ -1,0 +1,67 @@
+{
+  "m2_jobs": 3,
+  "main_jobs": 9,
+  "freeze_status": "candidate_pending_real_M2",
+  "jobs": [
+    {
+      "file": "m2-fixed-s7917.json",
+      "sha256": "a5c33921d598e8379f6d1a5e9bd5fc95832d104e9dbbe71093ead811e23f70c8",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "m2-episode_random-s7917.json",
+      "sha256": "3a6b9cdac366f35fe8e9eb7f6b86a78161531e9bff334b0e9ca45a50813725ed",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "m2-shock-s7917.json",
+      "sha256": "c50cb9a72f586b20c96b7e8e211a23ae66b3fea8141389b9a6f4fda34b651064",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-fixed-s7917.json",
+      "sha256": "916dcbe853407575d143bb6fb70bb9b62075d140ad7933b1570bd95f0df6303a",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-fixed-s15511.json",
+      "sha256": "6ff4a3da9def4f4d7f931e570c21e78433275d9549cbe3404c1590d964256aef",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-fixed-s29009.json",
+      "sha256": "5a78a5dbf111f0c1985fa4874abff72b810868ca7b96b8975626dd0144389214",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-episode_random-s7917.json",
+      "sha256": "e0c4c3cd2d7b0a08774b43f62b63eff5ebb16ee3f4cf39091be149f850b6b3a7",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-episode_random-s15511.json",
+      "sha256": "757c6638b15f70e958b6fefad4e445a0508f02972ec5925f23ad623e51bc0ea3",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-episode_random-s29009.json",
+      "sha256": "23d72a8144d2de428f2cdb95b449e30ef6fb6e1dbfbb031cd37f4f8c4061019f",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-shock-s7917.json",
+      "sha256": "ec3ef79a1f9282dd822a6f0a59390fcc8eca6a77a0bc44ed61f793789b73da7d",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-shock-s15511.json",
+      "sha256": "ae80745e83f552ab55b385f2876eab75185adbc1b137e00e5a772eec4c7cd385",
+      "status": "declared_not_run"
+    },
+    {
+      "file": "main-shock-s29009.json",
+      "sha256": "9a13f206dc11c0412358de3ce503510d83cd01fa548a95cb890d60fa84fc32cb",
+      "status": "declared_not_run"
+    }
+  ]
+}

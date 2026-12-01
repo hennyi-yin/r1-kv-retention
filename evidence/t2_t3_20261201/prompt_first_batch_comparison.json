@@ -1,0 +1,10 @@
+{
+  "scope": "First batch before any update; same initialized policy/action seed/cases; development data only",
+  "matched_prefix_selections": 8,
+  "cases": 8,
+  "plain_reward_count": 3.0,
+  "code_cue_reward_count": 6.0,
+  "plain_format_failures": 3,
+  "code_cue_format_failures": 0,
+  "interpretation": "Query prompt changes rewards despite identical prefix retention; this is not RL improvement."
+}

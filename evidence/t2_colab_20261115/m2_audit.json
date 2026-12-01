@@ -1,0 +1,27 @@
+{
+  "stage": "m2",
+  "expected": 3,
+  "complete_real_runs": 3,
+  "runs": [
+    {
+      "run_id": "m2-episode_random-s7917",
+      "directory": "/content/t2_results/t2_m2_retry_n3e0oy42/runs/m2-episode_random-s7917",
+      "status": "complete",
+      "issues": []
+    },
+    {
+      "run_id": "m2-fixed-s7917",
+      "directory": "/content/t2_results/t2_m2_retry_n3e0oy42/runs/m2-fixed-s7917",
+      "status": "complete",
+      "issues": []
+    },
+    {
+      "run_id": "m2-shock-s7917",
+      "directory": "/content/t2_results/t2_m2_retry_n3e0oy42/runs/m2-shock-s7917",
+      "status": "complete",
+      "issues": []
+    }
+  ],
+  "consistent_environment": true,
+  "pass": true
+}

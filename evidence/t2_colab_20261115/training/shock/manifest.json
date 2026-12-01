@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "config_sha256": "16a7ccc5f9f6347d1b72be74d9732f414ef3f6e59841f47a95c17875172e3203",
+  "backend": {
+    "backend": "qwen_cuda",
+    "precision": "fp16",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "gpu": "Tesla T4",
+    "device": "cuda",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "local_model_override": false,
+    "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+    "gate": {
+      "pass": true,
+      "position_and_mask_pass": true,
+      "pre_drop_post_append_pass": true,
+      "decode_cap_pass": true,
+      "irreversible_recovery_pass": true,
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "device": "cuda",
+      "precision": "fp16",
+      "runtime_sha256": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+      "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+      "eviction_sha256": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+      "protocol_sha256": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "evidence": "/content/t2_results/t2_m2_retry_n3e0oy42/gate",
+      "review_status": "automated_checks_T1_review_pending",
+      "episode_seconds": [
+        2.1137653380000074,
+        1.2497064379999756,
+        1.288571943000079,
+        1.5571769890000269,
+        1.182777486999953,
+        1.020574623000016,
+        1.2486561900000197,
+        1.2754981719999705,
+        1.034573769000076
+      ],
+      "source": {
+        "git_head": "a44dc3d7a0353b7ce4ff0636f26a0df3251907b3",
+        "source_sha256": {
+          "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+          "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+          "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+          "scripts/t2/eviction.py": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+          "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+          "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+          "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+          "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+          "scripts/t2_run.py": "919618719483052ce56d7fbc9c917c9b812626d9788b137f34b5127ae4eae19d",
+          "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a"
+        }
+      }
+    },
+    "quality_metric": "synthetic_four_digit_EM"
+  },
+  "source": {
+    "git_head": "a44dc3d7a0353b7ce4ff0636f26a0df3251907b3",
+    "source_sha256": {
+      "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+      "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+      "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+      "scripts/t2/eviction.py": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+      "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+      "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+      "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+      "scripts/t2_run.py": "919618719483052ce56d7fbc9c917c9b812626d9788b137f34b5127ae4eae19d",
+      "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a"
+    }
+  },
+  "integrity": {
+    "finite_gradients": true,
+    "controller_delta_l2": 0.1956570299319197,
+    "checkpoint_logits_identical": true,
+    "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+    "backend_weights_unchanged": true,
+    "backend_frozen_no_grads": true,
+    "positive_reward_count": 48,
+    "reward_rate": 0.5,
+    "initial_validation": 0.484375,
+    "best_validation": 0.53125,
+    "best_update": 8,
+    "realized_token_weighted_capacity": 384.1841726618705,
+    "seconds": 514.925107132,
+    "backend": "qwen_cuda",
+    "pass": true
+  },
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130"
+}

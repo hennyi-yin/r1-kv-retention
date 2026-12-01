@@ -1,0 +1,330 @@
+{
+  "scope": "EXPLORATORY VALIDATION PILOT; not final test or a multi-seed result",
+  "independent_cases": 32,
+  "policy_training_seeds": [
+    7917
+  ],
+  "eval_episodes": 896,
+  "primary_shock_minus_episode_random": {
+    "estimate": 0.015625,
+    "case_bootstrap_95_ci": [
+      0.0,
+      0.046875
+    ],
+    "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+    "degenerate_empirical_distribution": false,
+    "valid_for_equivalence_claim": false
+  },
+  "timing_early_minus_late": {
+    "fixed": {
+      "estimate": 0.25,
+      "case_bootstrap_95_ci": [
+        0.09375,
+        0.40625
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": false,
+      "valid_for_equivalence_claim": false
+    },
+    "episode_random": {
+      "estimate": 0.25,
+      "case_bootstrap_95_ci": [
+        0.09375,
+        0.40625
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": false,
+      "valid_for_equivalence_claim": false
+    },
+    "shock": {
+      "estimate": 0.28125,
+      "case_bootstrap_95_ci": [
+        0.125,
+        0.4375
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": false,
+      "valid_for_equivalence_claim": false
+    },
+    "recent": {
+      "estimate": 0.25,
+      "case_bootstrap_95_ci": [
+        0.09375,
+        0.40625
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": false,
+      "valid_for_equivalence_claim": false
+    },
+    "norm": {
+      "estimate": 0.1875,
+      "case_bootstrap_95_ci": [
+        0.0625,
+        0.34375
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": false,
+      "valid_for_equivalence_claim": false
+    },
+    "random": {
+      "estimate": 0.0625,
+      "case_bootstrap_95_ci": [
+        0.0,
+        0.15625
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": false,
+      "valid_for_equivalence_claim": false
+    },
+    "full": {
+      "estimate": 0.0,
+      "case_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "interpretation": "Descriptive bootstrap percentiles on reused validation data; not a confidence guarantee.",
+      "degenerate_empirical_distribution": true,
+      "valid_for_equivalence_claim": false
+    }
+  },
+  "training_integrity": {
+    "fixed": {
+      "finite_gradients": true,
+      "controller_delta_l2": 0.12525613169630542,
+      "checkpoint_logits_identical": true,
+      "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "positive_reward_count": 41,
+      "reward_rate": 0.4270833333333333,
+      "initial_validation": 0.484375,
+      "best_validation": 0.53125,
+      "best_update": 8,
+      "realized_token_weighted_capacity": 384.0,
+      "seconds": 542.8400543250001,
+      "backend": "qwen_cuda",
+      "pass": true
+    },
+    "episode_random": {
+      "finite_gradients": true,
+      "controller_delta_l2": 0.17638142852998442,
+      "checkpoint_logits_identical": true,
+      "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "positive_reward_count": 39,
+      "reward_rate": 0.40625,
+      "initial_validation": 0.484375,
+      "best_validation": 0.53125,
+      "best_update": 4,
+      "realized_token_weighted_capacity": 384.0,
+      "seconds": 526.8370091229999,
+      "backend": "qwen_cuda",
+      "pass": true
+    },
+    "shock": {
+      "finite_gradients": true,
+      "controller_delta_l2": 0.1956570299319197,
+      "checkpoint_logits_identical": true,
+      "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "positive_reward_count": 48,
+      "reward_rate": 0.5,
+      "initial_validation": 0.484375,
+      "best_validation": 0.53125,
+      "best_update": 8,
+      "realized_token_weighted_capacity": 384.1841726618705,
+      "seconds": 514.925107132,
+      "backend": "qwen_cuda",
+      "pass": true
+    }
+  },
+  "bootstrap_seed": 601121,
+  "bootstrap_replicates": 10000,
+  "inference_warning": "These validation cases were used for checkpoint selection. Intervals are descriptive only; final-test inference and seed uncertainty remain pending. A zero-width bootstrap interval cannot establish equivalence.",
+  "provenance": {
+    "fixed": {
+      "config_sha256": "4941ad19a2377505dac5ea37f0c614fab2032907a2aa676b258319640c83cd45",
+      "checkpoint_sha256": "c3cf8fc6b3fc8daa23a5c8434a91da2e70d2e02fb69db948130094070adb540c",
+      "episodes_sha256": "91c6e005afffaab84e582ec7e0661391ce2413ea73fdf3e9c02fd4962d3eab3a",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "fp16",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "gpu": "Tesla T4",
+        "device": "cuda",
+        "model_id": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "local_model_override": false,
+        "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+        "gate": {
+          "pass": true,
+          "position_and_mask_pass": true,
+          "pre_drop_post_append_pass": true,
+          "decode_cap_pass": true,
+          "irreversible_recovery_pass": true,
+          "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "device": "cuda",
+          "precision": "fp16",
+          "runtime_sha256": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+          "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+          "eviction_sha256": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+          "protocol_sha256": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+          "evidence": "/content/t2_results/t2_m2_retry_n3e0oy42/gate",
+          "review_status": "automated_checks_T1_review_pending",
+          "episode_seconds": [
+            2.1137653380000074,
+            1.2497064379999756,
+            1.288571943000079,
+            1.5571769890000269,
+            1.182777486999953,
+            1.020574623000016,
+            1.2486561900000197,
+            1.2754981719999705,
+            1.034573769000076
+          ],
+          "source": {
+            "git_head": "a44dc3d7a0353b7ce4ff0636f26a0df3251907b3",
+            "source_sha256": {
+              "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+              "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+              "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+              "scripts/t2/eviction.py": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+              "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+              "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+              "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+              "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+              "scripts/t2_run.py": "919618719483052ce56d7fbc9c917c9b812626d9788b137f34b5127ae4eae19d",
+              "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a"
+            }
+          }
+        },
+        "quality_metric": "synthetic_four_digit_EM"
+      }
+    },
+    "episode_random": {
+      "config_sha256": "50f68f152facd00e5ad2b8cd8a2cab8ade8ff51ae8e9037f350674845f36c405",
+      "checkpoint_sha256": "08ac016f1d8de6e35a8d0656e7c391ffc5ea095c322c78dcbaedcc8e7ee8e78a",
+      "episodes_sha256": "4b5a2f127d509d754c790733008e70c9e4b264f1658e8dd2c97b601a49c8f171",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "fp16",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "gpu": "Tesla T4",
+        "device": "cuda",
+        "model_id": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "local_model_override": false,
+        "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+        "gate": {
+          "pass": true,
+          "position_and_mask_pass": true,
+          "pre_drop_post_append_pass": true,
+          "decode_cap_pass": true,
+          "irreversible_recovery_pass": true,
+          "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "device": "cuda",
+          "precision": "fp16",
+          "runtime_sha256": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+          "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+          "eviction_sha256": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+          "protocol_sha256": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+          "evidence": "/content/t2_results/t2_m2_retry_n3e0oy42/gate",
+          "review_status": "automated_checks_T1_review_pending",
+          "episode_seconds": [
+            2.1137653380000074,
+            1.2497064379999756,
+            1.288571943000079,
+            1.5571769890000269,
+            1.182777486999953,
+            1.020574623000016,
+            1.2486561900000197,
+            1.2754981719999705,
+            1.034573769000076
+          ],
+          "source": {
+            "git_head": "a44dc3d7a0353b7ce4ff0636f26a0df3251907b3",
+            "source_sha256": {
+              "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+              "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+              "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+              "scripts/t2/eviction.py": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+              "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+              "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+              "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+              "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+              "scripts/t2_run.py": "919618719483052ce56d7fbc9c917c9b812626d9788b137f34b5127ae4eae19d",
+              "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a"
+            }
+          }
+        },
+        "quality_metric": "synthetic_four_digit_EM"
+      }
+    },
+    "shock": {
+      "config_sha256": "8de5ae957d00fee1f3c98a89b5e418440d7a350bf85943b581966bdc30232e33",
+      "checkpoint_sha256": "f2128089269240e0e02a2dfdfc5f44567def48c8e0ccff9eee3fcffc1bb34352",
+      "episodes_sha256": "cf6390220b511fdaf08b241d90c112bfb39162094a8ab4cc5284cab3de000ad4",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "fp16",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "gpu": "Tesla T4",
+        "device": "cuda",
+        "model_id": "Qwen/Qwen3-1.7B",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "local_model_override": false,
+        "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+        "gate": {
+          "pass": true,
+          "position_and_mask_pass": true,
+          "pre_drop_post_append_pass": true,
+          "decode_cap_pass": true,
+          "irreversible_recovery_pass": true,
+          "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "device": "cuda",
+          "precision": "fp16",
+          "runtime_sha256": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+          "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+          "eviction_sha256": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+          "protocol_sha256": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+          "evidence": "/content/t2_results/t2_m2_retry_n3e0oy42/gate",
+          "review_status": "automated_checks_T1_review_pending",
+          "episode_seconds": [
+            2.1137653380000074,
+            1.2497064379999756,
+            1.288571943000079,
+            1.5571769890000269,
+            1.182777486999953,
+            1.020574623000016,
+            1.2486561900000197,
+            1.2754981719999705,
+            1.034573769000076
+          ],
+          "source": {
+            "git_head": "a44dc3d7a0353b7ce4ff0636f26a0df3251907b3",
+            "source_sha256": {
+              "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+              "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+              "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+              "scripts/t2/eviction.py": "5671eb5e88ce488e15166539bc087a53268aeaba2411010dddf872a938c487b9",
+              "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+              "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+              "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+              "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+              "scripts/t2_run.py": "919618719483052ce56d7fbc9c917c9b812626d9788b137f34b5127ae4eae19d",
+              "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a"
+            }
+          }
+        },
+        "quality_metric": "synthetic_four_digit_EM"
+      }
+    }
+  },
+  "analysis_script_sha256": "b828c0dbe8067894a9ba9fb9fcb63d25dea119e6fa54466c84f221109313ecc0",
+  "label_rule": "Training regime is read from config.json; legacy episode.regime is not used."
+}

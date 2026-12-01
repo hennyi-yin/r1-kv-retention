@@ -1,0 +1,91 @@
+{
+  "schema_version": "t2-t3-prefix-v2",
+  "stage": "main",
+  "expected": 9,
+  "complete_real_runs": 0,
+  "consistent_environment_source_and_bank": true,
+  "pass": false,
+  "checkpoints": [
+    {
+      "checkpoint_id": "v2-main-episode_random-s15511-best",
+      "training_setting": "episode_random",
+      "policy_seed": 15511,
+      "run_id": "v2-main-episode_random-s15511",
+      "config_sha256": "92afeb9d7e1164151fe242229b480595c9074508e1a8c4b3ee9c60c1ef217408",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-episode_random-s29009-best",
+      "training_setting": "episode_random",
+      "policy_seed": 29009,
+      "run_id": "v2-main-episode_random-s29009",
+      "config_sha256": "c6bc2bc4974e0bae5b5109124f27e609cdd329e591b537e63197c30552c62f9a",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-episode_random-s7917-best",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "run_id": "v2-main-episode_random-s7917",
+      "config_sha256": "9ce45b4373728fd1d5d46220ae9dea53ec0ab2e1fa733b3d69ff97c326f24dfe",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-fixed-s15511-best",
+      "training_setting": "fixed",
+      "policy_seed": 15511,
+      "run_id": "v2-main-fixed-s15511",
+      "config_sha256": "12e1e85cb918704a34524e946b890ccf1adc3ad7e282e90fa456b6ed40d7b347",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-fixed-s29009-best",
+      "training_setting": "fixed",
+      "policy_seed": 29009,
+      "run_id": "v2-main-fixed-s29009",
+      "config_sha256": "436e3b78fa8d3ee0f7acc3bf886e066bf0d3bcaa73e84381f664e2e7c0d28b87",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-fixed-s7917-best",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "run_id": "v2-main-fixed-s7917",
+      "config_sha256": "c7006bf24f80db058098f0b62bd52dfbe4562521b018ac6160e841878d367c2e",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-shock-s15511-best",
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "run_id": "v2-main-shock-s15511",
+      "config_sha256": "36f234403e982da01f391cc00f5efe045e7fb93e819accdeeea71bf3e1adefbd",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-shock-s29009-best",
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "run_id": "v2-main-shock-s29009",
+      "config_sha256": "dd227fac7c7fd41e9298853085e2616940a23faecb708b8591687d8d90e7fecb",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "checkpoint_id": "v2-main-shock-s7917-best",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "run_id": "v2-main-shock-s7917",
+      "config_sha256": "ac2099a970358e751b372ee2097e5ae244874f664d0ac14b083326cede8b4219",
+      "status": "missing",
+      "issues": []
+    }
+  ]
+}

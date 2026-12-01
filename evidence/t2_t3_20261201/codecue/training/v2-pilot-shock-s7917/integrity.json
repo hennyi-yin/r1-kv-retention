@@ -1,0 +1,17 @@
+{
+  "finite_gradients": true,
+  "controller_delta_l2": 0.06315073841882717,
+  "checkpoint_logits_identical": true,
+  "backend_weights_unchanged": true,
+  "backend_frozen_no_grads": true,
+  "query_policy_calls": 0,
+  "query_evictions": 0,
+  "positive_reward_count": 9.0,
+  "format_failures": 0,
+  "train_episodes": 16,
+  "unique_train_cases": 16,
+  "initial_validation": 0.5833333333333334,
+  "best_validation": 0.5833333333333334,
+  "best_update": 2,
+  "pass": true
+}

@@ -1,5 +1,16 @@
 # R1 — RL for KV Retention under Time-Varying Memory Budgets
 
+**T2 branch:** [implementation status, T2.4/T2.5 dependencies, and artifact scope](docs/T2_BRANCH_STATUS.md).
+
+The December 1 T2 implementation follows the T3 prefix-only protocol: strict code
+EM, no policy calls after prefix freeze, versioned checkpoints and a resumable job
+queue. See [T2/T3 compatibility](docs/T2_T3_COMPATIBILITY.md) and the self-contained
+[Colab notebook](notebooks/T2_T3_PrefixV2.ipynb). The historical pilot below uses an
+earlier environment contract and is reported separately.
+The [December 1 acceptance report](docs/T2_T3_MILESTONE_20261201.md) records the real
+MPS short runs, prompt-format diagnosis, integration verification and outstanding
+main-training work.
+
 This course project studies how a lightweight reinforcement learning policy retains KV cache entries when a request's memory budget falls and later recovers. A frozen Qwen3-1.7B processes input in chunks. The policy selects which 16-token block to evict, and learns from final retrieval correctness using REINFORCE.
 
 The main comparison is between training under fixed budgets, budgets randomized between episodes, and budget shocks within episodes. Evaluate the policies on the same inputs and capacity trajectories alongside heuristic eviction policies.
@@ -34,6 +45,19 @@ These commands train a new policy using the stricter timing, under which evictio
 ## Next experiments
 
 See [task packages and milestones](docs/MILESTONES.md) for the team plan.
+
+T2 now has a [complete experimental protocol](docs/T2_EXPERIMENT_DESIGN.md),
+[M1/M2 runbook](docs/T2_M1_M2_PLAN.md), and [execution status](docs/T2_EXECUTION_REPORT.md).
+The three pilot and nine main configurations are in `configs/t2/v1/`.
+`python scripts/t2_run.py --help` lists preparation, diagnostic, gated training,
+and validation-only evaluation commands. CPU tensor diagnostics are separate from
+real Qwen results; real-model M2 completion requires a validated GPU runtime, T1 checks,
+and T3 task/scorer integration.
+
+For Colab, use [the M2 notebook](notebooks/T2_M2_Colab.ipynb) with the accompanying
+source ZIP. It chooses FP16 for GPUs such as T4 and BF16 where natively supported,
+reruns correctness gates, and keeps the controller in FP32. Colab execution has
+not yet been performed. Apple MPS is an additional gated local option.
 
 - Compare fixed, between-episode randomized, and within-episode shock training with multiple seeds.
 - Hold minimum and cumulative budgets comparable while varying shock timing, and reserve unseen trajectories for testing.

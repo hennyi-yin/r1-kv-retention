@@ -1,0 +1,63 @@
+{
+  "stage": "main",
+  "expected": 9,
+  "complete_real_runs": 0,
+  "runs": [
+    {
+      "run_id": "main-episode_random-s15511",
+      "directory": "results/t2_main/main-episode_random-s15511",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-episode_random-s29009",
+      "directory": "results/t2_main/main-episode_random-s29009",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-episode_random-s7917",
+      "directory": "results/t2_main/main-episode_random-s7917",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-fixed-s15511",
+      "directory": "results/t2_main/main-fixed-s15511",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-fixed-s29009",
+      "directory": "results/t2_main/main-fixed-s29009",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-fixed-s7917",
+      "directory": "results/t2_main/main-fixed-s7917",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-shock-s15511",
+      "directory": "results/t2_main/main-shock-s15511",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-shock-s29009",
+      "directory": "results/t2_main/main-shock-s29009",
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "main-shock-s7917",
+      "directory": "results/t2_main/main-shock-s7917",
+      "status": "missing",
+      "issues": []
+    }
+  ],
+  "consistent_environment": true,
+  "pass": false
+}
