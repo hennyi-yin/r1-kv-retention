@@ -1,0 +1,63 @@
+{
+  "run_id": "m2-ref",
+  "inputs": "artifacts/t3_m2/data/validation/qa-closedbook-v1-qwen3-nonthinking-plain/inputs.jsonl.gz",
+  "inputs_sha256": "sha256:4346ec8d95e83a82baaf78c771b908328b85c2f6b31d9a4f2035143c598d5c5e",
+  "methods": [
+    "closed_book"
+  ],
+  "schedules": [
+    "fixed_256",
+    "fixed_448",
+    "fixed_512",
+    "early_drop",
+    "late_drop"
+  ],
+  "checkpoint": {
+    "checkpoint_id": null,
+    "training_setting": null,
+    "policy_seed": null
+  },
+  "git": {
+    "commit": "9a0e7217057c539b28e2a3965692fbbe8433c0cf",
+    "dirty_tracked_sources": true
+  },
+  "sources": {
+    "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+    "scripts/t3/analysis.py": "0a1e2900e288163eee9bf0f94bb9c8ec5e861d67516f8eac9bf942e536d9a8cc",
+    "scripts/t3/common.py": "d4dbf5e754aac9ac562c0ae438be05783fc7a0fdae68373782462716b8c66909",
+    "scripts/t3/data.py": "4198391c86a7e0dec35ab798665e9ce9b2007d57f1514d8500295bb042bbd6b9",
+    "scripts/t3/freeze.py": "84febcc2246e80946c33fd2d6d8da6010f3e7fdd320f40715ca2b9e51d407f6b",
+    "scripts/t3/policy.py": "86d3fb972cd4f15b2987a12d8256087616149a885dfbf626d1f44fc61d59e4ab",
+    "scripts/t3/runtime.py": "6f557c7114d4356346f6263ff78bda21b5307d13fdad3e38d92fed09b6e2bb20",
+    "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+    "scripts/t3/scoring.py": "b8cfb548d7767d1654db7afd157b8fa5d03ba874825063703b0785245f21bde7",
+    "scripts/t3_run.py": "7d8fee10547bd183d36187940aa7ce1053ea3f20f69936cee44fee99a382baba",
+    "scripts/r1_feasibility.py": "eadd1d1ca89ef7a430df70b702b2738ba9634a7cb4c77f3808969a51b6b759c3"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "local_dir": true,
+    "file_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python": "3.13.2",
+  "started": "2026-12-01T16:47:52"
+}

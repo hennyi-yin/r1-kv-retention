@@ -1,0 +1,21 @@
+{
+  "precision": "bf16",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": null,
+  "local_model_override": true,
+  "common_sha256": "bcce34dda30a9d4041bb1e2eef2ace729ba0d92a372bc0b2d0170f45c8fe7f33",
+  "args": {
+    "mode": "engineering",
+    "output": "results/r1_engineering",
+    "limit": 16,
+    "regime": "shock",
+    "checkpoint": null,
+    "seed": 7917,
+    "strict_shock": false,
+    "eval_seed_start": 31000
+  },
+  "script_sha256": "eadd1d1ca89ef7a430df70b702b2738ba9634a7cb4c77f3808969a51b6b759c3"
+}

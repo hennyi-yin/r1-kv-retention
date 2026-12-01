@@ -9,3 +9,6 @@ results/
 *.safetensors
 *.pt
 *.bin
+data/
+!artifacts/t3_m2/data/
+!artifacts/t3_m2/results/

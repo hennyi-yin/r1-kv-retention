@@ -1,0 +1,27 @@
+{
+  "plan_id": "t3-m2-plan-v1",
+  "written_before_any_t3_model_output": true,
+  "note": "Only the 2-case runtime smoke (results/t3_smoke, synthetic code-cue prompt) ran before this plan; it is excluded from all analyses.",
+  "split": "validation only; the final split is generated only by the freeze step and is not evaluated at M2",
+  "stage_1_prompt_selection": {
+    "runs": "full_cache on both prompt variants of each task (24 synthetic, 48 QA cases); closed_book on both QA variants",
+    "rule": "Per task, choose the variant with higher full-cache primary exact match; ties -> higher format_ok rate; ties -> the cue variant. Constrained-method results are not used for prompt selection.",
+    "answerability_gate": "Selected variant must reach >= 0.80 full-cache exact match on synthetic and >= 0.60 on natural QA; otherwise adjust the task on validation and record the change before the freeze."
+  },
+  "stage_2_validation_matrix": {
+    "methods": ["sink_recent", "k_norm", "k_norm_min_diag", "random"],
+    "schedules": ["fixed_256", "fixed_448", "fixed_512", "early_drop", "late_drop"],
+    "cases": "all validation cases of the selected prompt for both tasks",
+    "record": "eviction steps with K-score spread for the K-norm diagnostic"
+  },
+  "stage_3_integrity": {
+    "audit": "expected vs observed keys, duplicates, nominal budgets, per-chunk capacity, protected tokens, zero policy calls and evictions after the prefix, random seed shared across schedules",
+    "replay": "re-run random and k_norm on early/late for 6 synthetic and 6 QA cases; retained positions, eviction sequence and generated token IDs must match exactly",
+    "rl_interop": "greedy T2 checkpoint (r1-t2-policy-v1) through the T3 runtime vs the T2 bridge runtime on identical inputs: retained prefix positions must match"
+  },
+  "stage_4_freeze": {
+    "inputs": "measured runtime per episode, answerability, shortfalls",
+    "targets": "synthetic final 96 cases (32 per stratum); natural QA 4 questions per final article (96 cases); full five-schedule matrix; no scope cuts",
+    "statistics": "paired bootstrap, 10,000 resamples, fixed RNG seed 20261124; synthetic resamples within position strata, QA resamples article clusters"
+  }
+}
