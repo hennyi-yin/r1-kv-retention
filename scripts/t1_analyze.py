@@ -132,6 +132,17 @@ def plot(summary, output):
     fig.savefig(output/"system_costs.png", dpi=180)
     fig.savefig(output/"system_costs.pdf")
     plt.close(fig)
+    constrained = names[:-1]
+    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    for offset, schedule, label in [(-.2, "early_drop", "Early drop"), (.2, "late_drop", "Late drop")]:
+        selected = [next(r for r in summary if r["family"] == name and r["schedule_id"] == schedule) for name in constrained]
+        ax.bar([i+offset for i in range(len(constrained))], [r["resident_tokens_at_query_median"] for r in selected], width=.4, label=label)
+    ax.set_xticks(range(len(constrained)), constrained, rotation=25)
+    ax.set_ylabel("Median prefix positions retained at question")
+    ax.set_title("Matched nominal budgets can have different final occupancy\nRecovery permits new KV; deleted positions never return")
+    ax.legend()
+    fig.savefig(output/"paired_occupancy.png", dpi=180)
+    plt.close(fig)
 
 
 def main():
@@ -159,6 +170,9 @@ def main():
         bundles[name] = (rows, audit, ledger, spec)
     rows, audit, ledger, spec = bundles["benchmark"]
     shutil.copytree(ROOT/args.benchmark/"source", out/"source")
+    (out/"tools").mkdir()
+    for utility in sorted((ROOT/"scripts").glob("t1_*.py")):
+        shutil.copyfile(utility, out/"tools"/utility.name)
     shutil.copytree(ROOT/args.gate, out/"gate")
     shutil.copyfile(ROOT/"results/t1_gate_console.log", out/"gate/initial_bf16_failed.log")
     shutil.copyfile(ROOT/"results/t1_unit_tests.log", out/"unit_tests.log")

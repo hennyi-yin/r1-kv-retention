@@ -20,6 +20,10 @@ def main():
     for count in [24, 96, 192]:
         episodes = count*61
         estimates.append(f'| {count} | {episodes:,} | {episodes*q["mean_measurement_episode_seconds"]/3600:.2f} h |')
+    paired = []
+    for name in ["fixed", "episode_random", "shock", "sink_recent", "k_norm", "random"]:
+        values = [next(r for r in summary if r["family"] == name and r["schedule_id"] == schedule) for schedule in ["early_drop", "late_drop"]]
+        paired.append(f'| {name} | {values[0]["resident_tokens_at_query_median"]:.0f} | {values[1]["resident_tokens_at_query_median"]:.0f} |')
     report = f'''# T1 delivery: shared KV runtime, execution, and system profiling
 
 ## Delivery status
@@ -71,6 +75,16 @@ The following table describes early-drop runs; full cache is an unconstrained re
 {chr(10).join(lines)}
 
 ![System costs](../artifacts/t1_v1/system_costs.png)
+
+Matched nominal capacity does not imply equal final resident occupancy. Recovery allows future tokens to be retained; it cannot restore evicted evidence. Actual median prefix occupancy at the question is:
+
+| Method / training family | Early-drop positions | Late-drop positions |
+|---|---:|---:|
+{chr(10).join(paired)}
+
+![Paired occupancy](../artifacts/t1_v1/paired_occupancy.png)
+
+This difference is part of the timing intervention under irreversible deletion. Any claim isolating timing at equal final occupancy would require an additional matched-occupancy protocol. The shared pair matches nominal weighted capacity, extrema, duration, and append boundaries as specified; it does not silently impose that extra condition.
 
 Full per-policy/per-schedule medians and ranges are in [CSV](../artifacts/t1_v1/policy_schedule_summary.csv). The raw records include prefix versus question/answer forward timing, generated tokens, base allocation, absolute peak allocation, and allocator reserved bytes.
 
