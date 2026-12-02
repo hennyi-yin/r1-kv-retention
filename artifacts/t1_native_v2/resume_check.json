@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "returncode": 0,
+  "files_unchanged": true,
+  "files_checked": 477,
+  "stdout": "{\"expected\": 441, \"success\": 441, \"failed\": 0, \"pass\": true}\n",
+  "stderr": "\nLoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.09it/s]\nLoading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.08it/s]\nLoading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]\n"
+}

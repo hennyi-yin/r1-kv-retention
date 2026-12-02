@@ -1,0 +1,14 @@
+{
+  "description": "Matrix-exact audit vs row-inferred audit on the smoke rows (scored.jsonl.gz), and runner pre-flight refusals on the final matrix.",
+  "audit": {
+    "drop_all_rows_of_shock_seed7919": {"matrix_audit_pass": false, "missing": 20, "row_inferred_audit_pass": true, "row_inferred_missing": 0},
+    "shock_seed7917_rows_relabelled_fixed": {"matrix_audit_pass": false, "failures": {"rl_checkpoint_provenance": 20}},
+    "validation_random_rows_with_t1_seeds": {"audit_pass": false, "failures": {"random_seed_convention": 360}}
+  },
+  "runner_preflight_final_matrix": {
+    "without_allow_final": "This is the frozen final matrix; pass --allow-final to run it",
+    "index_with_wrong_checkpoint_hash": "Checkpoint hash mismatch for fixed_seed7917",
+    "index_missing_one_main_checkpoint": "Checkpoint index has 8 main entries; the matrix needs 9",
+    "real_index_codex_t1_runtime": "verified: 11,808 jobs, 288 cases, nine slots mapped"
+  }
+}

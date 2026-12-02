@@ -1,0 +1,2 @@
+{"update": 1, "episodes": 8, "reward_mean": 0.625, "loss": 11.291708946228027, "entropy": 2.8324742317199707, "grad_norm_preclip": 0.098695307970047}
+{"update": 2, "episodes": 16, "reward_mean": 0.625, "loss": 10.156841278076172, "entropy": 2.8324408531188965, "grad_norm_preclip": 0.1666077822446823}

@@ -1,0 +1,222 @@
+{
+  "checks": [
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571126dfa58dae1900cd6cb2",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571126dfa58dae1900cd6cb2",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571126dfa58dae1900cd6cb2",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571126dfa58dae1900cd6cb2",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a49de4faf5e1900b8a94a",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a49de4faf5e1900b8a94a",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a49de4faf5e1900b8a94a",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-571a49de4faf5e1900b8a94a",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2556fed7b91900d45c47",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2556fed7b91900d45c47",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2556fed7b91900d45c47",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    },
+    {
+      "case_id": "squad11-v1-570d2556fed7b91900d45c47",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "same_kept_positions": true,
+      "same_generated_ids": true,
+      "same_eviction_sequence": true,
+      "same_random_case_seed": true
+    }
+  ],
+  "replayed": 24,
+  "pass": true
+}

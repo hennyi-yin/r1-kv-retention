@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "episodes": 16,
+  "measured": 8,
+  "warmup": 8,
+  "all_file_source_identity_budget_scorer_checks_pass": true
+}
