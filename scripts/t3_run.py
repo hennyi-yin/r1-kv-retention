@@ -369,6 +369,8 @@ def main():
     rm.add_argument("--limit", type=int)
     rm.add_argument("--allow-final", action="store_true")
     rm.add_argument("--allow-dirty", action="store_true")
+    rm.add_argument("--verify-only", action="store_true",
+                    help="Run every pre-flight check (matrix, inputs, checkpoints, seeds) and exit without running episodes")
     rm.add_argument("--log-every", type=int, default=50)
     args = ap.parse_args()
     {"build": cmd_build, "build-train": cmd_build_train, "evaluate": cmd_evaluate, "score": cmd_score,

@@ -81,6 +81,8 @@ def run_matrix(args):
     from .runtime import run_episode
 
     meta = load_json(args.matrix)
+    if "split" not in meta or "inputs" not in meta:
+        raise SystemExit("Matrix predates the runner; re-export it with `t3_run.py matrix`")
     jobs = read_jsonl(Path(args.matrix).with_suffix(".jobs.jsonl.gz"))
     if obj_hash(jobs) != meta["matrix_hash"]:
         raise SystemExit("Job list does not match the matrix hash")
@@ -116,6 +118,11 @@ def run_matrix(args):
         if unknown:
             raise SystemExit(f"Matrix names RL slots the index cannot fill: {sorted(unknown)}")
 
+    if args.verify_only:
+        print(json.dumps({"verified": True, "split": meta["split"], "matrix_hash": meta["matrix_hash"],
+                          "jobs": len(jobs), "cases": len(cases), "git": git, "checkpoint_index": index_info,
+                          "checkpoint_slots": {s: c["checkpoint_id"] for s, c in slots.items()}}, indent=1))
+        return
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     results_path = out / "results.jsonl"
