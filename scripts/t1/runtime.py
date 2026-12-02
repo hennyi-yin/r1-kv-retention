@@ -39,7 +39,7 @@ def load_model(model_dir=None, precision="fp16"):
 def validate_case(case, allow_final=False):
     if case.get("split") not in (["train", "validation", "final"] if allow_final else ["train", "validation"]):
         raise ValueError("Final cases require an explicit frozen final run")
-    if case.get("task_id") not in ["synthetic_code", "squad_qa"] or not case.get("prompt_version"):
+    if case.get("task_id") not in ["synthetic_code", "squad_qa", "synthetic_priority"] or not case.get("prompt_version"):
         raise ValueError("Versioned synthetic/QA input required")
     for field in ["prefix_ids", "query_ids"]:
         if not case.get(field) or any(type(x) is not int or x < 0 for x in case[field]): raise ValueError("Invalid token IDs")

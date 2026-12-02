@@ -29,7 +29,7 @@ def slot_name(k, total):
 def resolve_checkpoints(index_path, base, decisions):
     """Map RL slots to the index's main entries (index order) and verify files, settings and balance."""
     index = load_json(index_path)
-    native = index.get("schema_version") == "t2-t3-prefix-v2"
+    native = index.get("schema_version") in ["t2-t3-prefix-v2", "t2-t3-prefix-v3"]
     if native and index.get("stage") != "main":
         raise SystemExit("Pilot checkpoints cannot fill the final nine-main-policy matrix")
     main = index["checkpoints"] if native else [c for c in index["checkpoints"] if c.get("role") == "main"]
@@ -55,8 +55,15 @@ def resolve_checkpoints(index_path, base, decisions):
         if sha != c["checkpoint_sha256"]:
             raise SystemExit(f"Checkpoint hash mismatch for {c['checkpoint_id']}")
         if native:
-            from t2v2.training import load_policy
+            if index["schema_version"] == "t2-t3-prefix-v3":
+                from t2v3.training import load_policy
+            else:
+                from t2v2.training import load_policy
             _, payload = load_policy(path)
+            if payload["schema_version"] != index["schema_version"]:
+                raise SystemExit("Checkpoint schema differs from matrix index")
+            if index["schema_version"] == "t2-t3-prefix-v3" and (payload["backend"].get("mock_NOT_LLM") or payload["backend"].get("backend") != "qwen_cuda"):
+                raise SystemExit("CPU/mock checkpoints cannot populate the v3 final matrix")
             config = payload["config"]
             if config["stage"] != "main" or config["regime"] != c["training_setting"] or config["policy_seed"] != c["policy_seed"]:
                 raise SystemExit("Native checkpoint payload is not the declared main setting/seed")

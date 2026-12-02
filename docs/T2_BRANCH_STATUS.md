@@ -1,5 +1,11 @@
 # T2 branch · 2026-12-01
 
+**Dec 2 update:** [v3 implementation and CPU acceptance](T2_V3_IMPLEMENTATION_20261202.md),
+[experiment/claim criteria](T2_V3_ACCEPTANCE.md), [commands](T2_V3_RUNBOOK.md).
+The canonical code described below is now an ancestor of main. The new work extends it with content-aware
+grouped training; no withdrawn implementation replaces it. v3 GPU pilot/main completion is still 0/2 and 0/9.
+The remainder of this page records the Dec 1 delivery and is historical.
+
 This branch starts from `main` at `a44dc3d7a0353b7ce4ff0636f26a0df3251907b3` and imports the T3 protocol from `9a0e7217057c539b28e2a3965692fbbe8433c0cf`. The T3 protocol is included unchanged so that the interface agreement is reviewable without merging the T3 branch first.
 
 ## Implemented and verified

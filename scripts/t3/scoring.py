@@ -61,7 +61,7 @@ def score(task_id, prediction, gold_aliases):
     """Primary binary score plus secondary diagnostics for one prediction."""
     if not gold_aliases or not all(isinstance(a, str) and a for a in gold_aliases):
         raise ValueError("Nonempty string gold aliases required")
-    if task_id == "synthetic_code":
+    if task_id in ["synthetic_code", "synthetic_priority"]:
         return {"scorer_version": SYN_SCORER, "exact_match": strict_code(prediction, gold_aliases),
                 "pilot_rule_match": pilot_code(prediction, gold_aliases),
                 "format_ok": code_format_ok(prediction)}

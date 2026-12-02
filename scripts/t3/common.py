@@ -110,6 +110,7 @@ def source_hashes():
     # Native evaluation imports the T2 loader/config/model structure. Resume
     # must bind these dependencies as well as the T3 episode implementation.
     files += sorted((ROOT/"scripts/t2").glob("*.py"))+sorted((ROOT/"scripts/t2v2").glob("*.py"))+[ROOT/"scripts/r1_common.py"]
+    files += sorted((ROOT/"scripts/t2v3").glob("*.py"))
     return {str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p) for p in files if p.exists()}
 
 

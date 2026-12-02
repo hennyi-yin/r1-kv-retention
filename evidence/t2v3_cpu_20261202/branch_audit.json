@@ -1,0 +1,27 @@
+{
+  "scope": "source_audit_not_experiment_results",
+  "date": "2026-12-02",
+  "base_main": "3f51d7c9ea8e54c7aad3a77070f7d8e894b23839",
+  "author_T2_base": "02b0f0d6e5f81d6b2bbbc0760bed91e98c7f5c17",
+  "author_T2_is_ancestor": true,
+  "remote_heads_before_publication": {
+    "main": "3f51d7c9ea8e54c7aad3a77070f7d8e894b23839",
+    "T3-taskP": "98e762a321e07435d9b5c3c9d4a628804406a34e"
+  },
+  "reviewed_branches": [
+    "main",
+    "T3-taskP"
+  ],
+  "PDF": {
+    "name": "r1-kv-retention_task_report.pdf",
+    "pages": 9,
+    "sha256": "0bedd6d5209c65fe457d99806f72734402d437419c1a827d44c0cc5046aaebd7",
+    "status": "proposal; branch and implementation audit superseded by current remote"
+  },
+  "TaskP_import": {
+    "branch": "T3-taskP",
+    "commit": "98e762a321e07435d9b5c3c9d4a628804406a34e",
+    "local_change": "Align T3 tagged context SHA256 and both pinned stop token IDs; no prompt text, prefix token, seed or sampling changes"
+  },
+  "final_split_open": false
+}

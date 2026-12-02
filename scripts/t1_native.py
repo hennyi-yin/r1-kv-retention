@@ -33,8 +33,8 @@ SCHEDULES = ["fixed_256", "fixed_448", "fixed_512", "early_drop", "late_drop"]
 
 
 def sources():
-    files = [p for folder in ["t1", "t2", "t2v2", "t3"] for p in sorted((ROOT/"scripts"/folder).glob("*.py"))]
-    files += [ROOT/"scripts"/n for n in ["t1_native.py", "r1_common.py", "r1_feasibility.py", "t3_run.py"]]
+    files = [p for folder in ["t1", "t2", "t2v2", "t2v3", "t3"] for p in sorted((ROOT/"scripts"/folder).glob("*.py"))]
+    files += [ROOT/"scripts"/n for n in ["t1_native.py", "r1_common.py", "r1_feasibility.py", "t3_run.py", "t2v3_run.py"]]
     return {p.relative_to(ROOT).as_posix(): file_hash(p) for p in files}
 
 
