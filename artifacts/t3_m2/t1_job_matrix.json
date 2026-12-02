@@ -35,8 +35,8 @@
     "Use the T3 runtime (scripts/t3/runtime.py) or an implementation verified identical on the replay check.",
     "RL rows carry training_setting and checkpoint_id from T2's checkpoint index.",
     "Feed the question in one forward pass (T3 runtime default). The T1 runtime's 32-token query pieces flipped 5/160 validation predictions through BF16 rounding (artifacts/t3_m2/evidence/interop_t1_runtime.json).",
-    "Derive random-baseline case seeds with t3.runtime.case_random_seed (T3 convention), not 814 + sha256(case_id)[:8].",
+    "Random-baseline jobs carry random_case_seed (T3 convention, t3.runtime.case_random_seed); seed the block sampler with exactly that value, not 814 + sha256(case_id)[:8], and record it on the output row.",
     "Score with scripts/t3_run.py score; audit with scripts/t3_run.py check before aggregation."
   ],
-  "matrix_hash": "sha256:61ad400112972dc3aa6515e43374556f27da2a8311c6796305350124d9a3ad16"
+  "matrix_hash": "sha256:c1baba689d9e297ab0c84b66a5ed9f764bd93239efabb751b4b06ed20eaf8278"
 }

@@ -205,7 +205,7 @@ The [tables](../artifacts/t3_m2/analysis/tables.md) also report:
 - that query occupancy equals the last trace entry;
 - the decode limits;
 - the context hash against the input file;
-- that one random seed per case is shared across schedules.
+- that one random seed per case is shared across schedules, and that it equals the T3 convention below (rows seeded the T1/T2v2 way fail the audit: a negative test with those seeds flags all 360 validation random rows).
 
 **Query feeding.** The 5 prediction differences against T1 come from one implementation difference:
 - T1 feeds the question in 32-token forward passes. The questions are 33 tokens (synthetic) and 26–42 tokens (QA).
@@ -223,7 +223,7 @@ The frozen decision is to feed the whole question in one pass, as all validation
 - T3: `sha256("t3-random-v1:814:<case_id>")`.
 - T1/T2v2: `814 + sha256(case_id)[:8]`.
 
-The T1 check verifies algorithm identity by injecting T1's seed into the T3 runtime. The frozen evaluation uses the T3 convention recorded in each row as `random_case_seed`. T1 should run the random rows through `scripts/t3/runtime.py`, or adopt the T3 seed function.
+The T1 check verifies algorithm identity by injecting T1's seed into the T3 runtime. The frozen evaluation uses the T3 convention, recorded in each row as `random_case_seed`. Each of the 960 random jobs in the job matrix carries its precomputed `random_case_seed`, so T1 seeds the block sampler with that value and does not derive one itself.
 
 ## Freeze and job matrix (handoff to T1)
 
@@ -240,16 +240,16 @@ The T1 check verifies algorithm identity by injecting T1's seed into the T3 runt
 - the realized counts: 96 synthetic (32/32/32) and 96 QA over 24 articles (32/32/32 placements), with no shortfalls;
 - zero overlap with validation, train, pilot and validation articles;
 - the model and tokenizer revisions;
-- source hashes and the git state: code commit `1271d2d`, no uncommitted changes to tracked sources.
+- source hashes and the git state: code commit `58ef01f`, no uncommitted changes to tracked sources. (The first freeze ran at `1271d2d`; the re-freeze at `58ef01f` only added per-job random seeds to the matrix and the seed-convention audit check. Final inputs, labels and manifests are byte-identical.)
 
-[`t1_job_matrix.json`](../artifacts/t3_m2/t1_job_matrix.json) and its `.jobs.jsonl.gz` list every final job keyed by `(case_id, prompt_version, method_id, schedule_id, checkpoint_id)`:
+[`t1_job_matrix.json`](../artifacts/t3_m2/t1_job_matrix.json) and its `.jobs.jsonl.gz` list every final job keyed by `(case_id, prompt_version, method_id, schedule_id, checkpoint_id)`. Random jobs also carry `random_case_seed` (null for other methods):
 
 | Prompt | Jobs |
 |---|---:|
 | Synthetic: full cache 96; sink_recent, k_norm, random 480 each; RL 4,320 (9 checkpoints × 5 schedules × 96) | 5,856 |
 | QA: same layout | 5,856 |
 | QA closed book | 96 |
-| **Total** | **11,808** (matrix hash `sha256:61ad4001…`) |
+| **Total** | **11,808** (matrix hash `sha256:c1baba68…`) |
 
 **Runtime estimate**
 - Measured means on the RTX 4060 Laptop (Windows quiet power mode, CPU-bound kernel-launch overhead) are 4.8 s per synthetic episode and 3.6 s per QA episode.
