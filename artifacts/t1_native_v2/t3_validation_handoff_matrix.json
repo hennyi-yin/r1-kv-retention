@@ -1,0 +1,1432 @@
+{
+  "scope": "T1 integration pilots, validation only; not final main matrix",
+  "jobs": [
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "full_cache",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "full_cache",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-closedbook-v1-qwen3-nonthinking-answercue",
+      "method_id": "closed_book",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-closedbook-v1-qwen3-nonthinking-answercue",
+      "method_id": "closed_book",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-closedbook-v1-qwen3-nonthinking-answercue",
+      "method_id": "closed_book",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "full_cache",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "full_cache",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "full_cache",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_448",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "random",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "early_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "full_cache",
+      "schedule_id": null,
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "sink_recent",
+      "schedule_id": "fixed_256",
+      "checkpoint": null
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-episode_random-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-570d2417fed7b91900d45c3d",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "early_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_512",
+      "checkpoint": "v2-pilot-fixed-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "rl",
+      "schedule_id": "late_drop",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "k_norm",
+      "schedule_id": "fixed_448",
+      "checkpoint": null
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "prompt_version": "syn-v1-qwen3-nonthinking-codecue",
+      "method_id": "rl",
+      "schedule_id": "fixed_256",
+      "checkpoint": "v2-pilot-shock-s7917"
+    },
+    {
+      "case_id": "squad11-v1-571a484210f8ca1400304fbd",
+      "prompt_version": "qa-v1-qwen3-nonthinking-answercue",
+      "method_id": "random",
+      "schedule_id": "fixed_512",
+      "checkpoint": null
+    }
+  ],
+  "slots": {
+    "v2-pilot-fixed-s7917": {
+      "run_id": "v2-pilot-fixed-s7917",
+      "checkpoint_id": "v2-pilot-fixed-s7917-best",
+      "checkpoint_path": "v2-pilot-fixed-s7917/best.pt",
+      "checkpoint_sha256": "fda418047a6af9bad453d08851785144f7077c4a64ab6153f34b74275cb7c4ec",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "role": "integration_pilot",
+      "status": "complete",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "fp16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "environment_contract": "prefix-freeze-no-query-eviction-v2",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "t1_forward_sha256": "7313e83411947350476d95e727945d6565e6e5d0174592ac8a5fd4f612acea74"
+      }
+    },
+    "v2-pilot-episode_random-s7917": {
+      "run_id": "v2-pilot-episode_random-s7917",
+      "checkpoint_id": "v2-pilot-episode_random-s7917-best",
+      "checkpoint_path": "v2-pilot-episode_random-s7917/best.pt",
+      "checkpoint_sha256": "0b224761e2b396159e17031746c0538096449a8e6f6bc7e3310a8c253acde6b3",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "role": "integration_pilot",
+      "status": "complete",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "fp16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "environment_contract": "prefix-freeze-no-query-eviction-v2",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "t1_forward_sha256": "7313e83411947350476d95e727945d6565e6e5d0174592ac8a5fd4f612acea74"
+      }
+    },
+    "v2-pilot-shock-s7917": {
+      "run_id": "v2-pilot-shock-s7917",
+      "checkpoint_id": "v2-pilot-shock-s7917-best",
+      "checkpoint_path": "v2-pilot-shock-s7917/best.pt",
+      "checkpoint_sha256": "53cea062954211cd00ff1645c2942b6b8c57b1f7359a39cd9c642f78d6b58708",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "role": "integration_pilot",
+      "status": "complete",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "fp16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "environment_contract": "prefix-freeze-no-query-eviction-v2",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "t1_forward_sha256": "7313e83411947350476d95e727945d6565e6e5d0174592ac8a5fd4f612acea74"
+      }
+    }
+  }
+}

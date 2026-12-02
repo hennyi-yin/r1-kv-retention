@@ -1,0 +1,134 @@
+{
+  "pass": true,
+  "comparisons": [
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "policy_id": "sink_recent",
+      "schedule_id": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "policy_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "sink_recent",
+      "schedule_id": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "generated_token_ids": true,
+        "resident_kv_bytes_at_query": true,
+        "peak_resident_kv_bytes": true,
+        "peak_transient_append_kv_bytes": true,
+        "context_hash": true,
+        "input_sha256": true,
+        "exact_match": true
+      }
+    }
+  ],
+  "timing_and_allocator_peaks_may_vary": true
+}

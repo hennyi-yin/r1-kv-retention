@@ -15,6 +15,18 @@ This course project studies how a lightweight reinforcement learning policy reta
 
 The main comparison is between training under fixed budgets, budgets randomized between episodes, and budget shocks within episodes. Evaluate the policies on the same inputs and capacity trajectories alongside heuristic eviction policies.
 
+## Current native T1 delivery
+
+The active T1 systems study now uses the team's `t2-t3-prefix-v2` implementation, review fixes, and latest T3 validation data/runtime. The earlier T1 study based on withdrawn PR #1 checkpoints is superseded; its checkpoints, measurements and completion counts are not used here.
+
+- [Native T1 report, costs and remaining work](docs/T1_NATIVE_REPORT.md)
+- [Protocol and reproduction commands](docs/T1_NATIVE_PROTOCOL.md)
+- [Fresh audited evidence and native pilot checkpoints](artifacts/t1_native_v2/)
+
+Fresh validation completed 441 profile episodes, 16 reproduction episodes, three native integration pilots and 30 paired interoperability checks. All eight measured reference cases reproduce, the T3 validation-matrix audit passes 189/189 rows, and all 477 profile files remain unchanged after resume. The selected test suite passes 91 tests; two inherited final-case-generating tests are deliberately excluded.
+
+The three pilots are **not** the nine main training runs. Native main completion remains 0/9; the official final matrix waits for those checkpoints. T1 refuses withdrawn checkpoints and relabeled pilots. Verify the published artifact without CUDA execution using `python scripts/t1_native_report.py verify`.
+
 ## Initial pilot
 
 The original pilot validated physical tensor compaction and causal masking on a single RTX 5070 (12 GB). A cache with 256 retained positions was compacted to 94 positions, reducing K/V tensor storage from 28.00 MiB to 10.28 MiB. These figures do not include the model, append workspace, or compaction workspace.

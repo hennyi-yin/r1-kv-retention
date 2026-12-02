@@ -1,5 +1,8 @@
 # T3 M2 report: validated tasks, baselines and frozen final split
 
+> Native handoff update (Dec 2): the active T1 now uses the team prefix-v2 T2 code and fresh FP16 evidence; see [T1 native report](T1_NATIVE_REPORT.md). Native loader/index/precision support and interoperability are implemented. Earlier old-checkpoint smoke results below are historical and are not reused as native evidence. Native main policies remain 0/9, so do not use the withdrawn index in the historical command examples. The final matrix is unchanged and unexecuted by the new T1.
+
+
 T3 owns the tasks, baselines and evaluation. This report covers the M2 deliverables for T3:
 - validated baselines, scoring and a small natural-text evaluation;
 - auditable outputs for a comparison table;

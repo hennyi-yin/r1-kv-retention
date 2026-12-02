@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "task": "synthetic_code",
+      "method": "rl",
+      "jobs": 4320,
+      "mean_episode_s": 1.3379666055556703
+    },
+    {
+      "task": "synthetic_code",
+      "method": "sink_recent",
+      "jobs": 480,
+      "mean_episode_s": 1.33813886666685
+    },
+    {
+      "task": "synthetic_code",
+      "method": "k_norm",
+      "jobs": 480,
+      "mean_episode_s": 1.3464763066661058
+    },
+    {
+      "task": "synthetic_code",
+      "method": "random",
+      "jobs": 480,
+      "mean_episode_s": 1.3383682266668377
+    },
+    {
+      "task": "synthetic_code",
+      "method": "full_cache",
+      "jobs": 96,
+      "mean_episode_s": 1.3020624666654232
+    },
+    {
+      "task": "squad_qa",
+      "method": "rl",
+      "jobs": 4320,
+      "mean_episode_s": 1.170675618888668
+    },
+    {
+      "task": "squad_qa",
+      "method": "sink_recent",
+      "jobs": 480,
+      "mean_episode_s": 1.1484892966664726
+    },
+    {
+      "task": "squad_qa",
+      "method": "k_norm",
+      "jobs": 480,
+      "mean_episode_s": 1.1645120266660038
+    },
+    {
+      "task": "squad_qa",
+      "method": "random",
+      "jobs": 480,
+      "mean_episode_s": 1.172355813333949
+    },
+    {
+      "task": "squad_qa",
+      "method": "full_cache",
+      "jobs": 96,
+      "mean_episode_s": 1.349367333334764
+    },
+    {
+      "task": "squad_qa",
+      "method": "closed_book",
+      "jobs": 96,
+      "mean_episode_s": 0.24087795000014012
+    }
+  ],
+  "jobs": 11808,
+  "estimated_episode_hours": 4.088610947555377,
+  "scope": "provisional pilot-cost extrapolation; excludes loading, bookkeeping, retries, warm-up"
+}

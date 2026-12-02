@@ -35,6 +35,14 @@ Use this log at each **Tuesday check-in** to record what was completed, what the
 - **Next week:** T1 runs the frozen final matrix, with baselines first (about 3.5 GPU-hours on the reference laptop). T3 then scores, audits and builds the main table, the timing plot and paired uncertainty (T3.4–T3.5) for the Dec 8 freeze.
 - **Schedule:** At risk by one week. The final matrix fits in the remaining time without cuts.
 
+## Dec 2 · Native T1 integration supplement
+
+- **Replacement:** The active T1 delivery now uses the team's prefix-v2 T2 implementation and latest T3 data/runtime. The earlier withdrawn-T2-based T1 results are superseded; none of those checkpoints, rows or completion counts is reused. Historical team artifacts remain historical. See the [native report](T1_NATIVE_REPORT.md).
+- **Completed:** Three fresh CUDA FP16 integration pilots (48 training trajectories, 72 ID-validation executions); 441 profiling episodes; 16 reference episodes; 12 T1/direct-T3 pairs and 18 native-T2/T3 pairs. All paired prefix selections match, and all paired predictions match on these checked cases. All eight measured references reproduce. Completed-queue resume preserves all 477 files. T3's explicit validation-matrix audit passes 189/189 rows.
+- **Verification:** 91 selected CPU tests pass, with no skips. Two inherited tests that generate final cases are deliberately deselected. Tokenizer replay and validation QA construction use the local tokenizer and SHA-verified official SQuAD dev source. No final cases are materialized or scored. Published evidence verifies 89 inventory hashes and safely loads three native pilot checkpoints.
+- **Remaining:** Native main training is still 0/9. Integration pilots cannot fill those slots. T1's measured 11,808-job final evaluation forecast is about 4.09 episode-hours on the current GPU/FP16 workload, excluding orchestration/retry/loading; it is a provisional pilot-based estimate. The candidate training budget remains a separate freeze decision.
+- **Schedule:** Tuesday milestones remain unchanged. Incorporate the native system section by Dec 8; formal final evaluation still waits for nine audited native policies. T1.5 remains open for that execution, and full-project M3 is not marked complete.
+
 ## Template for the next weekly check-in
 
 ```markdown
