@@ -67,7 +67,7 @@ class Episode:
             from t1.schedules import validate_plan
             self.capacity_plan = validate_plan(capacity_plan, len(case["prefix_ids"]))
         expected = getattr(policy, "expected_precision", None)
-        if expected and str(next(model.parameters()).dtype).removeprefix("torch.") != {"fp16":"float16", "bf16":"bfloat16"}[expected]:
+        if expected and str(next(model.parameters()).dtype).removeprefix("torch.") != {"fp16":"float16", "bf16":"bfloat16", "fp32":"float32"}[expected]:
             raise ValueError("Native checkpoint precision differs from model; declare and validate precision transfer separately")
         self.caps = ([r["capacity"] for r in self.capacity_plan] if self.capacity_plan is not None else capacities(schedule_id)) if self.constrained else None
         self.device = next(model.parameters()).device
@@ -93,92 +93,47 @@ class Episode:
 
     # ------------------------------------------------------------ eviction
     def _block_stats(self, positions):
-        group = positions // BLOCK_TOKENS
-        blocks = group.unique(sorted=True)
-        newest = int(positions.max())
-        protected_tok = (positions < SINK_TOKENS) | (positions >= newest - (RECENT_WINDOW - 1))
-        eligible = blocks[~torch.isin(blocks, group[protected_tok])]
-        member = (group[None, :] == eligible[:, None]).float()
-        count = member.sum(-1)
-        keys = self.cache.layers[-1].keys.float()
-        values = self.cache.layers[-1].values.float()
-        k_rms = keys.square().mean(dim=(0, 1, 3)).sqrt()
-        v_rms = values.square().mean(dim=(0, 1, 3)).sqrt()
-        mean_pos = (member @ positions.float()) / count
-        k_block = (member @ k_rms) / count
-        v_block = (member @ v_rms) / count
-        return eligible, count, mean_pos, k_block, v_block, newest
+        from t2.block_ops import block_layout, block_rms
+        layout = block_layout(positions)
+        eligible = layout.eligible
+        return (layout.ids[eligible], layout.counts[eligible].float(), layout.mean_positions[eligible],
+                block_rms(self.cache.layers[-1].keys, layout)[eligible],
+                block_rms(self.cache.layers[-1].values, layout)[eligible], layout.newest)
 
     def enforce(self, cap, delta, chunk_index, boundary):
         if self.frozen:
             raise RuntimeError("Eviction requested after the prefix freeze")
         if not self.constrained or len(self.pos) <= cap:
             return
-        _sync()
-        t0 = time.perf_counter()
-        eligible, count, mean_pos, k_block, v_block, newest = self._block_stats(self.pos)
-        resident = len(self.pos)
-        if len(eligible) == 0:
-            raise RuntimeError("No eligible block at the declared capacity")
-        feats = None
-        if self.method == "rl":
-            ones = torch.ones_like(count)
-            feats = torch.stack([mean_pos / max(newest, 1), k_block / 10, v_block / 10,
-                                 ones * resident / 1024, ones * cap / 1024, ones * delta / 1024,
-                                 count / BLOCK_TOKENS, eligible.float() / 128, ones], -1)
-        k_cpu = k_block.cpu().tolist()
-        alive = list(range(len(eligible)))
+        from t2.eviction import evict
+        before = len(self.pos)
+        collected = []
+        self.pos, _, _, dropped = evict(self.cache, self.pos, cap,
+            {"sink_recent": "recent", "k_norm": "norm_max", "k_norm_min_diag": "norm",
+             "random": "random", "rl": "policy"}[self.method], self.policy, False, self.rng, delta,
+            history_features=getattr(self.policy, "history_features", True), diagnostics=collected,
+            synchronize=_sync, capture_candidates=self.record_candidates)
+        self.deleted.update(dropped)
         steps = []
-        while resident > cap:
-            if not alive:
-                raise RuntimeError("Eligible blocks exhausted before meeting capacity")
-            scores_alive = [k_cpu[i] for i in alive]
-            if self.method == "sink_recent":
-                pick = 0
-            elif self.method == "k_norm":
-                best = max(scores_alive)
-                pick = scores_alive.index(best)
-            elif self.method == "k_norm_min_diag":
-                best = min(scores_alive)
-                pick = scores_alive.index(best)
-            elif self.method == "random":
-                pick = self.rng.randrange(len(alive))
-            else:  # rl: greedy highest eviction score, lowest block index on ties
-                f = feats[alive].clone()
-                f[:, 3] = resident / 1024
-                if not getattr(self.policy, "history_features", True): f[:, 5] = 0
-                with torch.no_grad():
-                    logits = self.policy(f).float().cpu()
-                self.policy_calls += 1
-                pick = int(torch.argmax(logits))
-            idx = alive.pop(pick)
-            removed = int(count[idx].item())
-            step = {"block_id": int(eligible[idx]), "candidate_rank": pick, "candidate_count": len(scores_alive),
-                    "tokens": removed, "k_score": k_cpu[idx],
-                    "k_score_range": max(scores_alive) - min(scores_alive),
-                    "k_score_std": float(torch.tensor(scores_alive).std(unbiased=False))}
+        for event in collected:
+            step = {"block_id": event["chosen_block"], "candidate_count": event["candidate_count"],
+                    "candidate_rank": event["candidate_rank"],
+                    "tokens": len(event["deleted_positions"]), "k_score": event["key_rms_chosen"],
+                    "k_score_range": (event["key_rms_max"]-event["key_rms_min"] if event["key_rms_min"] is not None else None),
+                    "k_score_std": event["key_rms_std"], "features_skipped": event["features_skipped"]}
             if self.record_candidates:
-                step["candidate_k_scores"] = scores_alive
+                step["candidate_blocks"] = event["candidate_blocks"]
+                if "candidate_k_scores" in event: step["candidate_k_scores"] = event["candidate_k_scores"]
             steps.append(step)
-            resident -= removed
-        _sync()
-        t1 = time.perf_counter()
-        drop_blocks = torch.tensor([s["block_id"] for s in steps], device=self.device)
-        drop_mask = torch.isin(self.pos // BLOCK_TOKENS, drop_blocks)
-        self.deleted.update(self.pos[drop_mask].tolist())
-        keep = (~drop_mask).nonzero().flatten()
-        compact(self.cache, keep)
-        self.pos = self.pos[keep]
-        _sync()
-        t2 = time.perf_counter()
-        self.policy_ms += (t1 - t0) * 1000
-        self.compaction_ms += (t2 - t1) * 1000
-        if len(self.pos) > cap:
-            raise RuntimeError("Capacity still exceeded after eviction")
+        selection = sum(e["policy_ms"] for e in collected)
+        compaction = sum(e["compaction_ms"] for e in collected)
+        self.policy_ms += selection
+        self.compaction_ms += compaction
+        if self.method == "rl": self.policy_calls += len(collected)
         self.events.append({"chunk_index": chunk_index, "boundary": boundary, "capacity": cap, "delta": delta,
-                            "resident_before": int(resident + sum(s["tokens"] for s in steps)),
-                            "resident_after": len(self.pos), "steps": steps,
-                            "selection_ms": (t1 - t0) * 1000, "compaction_ms": (t2 - t1) * 1000})
+                            "resident_before": before, "resident_after": len(self.pos), "steps": steps,
+                            "selection_ms": selection, "compaction_ms": compaction})
+        if len(self.pos) > cap: raise RuntimeError("Capacity still exceeded after eviction")
 
     # ------------------------------------------------------------ episode
     def run(self, tokenizer):

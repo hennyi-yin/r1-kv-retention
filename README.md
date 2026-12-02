@@ -1,5 +1,12 @@
 # R1 — RL for KV Retention under Time-Varying Memory Budgets
 
+**T2 v3 (Dec 2):** the author's prefix-v2 now has value-content features, a 1,730-parameter policy,
+vectorized block reductions and one physical gather, and grouped leave-one-out REINFORCE with prefix-survival reward.
+See the [implementation and CPU evidence](docs/T2_V3_IMPLEMENTATION_20261202.md),
+[acceptance criteria](docs/T2_V3_ACCEPTANCE.md), and [runbook](docs/T2_V3_RUNBOOK.md).
+CPU verification passes 120 tests; v3 real GPU pilots/main runs remain **0/2 and 0/9**.
+Existing v2 GPU measurements below predate this change; v3 requires fresh correctness and profiling runs.
+
 **T2 branch:** [implementation status, T2.4/T2.5 dependencies, and artifact scope](docs/T2_BRANCH_STATUS.md).
 
 The December 1 T2 implementation follows the T3 prefix-only protocol: strict code

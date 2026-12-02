@@ -1,8 +1,7 @@
-"""Load T2 retention-policy checkpoints for greedy evaluation in the T3 runtime.
+"""Load legacy, canonical prefix-v2, or content-aware prefix-v3 checkpoints.
 
-Supports schema ``r1-t2-policy-v1`` (9 -> 32 -> 1 Tanh MLP with a feature mask).
-The checkpoint is loaded with ``weights_only=True``; the network is rebuilt here
-so that T3 evaluation does not import T2 training code.
+Native schemas delegate validation to their versioned T2 loaders. All loads use
+weights_only=True; the T1 adapter additionally rejects withdrawn legacy models.
 """
 
 import hashlib
@@ -31,6 +30,16 @@ class BlockScorer(nn.Module):
 def load_checkpoint(path, device="cuda"):
     path = Path(path)
     payload = torch.load(path, map_location="cpu", weights_only=True)
+    if payload.get("schema_version") == "t2-t3-prefix-v3":
+        from t2v3.training import load_policy
+        model, payload = load_policy(path, device)
+        config = payload["config"]
+        model.expected_precision = config["precision"]
+        return model, {"checkpoint_id": config["run_id"]+"-"+path.stem,
+            "training_setting": config["regime"], "policy_seed": config["policy_seed"],
+            "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "schema": payload["schema_version"], "precision": config["precision"],
+            "completed_updates": payload["completed_updates"], "stage": config["stage"]}
     if payload.get("schema_version") == "t2-t3-prefix-v2":
         from t2v2.training import load_policy
         model, payload = load_policy(path, device)

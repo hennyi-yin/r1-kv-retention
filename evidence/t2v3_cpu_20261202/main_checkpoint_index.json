@@ -1,0 +1,82 @@
+{
+  "schema_version": "t2-t3-prefix-v3",
+  "stage": "main",
+  "expected": 9,
+  "checkpoints": [
+    {
+      "run_id": "v3-main-episode_random-s15511",
+      "checkpoint_id": "v3-main-episode_random-s15511-best",
+      "training_setting": "episode_random",
+      "policy_seed": 15511,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-episode_random-s29009",
+      "checkpoint_id": "v3-main-episode_random-s29009-best",
+      "training_setting": "episode_random",
+      "policy_seed": 29009,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-episode_random-s7917",
+      "checkpoint_id": "v3-main-episode_random-s7917-best",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-fixed-s15511",
+      "checkpoint_id": "v3-main-fixed-s15511-best",
+      "training_setting": "fixed",
+      "policy_seed": 15511,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-fixed-s29009",
+      "checkpoint_id": "v3-main-fixed-s29009-best",
+      "training_setting": "fixed",
+      "policy_seed": 29009,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-fixed-s7917",
+      "checkpoint_id": "v3-main-fixed-s7917-best",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-shock-s15511",
+      "checkpoint_id": "v3-main-shock-s15511-best",
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-shock-s29009",
+      "checkpoint_id": "v3-main-shock-s29009-best",
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "status": "missing",
+      "issues": []
+    },
+    {
+      "run_id": "v3-main-shock-s7917",
+      "checkpoint_id": "v3-main-shock-s7917-best",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "status": "missing",
+      "issues": []
+    }
+  ],
+  "complete_real_runs": 0,
+  "consistent_environment_source_bank_projection": true,
+  "pass": false
+}

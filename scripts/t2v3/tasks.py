@@ -27,7 +27,8 @@ import re
 
 from t2.protocol import MODEL_REVISION
 from t2v2.contract import SPLIT_START
-from t2v2.tasks import context_hash
+from t3.common import context_hash  # v3 handoff uses T3's tagged SHA256 representation
+from t3.data import decode_settings
 from t2v2.tasks import score as _score
 
 VERSION = "synp-v3"
@@ -121,8 +122,7 @@ def synthetic_priority(tok, split, index, cue=True, markers="default"):
     stop = tok.eos_token_id
     prompt_version = f"{VERSION}-qwen3-nonthinking" + ("-code-cue" if cue else "") + ("" if markers == "default" else "-" + markers)
     case = {"case_id": f"{VERSION}-{seed}", "task_id": TASK_ID, "split": split, "prefix_ids": prefix,
-            "query_ids": query, "decode": {"strategy": "greedy", "max_new_tokens": MAX_NEW_TOKENS,
-                                           "stop_token_ids": [stop] if stop is not None else []},
+            "query_ids": query, "decode": decode_settings(MAX_NEW_TOKENS),
             "prompt_version": prompt_version, "model_revision": MODEL_REVISION}
     label = {"case_id": case["case_id"], "task_id": TASK_ID, "split": split, "gold_aliases": [codes[target]],
              "evidence_token_span": spans[target_block], "evidence_block": target_block,

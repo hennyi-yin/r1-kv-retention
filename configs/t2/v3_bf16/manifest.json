@@ -1,0 +1,140 @@
+{
+  "schema_version": "t2-t3-prefix-v3",
+  "status": "candidate_not_frozen",
+  "main_jobs": 9,
+  "content_ablation_jobs": 3,
+  "Task_U_control_jobs": 3,
+  "pilot_jobs": 2,
+  "main_updates": 48,
+  "rollouts_per_update": 32,
+  "main_rollouts_per_run": 1536,
+  "case_groups_per_run": 384,
+  "independent_train_context_pool": 256,
+  "projection_shared_across_policy_seeds": true,
+  "final_split_open": false,
+  "source": {
+    "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+    "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+    "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+    "scripts/t2/block_ops.py": "59af3452781e09496d1d3a52ed5a10b13a4727789d9ffff5bb8c4776a743fca2",
+    "scripts/t2/eviction.py": "1214148a3566b16bd8fb538c4d62487637c259c887f447b44a4ab5156a4f94cd",
+    "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+    "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+    "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+    "scripts/t2v2/__init__.py": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+    "scripts/t2v2/backend.py": "3375402e5ad00554e51598b02482c721a5bc0f7374fb411a52c71a504997741a",
+    "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+    "scripts/t2v2/handoff.py": "5f96eddb3f159faf4665c019a93fb3e9d473dda4cd16aff9f462bf58d63946cd",
+    "scripts/t2v2/runtime.py": "0038211ef32c1c00ebd8377420410beb20d406676d11db21e4fd4eca2b670ac4",
+    "scripts/t2v2/tasks.py": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+    "scripts/t2v2/training.py": "09a2efc2718361ed902e15824da0d184b89ae9ea1b56e0ed42a6a7daff25262c",
+    "scripts/t2v3/__init__.py": "f308c7d6663e7f070abee2720558bbe5817b2264d62cc1ad15a5482ca23cc67d",
+    "scripts/t2v3/acceptance.py": "a949c47b36bf5d540e2f3f670d0809e49b16126d42dc24e402e77fbc5fdda151",
+    "scripts/t2v3/contract.py": "ab9e8b9bd4772241fb624c316f96b33cd296b4ff64d2f95603178b66f2934559",
+    "scripts/t2v3/cpu_backend.py": "8845e8c640c4ebe87b181249f68dbfd26d83a2e8d65bd9b05f5b78cb654cdc1d",
+    "scripts/t2v3/evaluation.py": "c73183937b1a95992efdafd81ace22d686a70bcaf9242e03c4dc58ac7517526a",
+    "scripts/t2v3/features.py": "a91366d3c0b6c7cd738619723ae51ce6d5bff9be3e2ecf0d5c7793468112328d",
+    "scripts/t2v3/freeze.py": "398d9de2fa13443f0df0f9f81c5631cc98a443d9db573d74738d8cce77816394",
+    "scripts/t2v3/handoff.py": "07b3d503ae7a51f721713ac5b37cddd0cf24aaa92f23b8bd977edb97f86bdbbf",
+    "scripts/t2v3/policy.py": "5c0e7e6890d3dd322668964d94db3d4db6c3844129417594e358ba9b663c1c91",
+    "scripts/t2v3/runtime.py": "10e0d7b746f9bdf2a2464bee3cc2f329538c6604d3b106abd2557c92da200233",
+    "scripts/t2v3/task_adapter.py": "15657607c52069fd987734a53132c1c27be61051667bbaf1ba148db40ad12c3e",
+    "scripts/t2v3/tasks.py": "38f6ff71c1cc5ab430042747aee1b7905dac3d4c51a7238e5fe492afbd049586",
+    "scripts/t2v3/training.py": "ef01c8e50a8ae4c52ca9f246ec37886667c663967009ca048bbf6c24dd34c53f",
+    "scripts/t1/__init__.py": "7c95f58add29c0f1495c86fda18a41b79b7179d51adf1c6984b6ae9f72f18f41",
+    "scripts/t1/gates.py": "e9f5681d6ca105cb5c72e7cd9fb21f806daa14f00a3982e1ea8d4a4b7d3dda09",
+    "scripts/t1/policies.py": "112100e3ffc91c1640e7fbb32cc720b76f80259044fb805adaa7cb0023647729",
+    "scripts/t1/queue.py": "cd87be623f4ac7c7f1f04ab5985fa96993137c7742c3cd4a5a08bec743d91c01",
+    "scripts/t1/runtime.py": "d82679f04783e23ba27da7b0c3fe7a0ac3dc7686b5981b3f7a02095657bc9740",
+    "scripts/t1/schedules.py": "44dd3fc92d07f03eab6a9f89f80c4ba5401b156ec70f6853900766cdd2402190",
+    "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+    "scripts/t3/analysis.py": "327e3ca432afc15ba93964585f95ceee478135515051f3f53d48367db8d23e32",
+    "scripts/t3/common.py": "18b99ce722bf96f12ef07cb833e5913e7df9464ec9db3d249018fd7c1ee650e1",
+    "scripts/t3/data.py": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
+    "scripts/t3/freeze.py": "6dd191fa8267d8effc8981faa23ea284f8d8179444a768abf458c73b28335273",
+    "scripts/t3/matrix_run.py": "4112305ee3eb9c18eb1b6aa19cff184268911edac6fe48648e554fdc047f89ab",
+    "scripts/t3/policy.py": "d6d78ec885ad8d680973a4b62a974dd93fd0beb34cdfe0f7aed03978276907fc",
+    "scripts/t3/runtime.py": "5aca09a0f4fb2e36b0e597e92ccc95bd3b93514d1b7c0debbe55c8217364c4d4",
+    "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+    "scripts/t3/scoring.py": "034445ce4f0996964a5699a16fd11e0ffb1a5f0985868f4185d7ea8aa172cde7",
+    "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+    "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+    "scripts/t2v3_run.py": "24fdc5a1a7df5ebd74c1c1b7aac3759c6ba981ea04771cd29feb252771bca1a3",
+    "scripts/t1_native.py": "7d1dab78032b83d9ac2e1a8fbd573672c46784f8364f0523f5a4123d11c0e184",
+    "scripts/t3_run.py": "ba4cf7e02bcdedd441a1ba8ba477ef1c328bca91bcaee2db907bbe77d18c9181"
+  },
+  "jobs": [
+    {
+      "run_id": "v3-pilot-fixed-s7917",
+      "sha256": "499342e7ad44fd622b933a386d29dddf6e8b87bdc51eda42551ea7e8057f5975"
+    },
+    {
+      "run_id": "v3-pilot-shock-s7917",
+      "sha256": "c799aae8c94482c18e982684cd06d305913c4409037d982b20bb296864283985"
+    },
+    {
+      "run_id": "v3-main-fixed-s7917",
+      "sha256": "36f7dd33f72ffa3128974c8d60c5176094a082b4ca6ffe652860a450c9fe6d6a"
+    },
+    {
+      "run_id": "v3-main-fixed-s15511",
+      "sha256": "b4341bdb24918bd57974a8cff476f9f40771078d5de55c812897f8c522c0d99c"
+    },
+    {
+      "run_id": "v3-main-fixed-s29009",
+      "sha256": "99e8b9a658537823d61fd277a076a4b8ec9b1f3f79eff4b1333d75ecce617a2c"
+    },
+    {
+      "run_id": "v3-main-episode_random-s7917",
+      "sha256": "95a069c62af61df7fcbddba3090e67a4c9fd68dcdf1efd2a73968fd427959df0"
+    },
+    {
+      "run_id": "v3-main-episode_random-s15511",
+      "sha256": "94d0840a5ae65ccddbbe2aa970d0b18b2b34989fe7bb686407dcf9e463a2bd1f"
+    },
+    {
+      "run_id": "v3-main-episode_random-s29009",
+      "sha256": "23c37c546e922235336731c63afd8e323ee94341a5e2cf80ce43153c576653cf"
+    },
+    {
+      "run_id": "v3-main-shock-s7917",
+      "sha256": "f4cf8678920e50ebaf4640a9dcc73d0c21ba93eb4dfc6a3885808a4ec095afc2"
+    },
+    {
+      "run_id": "v3-main-shock-s15511",
+      "sha256": "96fbf8a0106dd796200434cb0e64fa53fc14a1076efd354ac7f1f1df54a0b823"
+    },
+    {
+      "run_id": "v3-main-shock-s29009",
+      "sha256": "98a36682b9facb3da35e33f15cadd438c34a9a7d9207e4be3217fe7170dff37b"
+    },
+    {
+      "run_id": "v3-ablation-shock-s7917",
+      "sha256": "b3ae261b0f6b0f50dac18aa10ddcab84584d7ddc4c50375b7242aeb00c5d7d70"
+    },
+    {
+      "run_id": "v3-ablation-shock-s15511",
+      "sha256": "7cd511cb7356bb921fb06dff8f58468daebb5f91686860a3c769f1741d39a243"
+    },
+    {
+      "run_id": "v3-ablation-shock-s29009",
+      "sha256": "1ced5ef720ccb36ce8072e98095fc548417bbba1d0c96d70663b889126e29ed1"
+    },
+    {
+      "run_id": "v3-control-fixed-s7917",
+      "sha256": "603f9d3afd4906adc7b18653e0f3c918e6401ce99b68ccdfff9403b393e788e3"
+    },
+    {
+      "run_id": "v3-control-fixed-s15511",
+      "sha256": "c96e0fea5063b2db8cd4e4cef62414f1eaa5bf6e015d67bdbf2e6e795c128a90"
+    },
+    {
+      "run_id": "v3-control-fixed-s29009",
+      "sha256": "53c971deb253a5157e8fc79624b0d3006ee6b67e002a1023176a48defa0366e2"
+    },
+    {
+      "run_id": "v3-cpu-fixed-s7917",
+      "sha256": "e017bc9d3b95b7587569c2b7674cfd580d2cb7d847a6d809b08a78a6007ddadb"
+    }
+  ]
+}

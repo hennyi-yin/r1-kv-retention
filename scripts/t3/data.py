@@ -334,7 +334,7 @@ def validate_pair(case, label, prefix_tokens=PREFIX_TOKENS):
     a, b = label["evidence_token_span"]
     if not 0 <= a < b <= prefix_tokens:
         raise ValueError(f"Evidence outside prefix: {case['case_id']}")
-    forbidden = {"gold_aliases", "evidence_token_span", "position_stratum", "article_id"}
+    forbidden = {"gold_aliases", "evidence_token_span", "position_stratum", "article_id", "askable_spans", "block_kinds", "evidence_block"}
     if forbidden & set(case):
         raise ValueError("Labels leaked into runner input")
 

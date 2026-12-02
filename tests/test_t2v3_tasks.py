@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from t2v3.tasks import (BLOCK, N_ACTIVE, N_NOISE, N_RECORDS, PREFIX, askable_retained, score,  # noqa: E402
                         synthetic_priority, validate_pair)
 
-MODEL = os.environ.get("R1_MODEL_DIR") or str(Path(__file__).resolve().parents[1] / "models" / "Qwen3-1.7B-70d244c")
+MODEL = os.environ.get("R1_TOKENIZER_DIR") or os.environ.get("R1_MODEL_DIR") or str(Path(__file__).resolve().parents[1] / "models" / "Qwen3-1.7B-70d244c")
 
 
 @pytest.fixture(scope="module")
@@ -61,9 +61,10 @@ def test_deterministic_ids_and_split_isolation(tok):
     b, lb = synthetic_priority(tok, "validation", 5)
     assert a == b and la == lb and a["case_id"] == "synp-v3-52005"
     hashes = {synthetic_priority(tok, split, i)[1]["context_hash"]
-              for split in ("train", "validation", "final") for i in range(12)}
-    assert len(hashes) == 36
-    final, lfinal = synthetic_priority(tok, "final", 0)
+              for split in ("train", "validation") for i in range(12)}
+    assert len(hashes) == 24
+    # Test the closed-final guard without materializing any final examples.
+    final, lfinal = {**a,"split":"final"}, {**la,"split":"final"}
     with pytest.raises(ValueError):
         validate_pair(final, lfinal)  # closed to training unless allow_final
     validate_pair(final, lfinal, allow_final=True)
@@ -79,3 +80,14 @@ def test_strata_cycle_and_alt_wording(tok):
 def test_strict_scorer():
     assert score("4821", ["4821"]) == 1.0 and score(" 4821\n", ["4821"]) == 1.0
     assert score("Code 4821", ["4821"]) == 0.0 and score("482", ["4821"]) == 0.0
+
+
+def test_uniform_control_proxy_spans_cover_all_32_records(tok):
+    from t2v3.task_adapter import uniform,validate_reward_pair,proxy_reward
+    case,label=uniform(tok,'validation',3)
+    validate_reward_pair(case,label)
+    assert len(label['askable_spans'])==32
+    assert case['decode']['stop_token_ids']==[151643,151645]
+    assert label['evidence_token_span'] in label['askable_spans']
+    assert proxy_reward(label,range(1024))==1
+    assert all(len(tok.decode(case['prefix_ids'][s:e]))==4 for s,e in label['askable_spans'])

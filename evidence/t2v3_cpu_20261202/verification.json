@@ -1,0 +1,23 @@
+{
+  "scope": "CPU_fixture_only_NOT_QWEN",
+  "python": "3.12.2",
+  "torch": "2.7.0",
+  "transformers": "4.57.6",
+  "tests": {
+    "passed": 120,
+    "skipped": 1,
+    "deselected": 2,
+    "skipped_reason": "Raw SQuAD JSON absent",
+    "deselected_tests": [
+      "tests/test_t3_data.py::test_synthetic_prompt_replay_and_span",
+      "tests/test_t3_data.py::test_splits_disjoint"
+    ],
+    "reason": "Do not materialize final cases"
+  },
+  "real_GPU_runs_completed": 0,
+  "final_split_open": false,
+  "checkpoint_scope": "CPU checkpoint binaries remain local, not included in published evidence",
+  "CPU_resume_checked": true,
+  "fixture_diagnostic_episodes": 22,
+  "pilot_assessment": "pending"
+}
