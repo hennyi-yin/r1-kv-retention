@@ -128,15 +128,18 @@ def tokenizer_identity(tokenizer):
             "vocab_size": len(tokenizer)}
 
 
-def load_model(device="cuda"):
+def load_model(device="cuda", precision="bf16"):
     import torch
     from transformers import AutoModelForCausalLM
-    if device == "cuda" and (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()):
-        raise RuntimeError("T3 evaluation requires a CUDA GPU with BF16 support")
+    if precision not in ["bf16", "fp16"]:
+        raise ValueError("Precision must be bf16 or fp16")
+    if device == "cuda" and (not torch.cuda.is_available() or (precision == "bf16" and not torch.cuda.is_bf16_supported())):
+        raise RuntimeError("Requested CUDA precision is unavailable")
+    os.environ["R1_PRECISION"] = precision
     path = model_dir()
     kwargs = {"local_files_only": True} if path.is_dir() else {"revision": MODEL_REVISION}
     source = path if path.is_dir() else MODEL_ID
-    model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=torch.bfloat16,
+    model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=torch.bfloat16 if precision == "bf16" else torch.float16,
                                                  attn_implementation="sdpa", **kwargs).to(device)
     return model.eval().requires_grad_(False)
 

@@ -29,7 +29,12 @@ def slot_name(k, total):
 def resolve_checkpoints(index_path, base, decisions):
     """Map RL slots to the index's main entries (index order) and verify files, settings and balance."""
     index = load_json(index_path)
-    main = [c for c in index["checkpoints"] if c.get("role") == "main"]
+    native = index.get("schema_version") == "t2-t3-prefix-v2"
+    if native and index.get("stage") != "main":
+        raise SystemExit("Pilot checkpoints cannot fill the final nine-main-policy matrix")
+    main = index["checkpoints"] if native else [c for c in index["checkpoints"] if c.get("role") == "main"]
+    if native and (not index.get("pass") or any(c.get("status") != "complete" for c in main)):
+        raise SystemExit("Native T2 main checkpoint audit is incomplete; no pilot/withdrawn checkpoint substitution")
     settings = decisions.get("training_settings", ["fixed", "episode_random", "shock"])
     per = decisions.get("rl_checkpoints_per_setting", 3)
     if len(main) != per * len(settings):
@@ -39,9 +44,11 @@ def resolve_checkpoints(index_path, base, decisions):
         raise SystemExit(f"Main checkpoints are not {per} per setting {settings}: {dict(count)}")
     if len({c["checkpoint_id"] for c in main}) != len(main):
         raise SystemExit("Duplicate checkpoint_id in the index")
+    if len({(c["training_setting"], c["policy_seed"]) for c in main}) != len(main):
+        raise SystemExit("Duplicate training setting/seed in the main matrix")
     slots = {}
     for k, c in enumerate(main, 1):
-        path = (Path(base) / c["checkpoint"]).resolve()
+        path = (Path(base) / c["checkpoint_path" if native else "checkpoint"]).resolve()
         if not path.exists():
             raise SystemExit(f"Missing checkpoint file {path}")
         sha = sha256_file(path)
@@ -49,7 +56,8 @@ def resolve_checkpoints(index_path, base, decisions):
             raise SystemExit(f"Checkpoint hash mismatch for {c['checkpoint_id']}")
         slots[slot_name(k, len(main))] = {"path": path, "checkpoint_id": c["checkpoint_id"],
                                           "training_setting": c["training_setting"], "policy_seed": c["policy_seed"],
-                                          "checkpoint_sha256": sha}
+                                          "checkpoint_sha256": sha,
+                                          "precision": c.get("backend",{}).get("precision") if native else None}
     return slots, {"path": str(Path(index_path).as_posix()), "sha256": sha256_file(index_path),
                    "main_count": len(main)}
 
@@ -118,6 +126,9 @@ def run_matrix(args):
         if unknown:
             raise SystemExit(f"Matrix names RL slots the index cannot fill: {sorted(unknown)}")
 
+    precision = getattr(args, "precision", "bf16")
+    if any(c["precision"] not in [None, precision] for c in slots.values()):
+        raise SystemExit("Checkpoint precision differs from --precision; no undeclared precision transfer")
     if args.verify_only:
         print(json.dumps({"verified": True, "split": meta["split"], "matrix_hash": meta["matrix_hash"],
                           "jobs": len(jobs), "cases": len(cases), "git": git, "checkpoint_index": index_info,
@@ -132,7 +143,7 @@ def run_matrix(args):
                 for r in read_jsonl(results_path) if r["status"] == "ok"}
 
     tok = load_tokenizer()
-    model = load_model()
+    model = load_model(precision=precision)
     policies = {}
     for slot, c in slots.items():
         policy, info = load_checkpoint(str(c["path"]), "cuda")
@@ -144,7 +155,7 @@ def run_matrix(args):
 
     run_id = args.run_id or f"{meta['split']}-matrix"
     config = {"run_id": run_id, "matrix": str(Path(args.matrix).as_posix()), "matrix_hash": meta["matrix_hash"],
-              "split": meta["split"], "freeze_id": meta["freeze_id"], "shard": args.shard, "limit": args.limit,
+              "split": meta["split"], "freeze_id": meta["freeze_id"], "shard": args.shard, "limit": args.limit, "precision": precision,
               "jobs_in_this_run": len(jobs), "inputs": meta["inputs"], "checkpoint_index": index_info,
               "checkpoint_slots": {s: {k: v for k, v in c.items() if k != "path"} for s, c in slots.items()},
               "git": git, "sources": source_hashes(), "model": model_identity(), "tokenizer": tokenizer_identity(tok),
@@ -152,6 +163,12 @@ def run_matrix(args):
               "gpu": torch.cuda.get_device_name(), "python": platform.python_version(),
               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     config_path = out / f"run_config_{run_id}{'_shard' + args.shard.replace('/', 'of') if args.shard else ''}.json"
+    if results_path.exists():
+        if not config_path.exists(): raise SystemExit("Existing results lack the matching run configuration; use a fresh output")
+        previous = load_json(config_path)
+        identity_keys = ["run_id", "matrix_hash", "precision", "inputs", "checkpoint_index", "checkpoint_slots", "sources", "model", "tokenizer", "torch", "transformers", "gpu"]
+        if any(previous.get(k) != config.get(k) for k in identity_keys):
+            raise SystemExit("Resume provenance differs (source/data/checkpoint/model/precision); use a fresh output")
     dump_json(config_path, config)
     todo = [j for j in jobs if (j["case_id"], j["prompt_version"], j["method_id"], j["schedule_id"],
                                 slots[j["checkpoint"]]["checkpoint_id"] if j["method_id"] == "rl" else None) not in done]

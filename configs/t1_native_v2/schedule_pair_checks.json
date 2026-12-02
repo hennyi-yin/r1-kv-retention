@@ -1,0 +1,38 @@
+{
+  "695": {
+    "pass": true,
+    "tokens": 695,
+    "weighted_budget": 311552,
+    "minimum": 256,
+    "maximum": 512,
+    "early_sha256": "fd10993063e84d422d8da6965946640ba6fc3e639c820ccca5342480458819f2",
+    "late_sha256": "62886a03a66e55227bd1ce7677805bf94937a5c7c655332e599e7353bb3759d0"
+  },
+  "1024": {
+    "pass": true,
+    "tokens": 1024,
+    "weighted_budget": 458752,
+    "minimum": 256,
+    "maximum": 512,
+    "early_sha256": "2b327890ae3e39bd135544a06341a77f45b926c7256472924a3bc53b96dbf614",
+    "late_sha256": "324e6757cc7c7ddb1ec18b5991381f922e2f95481a48677e17c5efbc1851ede2"
+  },
+  "1025": {
+    "pass": true,
+    "tokens": 1025,
+    "weighted_budget": 459264,
+    "minimum": 256,
+    "maximum": 512,
+    "early_sha256": "bc7621bb2935efef855f20a0dc6f00537eaff2d9d270c503e3b0db80f93ca7c9",
+    "late_sha256": "88b3459c9bc4ce0ff013187bff3c11ebc17928f81aa32cc1dbd7545fa5ebf03b"
+  },
+  "2048": {
+    "pass": true,
+    "tokens": 2048,
+    "weighted_budget": 917504,
+    "minimum": 256,
+    "maximum": 512,
+    "early_sha256": "b286292564ab37f7244152a0255dd5864a7879af3d90d74e08348421e29e7e22",
+    "late_sha256": "1b0f941fc2f574559a00f08b6dd8dc37554620a3f776ddd7b80da9f8a1c63f42"
+  }
+}

@@ -49,7 +49,8 @@ def _sync():
 
 class Episode:
     def __init__(self, model, case, schedule_id, method, policy=None, baseline_seed=BASELINE_SEED,
-                 record_candidates=False, query_chunk_tokens=None):
+                 record_candidates=False, query_chunk_tokens=None, forward_fn=None,
+                 profile=False, capacity_plan=None):
         if method not in CONSTRAINED + REFERENCE:
             raise ValueError(f"Unknown method {method}")
         if method == "rl" and policy is None:
@@ -58,7 +59,17 @@ class Episode:
         self.schedule_id = schedule_id
         self.constrained = method in CONSTRAINED
         self.query_chunk_tokens = query_chunk_tokens
-        self.caps = capacities(schedule_id) if self.constrained else None
+        self.forward_fn = forward_fn or forward
+        self.profile = profile
+        self.forward_ms = {"prefix": 0., "answer": 0.}
+        self.capacity_plan = capacity_plan
+        if capacity_plan is not None:
+            from t1.schedules import validate_plan
+            self.capacity_plan = validate_plan(capacity_plan, len(case["prefix_ids"]))
+        expected = getattr(policy, "expected_precision", None)
+        if expected and str(next(model.parameters()).dtype).removeprefix("torch.") != {"fp16":"float16", "bf16":"bfloat16"}[expected]:
+            raise ValueError("Native checkpoint precision differs from model; declare and validate precision transfer separately")
+        self.caps = ([r["capacity"] for r in self.capacity_plan] if self.capacity_plan is not None else capacities(schedule_id)) if self.constrained else None
         self.device = next(model.parameters()).device
         self.cache = DynamicCache()
         self.pos = torch.empty(0, dtype=torch.long, device=self.device)
@@ -71,6 +82,14 @@ class Episode:
         self.rng = random.Random(self.seed)
         self.record_candidates = record_candidates
         self.frozen = False
+
+    def _forward(self, ids, positions, phase):
+        if self.profile: _sync()
+        start = time.perf_counter()
+        result = self.forward_fn(self.model, ids, self.cache, self.pos, positions)
+        if self.profile: _sync()
+        self.forward_ms[phase] += (time.perf_counter()-start)*1000
+        return result
 
     # ------------------------------------------------------------ eviction
     def _block_stats(self, positions):
@@ -127,6 +146,7 @@ class Episode:
             else:  # rl: greedy highest eviction score, lowest block index on ties
                 f = feats[alive].clone()
                 f[:, 3] = resident / 1024
+                if not getattr(self.policy, "history_features", True): f[:, 5] = 0
                 with torch.no_grad():
                     logits = self.policy(f).float().cpu()
                 self.policy_calls += 1
@@ -168,21 +188,22 @@ class Episode:
             _sync()
             torch.cuda.reset_peak_memory_stats(dev)
         start = time.perf_counter()
+        base_gpu_bytes = torch.cuda.memory_allocated(dev) if dev.type == "cuda" else None
         prefix = case["prefix_ids"]
         trace = []
         nextpos = 0
         peak_tokens = peak_bytes = transient_tokens = transient_bytes = 0
         prev_cap = self.caps[0] if self.constrained else None
         out = None
-        for i, offset in enumerate(range(0, len(prefix), CHUNK_TOKENS)):
-            ids = torch.tensor(prefix[offset:offset + CHUNK_TOKENS], device=dev)
+        chunks = self.capacity_plan or [{"start": n, "end": min(n+CHUNK_TOKENS,len(prefix))} for n in range(0,len(prefix),CHUNK_TOKENS)]
+        for i, chunk in enumerate(chunks):
+            ids = torch.tensor(prefix[chunk["start"]:chunk["end"]], device=dev)
             cap = self.caps[i] if self.constrained else None
             delta = cap - prev_cap if self.constrained else 0
             if self.constrained:
                 self.enforce(cap, delta, i, "before_append")
             before = len(self.pos)
-            out, self.pos = forward(self.model, ids, self.cache, self.pos,
-                                    torch.arange(nextpos, nextpos + len(ids), device=dev))
+            out, self.pos = self._forward(ids, torch.arange(nextpos, nextpos + len(ids), device=dev), "prefix")
             nextpos += len(ids)
             transient_tokens = max(transient_tokens, len(self.pos))
             transient_bytes = max(transient_bytes, cache_bytes(self.cache))
@@ -207,8 +228,7 @@ class Episode:
         step_q = self.query_chunk_tokens or len(case["query_ids"])
         for q0 in range(0, len(case["query_ids"]), step_q):
             query = torch.tensor(case["query_ids"][q0:q0 + step_q], device=dev)
-            out, self.pos = forward(self.model, query, self.cache, self.pos,
-                                    torch.arange(nextpos, nextpos + len(query), device=dev))
+            out, self.pos = self._forward(query, torch.arange(nextpos, nextpos + len(query), device=dev), "answer")
             nextpos += len(query)
         peak_tokens, peak_bytes = max(peak_tokens, len(self.pos)), max(peak_bytes, cache_bytes(self.cache))
         stop = set(case["decode"]["stop_token_ids"])
@@ -221,8 +241,7 @@ class Episode:
                 break
             if step + 1 == case["decode"]["max_new_tokens"]:
                 break
-            out, self.pos = forward(self.model, torch.tensor([token], device=dev), self.cache, self.pos,
-                                    torch.tensor([nextpos], device=dev))
+            out, self.pos = self._forward(torch.tensor([token], device=dev), torch.tensor([nextpos], device=dev), "answer")
             nextpos += 1
             written += 1
             peak_tokens, peak_bytes = max(peak_tokens, len(self.pos)), max(peak_bytes, cache_bytes(self.cache))
@@ -247,7 +266,11 @@ class Episode:
             "peak_resident_tokens": peak_tokens, "peak_resident_kv_bytes": peak_bytes,
             "peak_transient_append_tokens": transient_tokens, "peak_transient_append_kv_bytes": transient_bytes,
             "peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated(dev) if dev.type == "cuda" else None,
-            "timings_ms": {"policy": self.policy_ms, "compaction": self.compaction_ms, "total": total_ms},
+            "base_gpu_allocated_bytes": base_gpu_bytes,
+            "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved(dev) if dev.type == "cuda" else None,
+            "timings_ms": {"policy": self.policy_ms, "compaction": self.compaction_ms, "total": total_ms,
+                           "forward_prefix": self.forward_ms["prefix"], "forward_answer": self.forward_ms["answer"]},
+            "forward_timing_synchronized": self.profile,
             "policy_calls": self.policy_calls, "policy_calls_after_prefix": self.policy_calls - calls_at_freeze,
             "evictions_after_prefix": len(self.events) - events_at_freeze,
             "eviction_events": self.events, "evicted_blocks": sum(len(e["steps"]) for e in self.events),
@@ -258,6 +281,7 @@ class Episode:
 
 
 def run_episode(model, tokenizer, case, schedule_id, method, policy=None, record_candidates=False,
-                query_chunk_tokens=None):
+                query_chunk_tokens=None, forward_fn=None, profile=False, capacity_plan=None):
     return Episode(model, case, schedule_id, method, policy, record_candidates=record_candidates,
-                   query_chunk_tokens=query_chunk_tokens).run(tokenizer)
+                   query_chunk_tokens=query_chunk_tokens, forward_fn=forward_fn,
+                   profile=profile, capacity_plan=capacity_plan).run(tokenizer)

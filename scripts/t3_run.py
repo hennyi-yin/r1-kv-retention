@@ -363,6 +363,7 @@ def main():
     rm.add_argument("--matrix", required=True)
     rm.add_argument("--checkpoint-index")
     rm.add_argument("--checkpoint-base", help="Directory the index's checkpoint paths are relative to (default: its folder)")
+    rm.add_argument("--precision", choices=["bf16","fp16"], default="bf16", help="Must match native T2 checkpoint precision")
     rm.add_argument("--output", required=True)
     rm.add_argument("--run-id")
     rm.add_argument("--shard", help="i/n: run every n-th job starting at i, for parallel GPUs (separate --output each)")

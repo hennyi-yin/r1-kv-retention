@@ -31,6 +31,18 @@ class BlockScorer(nn.Module):
 def load_checkpoint(path, device="cuda"):
     path = Path(path)
     payload = torch.load(path, map_location="cpu", weights_only=True)
+    if payload.get("schema_version") == "t2-t3-prefix-v2":
+        from t2v2.training import load_policy
+        model, payload = load_policy(path, device)
+        config = payload["config"]
+        model.history_features = config["history_features"]
+        model.expected_precision = config["precision"]
+        model.action_diagnostics = None
+        return model, {"checkpoint_id": config["run_id"]+"-"+path.stem,
+            "training_setting": config["regime"], "policy_seed": config["policy_seed"],
+            "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "schema": payload["schema_version"], "precision": config["precision"],
+            "completed_updates": payload["completed_updates"], "stage": config["stage"]}
     if payload.get("schema") not in SUPPORTED or payload.get("features") != RL_FEATURES:
         raise ValueError(f"Unsupported checkpoint schema or feature order: {path}")
     state = payload["policy"]
