@@ -171,7 +171,7 @@ def cmd_score(args):
     for path in args.labels:
         for l in read_jsonl(path):
             labels[(l["case_id"], l["prompt_version"])] = l
-    rows = read_jsonl(args.results)
+    rows = [r for path in args.results for r in read_jsonl(path)]
     scored, missing = [], 0
     for r in rows:
         if r["status"] != "ok":
@@ -200,8 +200,24 @@ def cmd_score(args):
 
 def cmd_check(args):
     from t3.analysis import audit
+    jobs = slots = None
+    if args.matrix:
+        from t3.common import obj_hash
+        meta = load_json(args.matrix)
+        jobs = read_jsonl(Path(args.matrix).with_suffix(".jobs.jsonl.gz"))
+        if obj_hash(jobs) != meta["matrix_hash"]:
+            raise SystemExit("Job list does not match the matrix hash")
+        if any(j["method_id"] == "rl" for j in jobs):
+            if not args.checkpoint_index:
+                raise SystemExit("--matrix with RL jobs needs --checkpoint-index")
+            from t3.matrix_run import resolve_checkpoints
+            decisions = load_json(ART / "freeze.json")["decisions"]
+            slots, _ = resolve_checkpoints(args.checkpoint_index, args.checkpoint_base
+                                           or Path(args.checkpoint_index).parent, decisions)
     report = audit(read_jsonl(args.scored), args.expect_methods, args.expect_schedules,
-                   [c for path in args.inputs for c in read_jsonl(path)] if args.inputs else None)
+                   [c for path in args.inputs for c in read_jsonl(path)] if args.inputs else None, jobs, slots)
+    if args.matrix:
+        report["matrix"] = {"path": args.matrix, "matrix_hash": meta["matrix_hash"], "jobs": len(jobs)}
     dump_json(args.output, report)
     print(json.dumps({k: v for k, v in report.items() if not isinstance(v, (list, dict)) or k == "failures"}, indent=1))
     if not report["pass"]:
@@ -266,7 +282,19 @@ def cmd_freeze(args):
 
 def cmd_matrix(args):
     from t3.freeze import export_matrix
+    if args.split == "validation" and Path(args.output).resolve() == (ART / "t1_job_matrix.json").resolve():
+        raise SystemExit("Write the validation smoke matrix somewhere other than the final job matrix")
     export_matrix(args)
+
+
+def cmd_materialize(args):
+    from t3.freeze import materialize
+    materialize(args)
+
+
+def cmd_run_matrix(args):
+    from t3.matrix_run import run_matrix
+    run_matrix(args)
 
 
 def main():
@@ -293,7 +321,7 @@ def main():
     e.add_argument("--allow-final", action="store_true")
     e.add_argument("--log-every", type=int, default=10)
     s = sub.add_parser("score")
-    s.add_argument("--results", required=True)
+    s.add_argument("--results", nargs="+", required=True)
     s.add_argument("--labels", nargs="+", required=True)
     s.add_argument("--output", required=True)
     c = sub.add_parser("check")
@@ -302,6 +330,9 @@ def main():
     c.add_argument("--expect-methods", nargs="+", required=True)
     c.add_argument("--expect-schedules", nargs="+", default=TEST_SCHEDULES)
     c.add_argument("--output", required=True)
+    c.add_argument("--matrix", help="Exported job matrix; expected keys become exactly its jobs")
+    c.add_argument("--checkpoint-index", help="T2 checkpoint index that fills the matrix's RL slots")
+    c.add_argument("--checkpoint-base", help="Directory the index's checkpoint paths are relative to")
     r = sub.add_parser("replay")
     r.add_argument("--inputs", required=True)
     r.add_argument("--results", required=True)
@@ -323,11 +354,27 @@ def main():
     m = sub.add_parser("matrix")
     m.add_argument("--freeze", required=True)
     m.add_argument("--output", required=True)
+    m.add_argument("--split", choices=["final", "validation"], default="final",
+                   help="validation builds a smoke matrix with the same layout on already-used validation cases")
+    m.add_argument("--cases-per-set", type=int, help="validation smoke only: first N cases of each set")
+    mf = sub.add_parser("materialize-final", help="Rebuild data/t3_final and verify it against the freeze record")
+    mf.add_argument("--freeze", default=str(ART / "freeze.json"))
+    rm = sub.add_parser("run-matrix", help="Run an exported job matrix with the T3 runtime (resumable)")
+    rm.add_argument("--matrix", required=True)
+    rm.add_argument("--checkpoint-index")
+    rm.add_argument("--checkpoint-base", help="Directory the index's checkpoint paths are relative to (default: its folder)")
+    rm.add_argument("--output", required=True)
+    rm.add_argument("--run-id")
+    rm.add_argument("--shard", help="i/n: run every n-th job starting at i, for parallel GPUs (separate --output each)")
+    rm.add_argument("--limit", type=int)
+    rm.add_argument("--allow-final", action="store_true")
+    rm.add_argument("--allow-dirty", action="store_true")
+    rm.add_argument("--log-every", type=int, default=50)
     args = ap.parse_args()
     {"build": cmd_build, "build-train": cmd_build_train, "evaluate": cmd_evaluate, "score": cmd_score,
      "check": cmd_check, "replay": cmd_replay, "analyze": cmd_analyze, "freeze": cmd_freeze,
      "select-prompts": cmd_select_prompts,
-     "matrix": cmd_matrix}[args.cmd](args)
+     "matrix": cmd_matrix, "materialize-final": cmd_materialize, "run-matrix": cmd_run_matrix}[args.cmd](args)
 
 
 if __name__ == "__main__":

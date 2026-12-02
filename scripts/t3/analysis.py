@@ -13,9 +13,29 @@ from .schedules import capacities, nominal_budget
 # ---------------------------------------------------------------- audit
 
 
-def audit(rows, expect_methods, expect_schedules, inputs=None):
+def audit(rows, expect_methods, expect_schedules, inputs=None, jobs=None, slots=None):
+    """Completeness and invariant audit.
+
+    With ``jobs`` (an exported job matrix) and ``slots`` (RL slot -> checkpoint-index entry), the expected keys
+    are exactly the matrix jobs, so a checkpoint that never ran is reported missing, and every RL row must carry
+    its index entry's training setting, policy seed and checkpoint hash. Without them, RL checkpoints are taken
+    from the rows themselves (validation use only).
+    """
     ok = [r for r in rows if r["status"] == "ok"]
     errors = [r for r in rows if r["status"] != "ok"]
+    expected, observed, missing, unexpected, duplicates = completeness(rows, expect_methods, expect_schedules,
+                                                                       inputs, jobs, slots)
+    failures = Counter()
+    input_hash = {(c["case_id"], c["prompt_version"]): context_hash(c["prefix_ids"]) for c in inputs} if inputs else {}
+    prefix_len = {(c["case_id"], c["prompt_version"]): len(c["prefix_ids"]) for c in inputs} if inputs else {}
+    seeds = defaultdict(set)
+    return _audit_rows(rows, ok, errors, expected, missing, unexpected, duplicates, failures, input_hash, prefix_len,
+                       seeds, expect_schedules, slots)
+
+
+def completeness(rows, expect_methods, expect_schedules, inputs=None, jobs=None, slots=None):
+    """Expected vs observed result keys: (expected, observed, missing, unexpected, duplicates)."""
+    ok = [r for r in rows if r["status"] == "ok"]
     keyf = lambda r: (r["case_id"], r["prompt_version"], r["method_id"], r.get("schedule_id"), r.get("checkpoint_id"))
     counts = Counter(keyf(r) for r in ok)
     duplicates = [list(k) for k, v in counts.items() if v > 1]
@@ -34,13 +54,20 @@ def audit(rows, expect_methods, expect_schedules, inputs=None):
                         expected.add((cid, pv, m, s, ck))
             else:
                 expected.add((cid, pv, m, None, None))
+    if jobs is not None:
+        if any(j["method_id"] == "rl" for j in jobs) and not slots:
+            raise ValueError("A matrix with RL jobs needs the checkpoint slots")
+        expected = {(j["case_id"], j["prompt_version"], j["method_id"], j["schedule_id"],
+                     slots[j["checkpoint"]]["checkpoint_id"] if j["method_id"] == "rl" else None) for j in jobs}
     observed = set(counts)
     missing = sorted(map(list, expected - observed), key=str)
     unexpected = sorted(map(list, observed - expected), key=str)
-    failures = Counter()
-    input_hash = {(c["case_id"], c["prompt_version"]): context_hash(c["prefix_ids"]) for c in inputs} if inputs else {}
-    prefix_len = {(c["case_id"], c["prompt_version"]): len(c["prefix_ids"]) for c in inputs} if inputs else {}
-    seeds = defaultdict(set)
+    return expected, observed, missing, unexpected, duplicates
+
+
+def _audit_rows(rows, ok, errors, expected, missing, unexpected, duplicates, failures, input_hash, prefix_len,
+                seeds, expect_schedules, slots):
+    by_checkpoint = {c["checkpoint_id"]: c for c in (slots or {}).values()}
     protected = set(range(SINK_TOKENS)) | set(range(PREFIX_TOKENS - RECENT_WINDOW, PREFIX_TOKENS))
     query_occupancy = defaultdict(list)
     for r in ok:
@@ -77,6 +104,10 @@ def audit(rows, expect_methods, expect_schedules, inputs=None):
                 failures["capacity_violation"] += 1
             if not protected.issubset(r["prefix_kept_positions"]):
                 failures["protected_tokens_evicted"] += 1
+            if r["method_id"] == "rl" and slots is not None:
+                entry = by_checkpoint.get(r.get("checkpoint_id"))
+                if entry is None or any(r.get(k) != entry[k] for k in ("training_setting", "policy_seed", "checkpoint_sha256")):
+                    failures["rl_checkpoint_provenance"] += 1
             if r["method_id"] == "random":
                 seeds[r["case_id"]].add(r["random_case_seed"])
                 if r["random_case_seed"] != case_random_seed(r["case_id"]):
@@ -152,10 +183,77 @@ def paired_bootstrap(diffs, groups, n_boot, seed, cluster=False):
 # ---------------------------------------------------------------- analysis
 
 
+def is_constrained(m):
+    return m in CONSTRAINED or m.startswith("rl:")
+
+
+def rl_label(r):
+    return f"rl:{r['training_setting']}"
+
+
+def seed_average(rl_rows):
+    """One unit per (case, prompt, training setting, schedule): quality fields averaged over policy seeds.
+
+    Case-level statistics (tables, paired bootstrap) then treat each training setting as one method, and
+    variation across policy seeds is reported separately from variation across cases.
+    """
+    groups = defaultdict(list)
+    for r in rl_rows:
+        groups[(r["case_id"], r["prompt_version"], r["training_setting"], r["schedule_id"])].append(r)
+    units = []
+    for v in groups.values():
+        u = dict(v[0])
+        u["method_id"] = rl_label(v[0])
+        u["seeds_averaged"] = len(v)
+        u["checkpoint_id"] = None
+        for k in ("exact_match", "token_f1", "pilot_rule_match", "resident_tokens_at_query"):
+            if all(k in r for r in v):
+                u[k] = mean([r[k] for r in v])
+        u["format_ok"] = mean([float(bool(r["format_ok"])) for r in v])
+        u["_stop_rate"] = mean([float(r["stop_reason"] == "stop_token") for r in v])
+        ev = [r["evidence_retained"] for r in v if r.get("evidence_retained") is not None]
+        u["evidence_retained"] = mean([float(x) for x in ev]) if ev else None
+        units.append(u)
+    return units
+
+
+def seed_variation(rl_rows):
+    """Per training setting: each checkpoint's EM by schedule and its late-minus-early estimate."""
+    em = defaultdict(lambda: defaultdict(dict))
+    for r in rl_rows:
+        em[(r["task_id"], r["training_setting"], r["schedule_id"])][r["checkpoint_id"]][r["case_id"]] = r["exact_match"]
+    by_schedule = {}
+    for (t, st, sch), cks in sorted(em.items(), key=str):
+        vals = {ck: mean(list(v.values())) for ck, v in sorted(cks.items())}
+        xs = list(vals.values())
+        by_schedule[f"{t}|rl:{st}|{sch}"] = {"checkpoints": vals, "n_cases_per_checkpoint": sorted({len(v) for v in cks.values()}),
+                                             "mean": mean(xs), "sd": statistics.stdev(xs) if len(xs) > 1 else None,
+                                             "min": min(xs), "max": max(xs)}
+    timing = {}
+    for t, st in sorted({(t, st) for t, st, _ in em}):
+        early, late = em.get((t, st, "early_drop"), {}), em.get((t, st, "late_drop"), {})
+        per = {}
+        for ck in sorted(set(early) & set(late)):
+            ids = sorted(set(early[ck]) & set(late[ck]))
+            per[ck] = mean([late[ck][i] - early[ck][i] for i in ids])
+        if per:
+            xs = list(per.values())
+            timing[f"{t}|rl:{st}"] = {"per_checkpoint": per, "mean": mean(xs),
+                                      "sd": statistics.stdev(xs) if len(xs) > 1 else None, "min": min(xs), "max": max(xs)}
+    return {"by_schedule": by_schedule, "late_minus_early": timing,
+            "note": "Spread across policy seeds within a training setting; case-level uncertainty is the paired bootstrap."}
+
+
 def analyze(args):
-    rows = []
+    raw = []
     for path in args.scored:
-        rows.extend(r for r in read_jsonl(path) if r["status"] == "ok")
+        raw.extend(r for r in read_jsonl(path) if r["status"] == "ok")
+    rl_rows = [r for r in raw if r["method_id"] == "rl"]
+    for r in rl_rows:
+        if not r.get("training_setting") or not r.get("checkpoint_id"):
+            raise SystemExit(f"RL row without training_setting/checkpoint_id: {r['case_id']}")
+    rows = [r for r in raw if r["method_id"] != "rl"] + seed_average(rl_rows)
+    raw = [r if r["method_id"] != "rl" else {**r, "method_id": rl_label(r)} for r in raw]
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     summary = {"inputs": args.scored, "bootstrap": {"resamples": args.bootstrap, "rng_seed": args.rng_seed}}
@@ -168,11 +266,11 @@ def analyze(args):
     summary["reference_by_prompt"] = {
         f"{t}|{pv}|{m}": describe(v) for (t, pv, m), v in sorted(variants.items())}
 
-    main_prompts = getattr(args, "prompts", None) or sorted({r["prompt_version"] for r in rows if r["method_id"] in CONSTRAINED})
+    main_prompts = getattr(args, "prompts", None) or sorted({r["prompt_version"] for r in rows if is_constrained(r["method_id"])})
     main = [r for r in rows if r["prompt_version"] in main_prompts]
     table = defaultdict(list)
     for r in main:
-        if r["method_id"] in CONSTRAINED:
+        if is_constrained(r["method_id"]):
             table[(r["task_id"], r["method_id"], r["schedule_id"])].append(r)
     summary["accuracy_table"] = {f"{t}|{m}|{s}": describe(v) for (t, m, s), v in sorted(table.items())}
 
@@ -191,7 +289,7 @@ def analyze(args):
     # late-minus-early per method with paired bootstrap
     timing = {}
     for task in sorted({r["task_id"] for r in main}):
-        for m in sorted({r["method_id"] for r in main if r["method_id"] in CONSTRAINED}):
+        for m in sorted({r["method_id"] for r in main if is_constrained(r["method_id"])}):
             early = {r["case_id"]: r for r in table.get((task, m, "early_drop"), [])}
             late = {r["case_id"]: r for r in table.get((task, m, "late_drop"), [])}
             ids = sorted(set(early) & set(late))
@@ -227,7 +325,7 @@ def analyze(args):
     # strata
     strata = defaultdict(list)
     for r in main:
-        if r["method_id"] in CONSTRAINED + ["full_cache"]:
+        if is_constrained(r["method_id"]) or r["method_id"] == "full_cache":
             key = r["position_stratum"] if r["task_id"] == "synthetic_code" else r.get("passage_placement")
             strata[(r["task_id"], r["method_id"], r.get("schedule_id"), key)].append(r["exact_match"])
     summary["by_position"] = {f"{t}|{m}|{s}|{k}": {"n": len(v), "exact_match": mean(v)}
@@ -251,7 +349,7 @@ def analyze(args):
     summary["qa_by_closed_book"] = qa_cb
 
     # scorer comparison (synthetic strict vs pilot rule)
-    syn = [r for r in rows if r["task_id"] == "synthetic_code"]
+    syn = [r for r in raw if r["task_id"] == "synthetic_code"]
     comp = defaultdict(Counter)
     for r in syn:
         comp[r["prompt_version"]][(r["exact_match"], r["pilot_rule_match"])] += 1
@@ -259,7 +357,7 @@ def analyze(args):
                                     for pv, c in comp.items()}
     summary["format_failure_examples"] = [
         {k: r[k] for k in ("case_id", "prompt_version", "method_id", "schedule_id", "prediction_raw", "stop_reason")}
-        for r in rows if not r["format_ok"]][:40]
+        for r in raw if not r["format_ok"]][:40]
 
     # K-norm diagnostic: spread of eligible block scores within eviction steps
     spread = defaultdict(list)
@@ -278,7 +376,7 @@ def analyze(args):
 
     # runtime
     rt = defaultdict(list)
-    for r in rows:
+    for r in raw:
         rt[(r["task_id"], r["method_id"])].append(r["timings_ms"])
     summary["runtime_ms"] = {f"{t}|{m}": {"episodes": len(v), "mean_total": mean([x["total"] for x in v]),
                                           "mean_policy": mean([x["policy"] for x in v]),
@@ -286,7 +384,7 @@ def analyze(args):
                                           "p95_total": percentile(sorted(x["total"] for x in v), .95)}
                              for (t, m), v in sorted(rt.items())}
     peak = defaultdict(list)
-    for r in main:
+    for r in (x for x in raw if x["prompt_version"] in main_prompts):
         peak[(r["task_id"], r["method_id"], r.get("schedule_id"))].append(r)
     summary["memory"] = {f"{t}|{m}|{s}": {"resident_tokens_at_query": mean([r["resident_tokens_at_query"] for r in v]),
                                           "resident_kv_bytes_at_query": mean([r["resident_kv_bytes_at_query"] for r in v]),
@@ -296,6 +394,8 @@ def analyze(args):
                                           "token_weighted_prefix_occupancy": mean([r["token_weighted_prefix_occupancy"] for r in v])}
                          for (t, m, s), v in sorted(peak.items(), key=str)}
 
+    if rl_rows:
+        summary["rl_seed_variation"] = seed_variation([r for r in rl_rows if r["prompt_version"] in main_prompts])
     dump_json(out / "summary.json", summary)
     plots(summary, spread, main, out)
     (out / "tables.md").write_text(markdown_tables(summary), encoding="utf-8")
@@ -304,15 +404,15 @@ def analyze(args):
 
 def describe(v):
     d = {"n": len(v), "exact_match": mean([r["exact_match"] for r in v]),
-         "format_ok": mean([int(bool(r["format_ok"])) for r in v]),
-         "stop_token_rate": mean([int(r["stop_reason"] == "stop_token") for r in v])}
+         "format_ok": mean([float(r["format_ok"]) for r in v]),
+         "stop_token_rate": mean([r.get("_stop_rate", float(r["stop_reason"] == "stop_token")) for r in v])}
     if v and v[0]["task_id"] == "synthetic_code":
         d["pilot_rule_match"] = mean([r["pilot_rule_match"] for r in v])
     else:
         d["token_f1"] = mean([r.get("token_f1", 0) for r in v])
     ev = [r["evidence_retained"] for r in v if r.get("evidence_retained") is not None]
     if ev:
-        d["evidence_retained"] = mean([int(x) for x in ev])
+        d["evidence_retained"] = mean([float(x) for x in ev])
     d["resident_tokens_at_query"] = mean([r["resident_tokens_at_query"] for r in v])
     return d
 
@@ -361,6 +461,21 @@ def markdown_tables(s):
     for k, d in s["k_norm_spread"].items():
         t, m = k.split("|")
         lines.append(f"| {t} | {m} | {d['steps']} | {d['median_range']:.4f} | {d['median_std']:.4f} | {d['median_score']:.4f} | {d['median_relative_range']:.4f} |")
+    rv = s.get("rl_seed_variation")
+    if rv:
+        lines += ["", "## RL variation across policy seeds (per training setting)", "",
+                  "Case-level intervals above use EM averaged over the seeds of a setting. This table shows the spread between seeds.", "",
+                  "| Task | Setting | Schedule | Seeds | Mean EM % | SD (pp) | Min-max % |", "|---|---|---|---:|---:|---:|---|"]
+        for k, d in rv["by_schedule"].items():
+            t, m, sch = k.split("|")
+            sd = "-" if d["sd"] is None else f"{100 * d['sd']:.1f}"
+            lines.append(f"| {t} | {m} | {sch} | {len(d['checkpoints'])} | {pct(d['mean'])} | {sd} | {pct(d['min'])}-{pct(d['max'])} |")
+        lines += ["", "| Task | Setting | Late - early per seed (pp) | Mean | SD |", "|---|---|---|---:|---:|"]
+        for k, d in rv["late_minus_early"].items():
+            t, m = k.split("|")
+            per = ", ".join(f"{ck} {100 * x:+.1f}" for ck, x in d["per_checkpoint"].items())
+            sd = "-" if d["sd"] is None else f"{100 * d['sd']:.1f}"
+            lines.append(f"| {t} | {m} | {per} | {100 * d['mean']:+.1f} | {sd} |")
     lines += ["", "## Runtime per episode (ms)", "", "| Task | Method | Episodes | Mean total | p95 total | Mean selection | Mean compaction |", "|---|---|---:|---:|---:|---:|---:|"]
     for k, d in s["runtime_ms"].items():
         t, m = k.split("|")

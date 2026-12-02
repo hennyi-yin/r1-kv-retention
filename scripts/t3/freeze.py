@@ -29,6 +29,36 @@ def freeze(args):
         raise SystemExit("Final schedules must be the declared five; k_norm_min_diag is validation-only")
     tok = load_tokenizer()
     out = Path(args.output)
+    sets, isolation, qa_report = build_final(decisions, tok, out)
+    (syn_cases, syn_labels, _), (qa_cases, qa_labels, _) = sets["synthetic"], sets["qa"]
+    manifests = {}
+    for name, (cases, labels, pv) in sets.items():
+        folder = FINAL_DIR / pv
+        write_jsonl(folder / "inputs.jsonl.gz", cases)
+        write_jsonl(folder / "labels.jsonl.gz", labels)
+        man = data.manifest(cases, labels, f"final-{pv}")
+        man["local_path"] = str(folder.relative_to(ROOT)).replace("\\", "/")
+        manifests[name] = man
+        dump_json(out / "final_manifest" / f"{pv}.json", man)
+    record = {
+        "freeze_id": "t3-m2-freeze-v1", "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "decisions": decisions, "model_revision": MODEL_REVISION, "tokenizer": tokenizer_identity(tok),
+        "squad_sha256": data.SQUAD_SHA256, "schedules": check_matched_pair(),
+        "final_counts": {"synthetic": len(syn_cases), "qa": len(qa_cases), "qa_articles": len({l["article_id"] for l in qa_labels}),
+                         "qa_shortfalls": qa_report["shortfalls"]},
+        "final_strata": {"synthetic": dict(sorted(__import__("collections").Counter(l["position_stratum"] for l in syn_labels).items())),
+                         "qa_placement": dict(sorted(__import__("collections").Counter(l["passage_placement"] for l in qa_labels).items()))},
+        "final_manifests": {k: {"manifest_id": m["manifest_id"], "inputs_hash": m["inputs_hash"],
+                                "labels_hash": m["labels_hash"], "cases": m["cases"]} for k, m in manifests.items()},
+        "isolation": isolation, "git": git_state(), "sources": source_hashes(),
+        "final_results_viewed": False,
+    }
+    dump_json(out / "freeze.json", record)
+    print(json.dumps({k: record[k] for k in ("final_counts", "final_strata", "isolation")}, indent=1))
+
+
+def build_final(decisions, tok, out):
+    """Generate the final split deterministically and check isolation; writes nothing."""
     syn_cases, syn_labels = data.synthetic_split(tok, "final", decisions["synthetic_final_cases"], decisions["synthetic_prompt"])
     articles = data.load_squad(ROOT / "data" / "raw" / data.SQUAD_FILE)
     qa_cases, qa_labels, qa_report = data.squad_split(tok, articles, "final", decisions["qa_final_per_article"],
@@ -60,41 +90,45 @@ def freeze(args):
     sets = {"synthetic": (syn_cases, syn_labels, decisions["synthetic_prompt"]),
             "qa": (qa_cases, qa_labels, decisions["qa_prompt"]),
             "qa_closed_book": (cb_cases, cb_labels, cb_version)}
-    manifests = {}
-    for name, (cases, labels, pv) in sets.items():
-        folder = FINAL_DIR / pv
-        write_jsonl(folder / "inputs.jsonl.gz", cases)
-        write_jsonl(folder / "labels.jsonl.gz", labels)
-        man = data.manifest(cases, labels, f"final-{pv}")
-        man["local_path"] = str(folder.relative_to(ROOT)).replace("\\", "/")
-        manifests[name] = man
-        dump_json(out / "final_manifest" / f"{pv}.json", man)
-    record = {
-        "freeze_id": "t3-m2-freeze-v1", "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "decisions": decisions, "model_revision": MODEL_REVISION, "tokenizer": tokenizer_identity(tok),
-        "squad_sha256": data.SQUAD_SHA256, "schedules": check_matched_pair(),
-        "final_counts": {"synthetic": len(syn_cases), "qa": len(qa_cases), "qa_articles": len({l["article_id"] for l in qa_labels}),
-                         "qa_shortfalls": qa_report["shortfalls"]},
-        "final_strata": {"synthetic": dict(sorted(__import__("collections").Counter(l["position_stratum"] for l in syn_labels).items())),
-                         "qa_placement": dict(sorted(__import__("collections").Counter(l["passage_placement"] for l in qa_labels).items()))},
-        "final_manifests": {k: {"manifest_id": m["manifest_id"], "inputs_hash": m["inputs_hash"],
-                                "labels_hash": m["labels_hash"], "cases": m["cases"]} for k, m in manifests.items()},
-        "isolation": isolation, "git": git_state(), "sources": source_hashes(),
-        "final_results_viewed": False,
-    }
-    dump_json(out / "freeze.json", record)
-    print(json.dumps({k: record[k] for k in ("final_counts", "final_strata", "isolation")}, indent=1))
+    return sets, isolation, qa_report
 
 
-def export_matrix(args):
+def materialize(args):
+    """Rebuild the frozen final split into data/t3_final and verify it against the committed freeze record.
+
+    For the team member who runs the final matrix: it never rewrites freeze.json or the manifests, and it
+    refuses to write anything unless every set reproduces the frozen case IDs and content hashes exactly.
+    """
+    art = ROOT / "artifacts" / "t3_m2"
     fr = load_json(args.freeze)
-    d = fr["decisions"]
+    tok = load_tokenizer()
+    if tokenizer_identity(tok) != fr["tokenizer"]:
+        raise SystemExit("Tokenizer differs from the frozen one; use the pinned model revision")
+    sets, isolation, _ = build_final(fr["decisions"], tok, art)
+    checks = {}
+    for name, (cases, labels, pv) in sets.items():
+        man = data.manifest(cases, labels, f"final-{pv}")
+        frozen, local = fr["final_manifests"][name], load_json(art / "final_manifest" / f"{pv}.json")
+        checks[name] = {"prompt_version": pv, "cases": len(cases),
+                        "inputs_hash_matches": man["inputs_hash"] == frozen["inputs_hash"] == local["inputs_hash"],
+                        "labels_hash_matches": man["labels_hash"] == frozen["labels_hash"] == local["labels_hash"],
+                        "case_ids_match": man["case_ids"] == local["case_ids"],
+                        "context_hashes_match": man["context_hashes"] == local["context_hashes"]}
+    ok = all(all(v for k, v in c.items() if k.endswith("match") or k.endswith("matches")) for c in checks.values())
+    if not ok:
+        raise SystemExit(f"Rebuild does not reproduce the frozen final split: {json.dumps(checks)}")
+    for name, (cases, labels, pv) in sets.items():
+        write_jsonl(FINAL_DIR / pv / "inputs.jsonl.gz", cases)
+        write_jsonl(FINAL_DIR / pv / "labels.jsonl.gz", labels)
+    print(json.dumps({"freeze_id": fr["freeze_id"], "verified": True, "isolation": isolation, "sets": checks}, indent=1))
+
+
+def matrix_jobs(d, sets):
+    """Jobs for ``sets`` = [(set_name, prompt_version, case_ids)]; RL jobs name T2 checkpoint-index slots."""
     rl = d.get("rl_checkpoints_per_setting", 3) * len(d.get("training_settings", ["fixed", "episode_random", "shock"]))
     jobs = []
-    for name, man in fr["final_manifests"].items():
-        pv = man["manifest_id"].removeprefix("final-")
-        local = load_json(ROOT / "artifacts" / "t3_m2" / "final_manifest" / f"{pv}.json")
-        for cid in local["case_ids"]:
+    for name, pv, case_ids in sets:
+        for cid in case_ids:
             if name == "qa_closed_book":
                 jobs.append({"case_id": cid, "prompt_version": pv, "method_id": "closed_book", "schedule_id": None, "checkpoint": None,
                              "random_case_seed": None})
@@ -110,21 +144,46 @@ def export_matrix(args):
                     else:
                         jobs.append({"case_id": cid, "prompt_version": pv, "method_id": m, "schedule_id": s, "checkpoint": None,
                                      "random_case_seed": case_random_seed(cid) if m == "random" else None})
+    return jobs
+
+
+def export_matrix(args):
+    fr = load_json(args.freeze)
+    d = fr["decisions"]
+    art = ROOT / "artifacts" / "t3_m2"
+    split = getattr(args, "split", "final")
+    sets = []
+    for name, man in fr["final_manifests"].items():
+        pv = man["manifest_id"].removeprefix("final-")
+        if split == "final":
+            ids = load_json(art / "final_manifest" / f"{pv}.json")["case_ids"]
+        else:  # validation smoke matrix: same layout on already-used validation cases
+            ids = [c["case_id"] for c in read_jsonl(art / "data" / "validation" / pv / "inputs.jsonl.gz")]
+            ids = ids[:args.cases_per_set] if args.cases_per_set else ids
+        sets.append((name, pv, ids))
+    jobs = matrix_jobs(d, sets)
     by = __import__("collections").Counter((j["prompt_version"], j["method_id"]) for j in jobs)
     est = d.get("runtime_seconds_per_episode", {})
     seconds = sum(n * est.get(f"{pv.split('-')[0]}|{m}", est.get(pv.split("-")[0], 0)) for (pv, m), n in by.items())
-    out = {"freeze_id": fr["freeze_id"], "jobs": len(jobs),
+    inputs = {pv: (f"data/t3_final/{pv}/inputs.jsonl.gz" if split == "final" else f"artifacts/t3_m2/data/validation/{pv}/inputs.jsonl.gz")
+              for _, pv, _ in sets}
+    out = {"freeze_id": fr["freeze_id"], "split": split, "jobs": len(jobs),
+           "inputs": inputs,
            "jobs_by_prompt_and_method": {f"{pv}|{m}": n for (pv, m), n in sorted(by.items())},
            "estimated_gpu_hours_on_reference_gpu": round(seconds / 3600, 2), "runtime_basis": est,
            "join_key": ["case_id", "prompt_version", "method_id", "schedule_id", "checkpoint_id"],
            "rules": ["Run every job; infrastructure failures are retried, never dropped.",
-                     "Use the T3 runtime (scripts/t3/runtime.py) or an implementation verified identical on the replay check.",
-                     "RL rows carry training_setting and checkpoint_id from T2's checkpoint index.",
+                     "Run the matrix with `scripts/t3_run.py run-matrix` (T3 runtime). It resolves the RL slots to the nine "
+                     "main entries of T2's checkpoint index, verifies inputs, checkpoints and seeds, resumes, and writes rows "
+                     "that `score` and `check` accept. Rows from another runtime are not accepted by the T3 audit.",
+                     "RL slot k is the k-th entry with role 'main' in the checkpoint index, in index order; rows carry "
+                     "checkpoint_id, training_setting, policy_seed and checkpoint_sha256 from that entry.",
                      "Feed the question in one forward pass (T3 runtime default). The T1 runtime's 32-token query pieces "
                      "flipped 5/160 validation predictions through BF16 rounding (artifacts/t3_m2/evidence/interop_t1_runtime.json).",
-                     "Random-baseline jobs carry random_case_seed (T3 convention, t3.runtime.case_random_seed); seed the block sampler "
-                     "with exactly that value, not 814 + sha256(case_id)[:8], and record it on the output row.",
-                     "Score with scripts/t3_run.py score; audit with scripts/t3_run.py check before aggregation."],
+                     "Random-baseline jobs carry random_case_seed (T3 convention, t3.runtime.case_random_seed); the block sampler "
+                     "uses exactly that value, not 814 + sha256(case_id)[:8], and the row records it.",
+                     "Score with `scripts/t3_run.py score`; audit with `scripts/t3_run.py check --matrix ... --checkpoint-index ...` "
+                     "before aggregation."],
            "matrix_hash": obj_hash(jobs)}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     dump_json(args.output, out)
