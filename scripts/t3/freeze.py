@@ -13,6 +13,7 @@ from . import data
 from .common import (MODEL_REVISION, ROOT, context_hash, dump_json, git_state, load_json, load_tokenizer,
                      obj_hash, read_jsonl, source_hashes, tokenizer_identity, write_jsonl)
 from .schedules import TEST_SCHEDULES, check_matched_pair
+from .runtime import case_random_seed
 
 FINAL_DIR = ROOT / "data" / "t3_final"
 REQUIRED = ["synthetic_prompt", "qa_prompt", "synthetic_final_cases", "qa_final_per_article",
@@ -95,17 +96,20 @@ def export_matrix(args):
         local = load_json(ROOT / "artifacts" / "t3_m2" / "final_manifest" / f"{pv}.json")
         for cid in local["case_ids"]:
             if name == "qa_closed_book":
-                jobs.append({"case_id": cid, "prompt_version": pv, "method_id": "closed_book", "schedule_id": None, "checkpoint": None})
+                jobs.append({"case_id": cid, "prompt_version": pv, "method_id": "closed_book", "schedule_id": None, "checkpoint": None,
+                             "random_case_seed": None})
                 continue
-            jobs.append({"case_id": cid, "prompt_version": pv, "method_id": "full_cache", "schedule_id": None, "checkpoint": None})
+            jobs.append({"case_id": cid, "prompt_version": pv, "method_id": "full_cache", "schedule_id": None, "checkpoint": None,
+                         "random_case_seed": None})
             for s in d["schedules"]:
                 for m in d["constrained_methods"]:
                     if m == "rl":
                         for k in range(rl):
                             jobs.append({"case_id": cid, "prompt_version": pv, "method_id": "rl", "schedule_id": s,
-                                         "checkpoint": f"<T2 checkpoint index entry {k + 1}/{rl}>"})
+                                         "checkpoint": f"<T2 checkpoint index entry {k + 1}/{rl}>", "random_case_seed": None})
                     else:
-                        jobs.append({"case_id": cid, "prompt_version": pv, "method_id": m, "schedule_id": s, "checkpoint": None})
+                        jobs.append({"case_id": cid, "prompt_version": pv, "method_id": m, "schedule_id": s, "checkpoint": None,
+                                     "random_case_seed": case_random_seed(cid) if m == "random" else None})
     by = __import__("collections").Counter((j["prompt_version"], j["method_id"]) for j in jobs)
     est = d.get("runtime_seconds_per_episode", {})
     seconds = sum(n * est.get(f"{pv.split('-')[0]}|{m}", est.get(pv.split("-")[0], 0)) for (pv, m), n in by.items())
@@ -118,7 +122,8 @@ def export_matrix(args):
                      "RL rows carry training_setting and checkpoint_id from T2's checkpoint index.",
                      "Feed the question in one forward pass (T3 runtime default). The T1 runtime's 32-token query pieces "
                      "flipped 5/160 validation predictions through BF16 rounding (artifacts/t3_m2/evidence/interop_t1_runtime.json).",
-                     "Derive random-baseline case seeds with t3.runtime.case_random_seed (T3 convention), not 814 + sha256(case_id)[:8].",
+                     "Random-baseline jobs carry random_case_seed (T3 convention, t3.runtime.case_random_seed); seed the block sampler "
+                     "with exactly that value, not 814 + sha256(case_id)[:8], and record it on the output row.",
                      "Score with scripts/t3_run.py score; audit with scripts/t3_run.py check before aggregation."],
            "matrix_hash": obj_hash(jobs)}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)

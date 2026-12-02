@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .common import CHUNK_TOKENS, PREFIX_TOKENS, RECENT_WINDOW, SINK_TOKENS, context_hash, dump_json, read_jsonl
-from .runtime import CONSTRAINED, REFERENCE
+from .runtime import CONSTRAINED, REFERENCE, case_random_seed
 from .schedules import capacities, nominal_budget
 
 # ---------------------------------------------------------------- audit
@@ -79,6 +79,8 @@ def audit(rows, expect_methods, expect_schedules, inputs=None):
                 failures["protected_tokens_evicted"] += 1
             if r["method_id"] == "random":
                 seeds[r["case_id"]].add(r["random_case_seed"])
+                if r["random_case_seed"] != case_random_seed(r["case_id"]):
+                    failures["random_seed_convention"] += 1
             query_occupancy[(r["method_id"], r["schedule_id"])].append(r["resident_tokens_at_query"])
             if r["method_id"] != "rl" and r["policy_calls"]:
                 failures["baseline_policy_calls"] += 1
