@@ -9,6 +9,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 from t1.policies import load_checkpoint
 from t1.queue import execute
+from t1.queue import file_hash
 from t1.schedules import standard_plans,check_pair,make_plan
 from t2.policy import Retainer
 from t2.protocol import digest
@@ -43,6 +44,26 @@ def test_pilot_index_cannot_fill_main_matrix(tmp_path):
     with pytest.raises(SystemExit,match="Pilot"):resolve_checkpoints(path,tmp_path,{})
     path.write_text(json.dumps({"schema_version":"t2-t3-prefix-v2","stage":"main","pass":False,"checkpoints":[]}))
     with pytest.raises(SystemExit,match="incomplete"):resolve_checkpoints(path,tmp_path,{})
+
+
+def test_main_index_validates_checkpoint_payload_and_unique_seeds(tmp_path):
+    rows=[]
+    for config in matrix("main"):
+        path=tmp_path/config["run_id"]/"best.pt";path.parent.mkdir()
+        backend={"backend":"TEST_ONLY","precision":"fp16"}
+        payload={"schema_version":"t2-t3-prefix-v2","config":config,"config_sha256":digest(config),
+                 "completed_updates":32,"backend":backend,"policy":Retainer().state_dict()}
+        torch.save(payload,path)
+        rows.append({"checkpoint_id":config["run_id"]+"-best","checkpoint_path":path.relative_to(tmp_path).as_posix(),
+                     "status":"complete","training_setting":config["regime"],"policy_seed":config["policy_seed"],
+                     "config_sha256":digest(config),"selection_update":32,"backend":backend,"checkpoint_sha256":file_hash(path)})
+    index={"schema_version":"t2-t3-prefix-v2","stage":"main","pass":True,"checkpoints":rows}
+    path=tmp_path/"index.json";path.write_text(json.dumps(index))
+    assert len(resolve_checkpoints(path,tmp_path,{})[0])==9
+    # A false main label on a pilot checkpoint must fail even if its hash matches.
+    first=tmp_path/rows[0]["checkpoint_path"];native(first)
+    rows[0]["checkpoint_sha256"]=file_hash(first);path.write_text(json.dumps(index))
+    with pytest.raises(SystemExit,match="payload"):resolve_checkpoints(path,tmp_path,{})
 
 
 def test_native_episode_precision_rejects_transfer(tmp_path):

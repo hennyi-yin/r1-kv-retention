@@ -54,6 +54,14 @@ def resolve_checkpoints(index_path, base, decisions):
         sha = sha256_file(path)
         if sha != c["checkpoint_sha256"]:
             raise SystemExit(f"Checkpoint hash mismatch for {c['checkpoint_id']}")
+        if native:
+            from t2v2.training import load_policy
+            _, payload = load_policy(path)
+            config = payload["config"]
+            if config["stage"] != "main" or config["regime"] != c["training_setting"] or config["policy_seed"] != c["policy_seed"]:
+                raise SystemExit("Native checkpoint payload is not the declared main setting/seed")
+            if payload["config_sha256"] != c["config_sha256"] or payload["completed_updates"] != c["selection_update"] or payload["backend"] != c["backend"]:
+                raise SystemExit("Native checkpoint payload differs from its audited index")
         slots[slot_name(k, len(main))] = {"path": path, "checkpoint_id": c["checkpoint_id"],
                                           "training_setting": c["training_setting"], "policy_seed": c["policy_seed"],
                                           "checkpoint_sha256": sha,
