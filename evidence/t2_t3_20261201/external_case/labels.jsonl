@@ -1,0 +1,1 @@
+{"case_id": "syn-v1-52000", "task_id": "synthetic_code", "split": "validation", "gold_aliases": ["1187"], "evidence_token_span": [385, 389], "position_stratum": "first", "article_id": null, "context_hash": "e30c7c1476248a85a9c00022ac63eb32d24053275595fc46d667f258bde46423", "prompt_version": "qwen3-nonthinking-prefix-v2-code-cue", "target_record_index": 1, "generator_seed": 52000}

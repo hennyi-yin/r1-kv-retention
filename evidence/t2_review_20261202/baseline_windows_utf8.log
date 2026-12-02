@@ -1,0 +1,247 @@
+FFFFFFFFF...............................................s.....           [100%]
+================================== FAILURES ===================================
+____ test_repeated_upload_preserves_existing_workspace_and_verifies_source ____
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_repeated_upload_preserves0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D19207B500>
+
+    def test_repeated_upload_preserves_existing_workspace_and_verifies_source(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        old = content / "t2_workspace"; old.mkdir()
+        (old / "keep.txt").write_text("existing results")
+        colab_mock(monkeypatch, source_zip())
+        monkeypatch.chdir(tmp_path)
+        for key in ["HF_HOME", "R1_DEVICE", "R1_PRECISION"]:
+            monkeypatch.setenv(key, "restore-after-test")
+        first = {"PRECISION": "fp16"}
+>       exec(compile(cell(3, content), "upload-cell", "exec"), first)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "upload-cell", line 10
+E           workspace = Path(tempfile.mkdtemp(prefix='t2_workspace_', dir='C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_repeated_upload_preserves0\content'))
+E                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+C:\Users\25696\Documents\ChatGPT\r1-merge-review\tests\test_colab_notebook.py:59: SyntaxError
+________ test_upload_rejects_modified_or_escaping_package[True-False] _________
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_upload_rejects_modified_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92A3B00>
+corrupt = True, traverse = False
+
+    @pytest.mark.parametrize("corrupt,traverse", [(True, False), (False, True)])
+    def test_upload_rejects_modified_or_escaping_package(tmp_path, monkeypatch, corrupt, traverse):
+        content = tmp_path / "content"; content.mkdir()
+        colab_mock(monkeypatch, source_zip(corrupt, traverse))
+        with pytest.raises(AssertionError):
+>           exec(compile(cell(3, content), "upload-cell", "exec"), {"PRECISION": "fp16"})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "upload-cell", line 10
+E               workspace = Path(tempfile.mkdtemp(prefix='t2_workspace_', dir='C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_upload_rejects_modified_o0\content'))
+E                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:73: SyntaxError
+________ test_upload_rejects_modified_or_escaping_package[False-True] _________
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_upload_rejects_modified_o1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92CA900>
+corrupt = False, traverse = True
+
+    @pytest.mark.parametrize("corrupt,traverse", [(True, False), (False, True)])
+    def test_upload_rejects_modified_or_escaping_package(tmp_path, monkeypatch, corrupt, traverse):
+        content = tmp_path / "content"; content.mkdir()
+        colab_mock(monkeypatch, source_zip(corrupt, traverse))
+        with pytest.raises(AssertionError):
+>           exec(compile(cell(3, content), "upload-cell", "exec"), {"PRECISION": "fp16"})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "upload-cell", line 10
+E               workspace = Path(tempfile.mkdtemp(prefix='t2_workspace_', dir='C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_upload_rejects_modified_o1\content'))
+E                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:73: SyntaxError
+__________ test_repeated_setup_keeps_outputs_and_records_active_run ___________
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_repeated_setup_keeps_outp0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92CB680>
+
+    def test_repeated_setup_keeps_outputs_and_records_active_run(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        repo = content / "repo"; repo.mkdir()
+        def fake_run(args, **kwargs):
+            output = Path(args[args.index("--output") + 1])
+            if "prepare" in args:
+                output.mkdir()
+            else:
+                output.write_text("{}")
+            return types.SimpleNamespace(returncode=0)
+        monkeypatch.setattr(subprocess, "run", fake_run)
+        context = {"Path": Path, "tempfile": tempfile, "json": json, "sys": sys,
+                   "subprocess": subprocess, "REPO": repo, "PRECISION": "fp16",
+                   "SOURCE_ZIP_SHA256": "fixture"}
+>       exec(compile(cell(5, content), "setup-cell", "exec"), context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "setup-cell", line 5
+E           drive.mount('C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_repeated_setup_keeps_outp0\content/drive')
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:91: SyntaxError
+_ test_evaluation_recovers_globals_without_retraining_and_reuses_complete_evaluations _
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_evaluation_recovers_globa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92E2B40>
+
+    def test_evaluation_recovers_globals_without_retraining_and_reuses_complete_evaluations(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        root, _ = saved_run(content)
+        downloads = colab_mock(monkeypatch)
+        calls = []
+        def fake_run(args, **kwargs):
+            command = args[6]
+            calls.append(command)
+            assert command != "train"
+            output = Path(args[args.index("--output") + 1])
+            if command == "pilot-eval":
+                methods = args[args.index("--methods") + 1:]
+                checkpoint = args[args.index("--checkpoint") + 1]
+                output.mkdir(parents=True)
+                summary = {"split": "validation", "checkpoint": checkpoint,
+                           "rows": [{"schedule_id": schedule, "method": method, "n": 32, "accuracy": 0.5}
+                                    for schedule in ["fixed_384", "shock_train", "early_ood", "late_ood"]
+                                    for method in methods]}
+                (output / "summary.json").write_text(json.dumps(summary))
+            else:
+                assert command == "audit"
+                output.write_text("{}")
+            return types.SimpleNamespace(returncode=0)
+        monkeypatch.setattr(subprocess, "run", fake_run)
+        for key in ["HF_HOME", "R1_DEVICE", "R1_PRECISION"]:
+            monkeypatch.setenv(key, "restore-after-test")
+        context = {"display": lambda value: None}
+>       exec(compile(cell(11, content), "evaluation-cell", "exec"), context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "evaluation-cell", line 5
+E           active_file = Path('C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_evaluation_recovers_globa0\content/t2_active_run.json')
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:139: SyntaxError
+_________ test_download_recovers_globals_even_when_source_is_missing __________
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_download_recovers_globals0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92E2AE0>
+
+    def test_download_recovers_globals_even_when_source_is_missing(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        root = content / "saved"; root.mkdir()
+        (root / "checkpoint.pt").write_bytes(b"fixture")
+        (content / "t2_active_run.json").write_text(json.dumps({"run_root": str(root)}))
+        downloads = colab_mock(monkeypatch)
+        context = {}
+>       exec(compile(cell(13, content), "download-cell", "exec"), context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "download-cell", line 5
+E           active_file = Path('C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_download_recovers_globals0\content/t2_active_run.json')
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:154: SyntaxError
+____ test_evaluation_explains_missing_runtime_files_before_launching_jobs _____
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_evaluation_explains_missi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92E3320>
+
+    def test_evaluation_explains_missing_runtime_files_before_launching_jobs(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        root, _ = saved_run(content)
+        import shutil
+        shutil.rmtree(root)
+        with pytest.raises(AssertionError, match="实验文件已不存在"):
+>           exec(compile(cell(11, content), "evaluation-cell", "exec"), {})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "evaluation-cell", line 5
+E               active_file = Path('C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_evaluation_explains_missi0\content/t2_active_run.json')
+E                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:166: SyntaxError
+____ test_completed_gate_is_reused_only_for_identical_source_and_precision ____
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_completed_gate_is_reused_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B92E0620>
+
+    def test_completed_gate_is_reused_only_for_identical_source_and_precision(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        root, repo = saved_run(content)
+        revision = "fixture-revision"
+        (root / "configs/m2-fixed-s7917.json").write_text(json.dumps({"model_revision": revision}))
+        paths = {"runtime_sha256": "scripts/r1_feasibility.py", "common_sha256": "scripts/r1_common.py",
+                 "eviction_sha256": "scripts/t2/eviction.py", "protocol_sha256": "scripts/t2/protocol.py"}
+        gate = {"device": "cuda", "precision": "fp16", "model_revision": revision,
+                "episode_seconds": [1], **{k: True for k in ["pass", "position_and_mask_pass",
+                    "pre_drop_post_append_pass", "decode_cap_pass", "irreversible_recovery_pass"]}}
+        for key, relative in paths.items():
+            path = repo / relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(relative)
+            gate[key] = hashlib.sha256(path.read_bytes()).hexdigest()
+        (root / "gate/gate.json").write_text(json.dumps(gate))
+        def must_not_run(*args, **kwargs):
+            raise AssertionError("An identical completed gate should not launch GPU work")
+        monkeypatch.setattr(subprocess, "run", must_not_run)
+        for key in ["HF_HOME", "R1_DEVICE", "R1_PRECISION"]:
+            monkeypatch.setenv(key, "restore-after-test")
+>       exec(compile(cell(7, content), "gate-cell", "exec"), {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "gate-cell", line 5
+E           active_file = Path('C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_completed_gate_is_reused_0\content/t2_active_run.json')
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:188: SyntaxError
+___ test_completed_training_is_not_repeated_and_source_changes_block_reuse ____
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-79/test_completed_training_is_not0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D1B91FF4D0>
+
+    def test_completed_training_is_not_repeated_and_source_changes_block_reuse(tmp_path, monkeypatch):
+        content = tmp_path / "content"; content.mkdir()
+        root, repo = saved_run(content)
+        runtime_sha = hashlib.sha256((repo / "scripts/t2_run.py").read_bytes()).hexdigest()
+        for regime in ["fixed", "episode_random", "shock"]:
+            run_id = "m2-" + regime + "-s7917"
+            config = {"regime": regime}
+            (root / "configs" / (run_id + ".json")).write_text(json.dumps(config))
+            folder = root / "runs" / run_id; folder.mkdir(parents=True)
+            (folder / "config.json").write_text(json.dumps(config))
+            (folder / "manifest.json").write_text(json.dumps({"status": "complete", "source": {
+                "source_sha256": {"scripts/t2_run.py": runtime_sha}}}))
+            (folder / "integrity.json").write_text('{"pass":true}')
+            for name in ["best.pt", "final.pt"]: (folder / name).write_bytes(b"fixture")
+        calls = []
+        def only_audit(args, **kwargs):
+            calls.append(args[6])
+            assert args[6] == "audit", "Completed training must not run again"
+            return types.SimpleNamespace(returncode=0)
+        monkeypatch.setattr(subprocess, "run", only_audit)
+        downloads = colab_mock(monkeypatch)
+        for key in ["HF_HOME", "R1_DEVICE", "R1_PRECISION"]:
+            monkeypatch.setenv(key, "restore-after-test")
+>       exec(compile(cell(9, content), "train-cell", "exec"), {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "train-cell", line 5
+E           active_file = Path('C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-79\test_completed_training_is_not0\content/t2_active_run.json')
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+tests\test_colab_notebook.py:217: SyntaxError
+=========================== short test summary info ===========================
+FAILED tests/test_colab_notebook.py::test_repeated_upload_preserves_existing_workspace_and_verifies_source
+FAILED tests/test_colab_notebook.py::test_upload_rejects_modified_or_escaping_package[True-False]
+FAILED tests/test_colab_notebook.py::test_upload_rejects_modified_or_escaping_package[False-True]
+FAILED tests/test_colab_notebook.py::test_repeated_setup_keeps_outputs_and_records_active_run
+FAILED tests/test_colab_notebook.py::test_evaluation_recovers_globals_without_retraining_and_reuses_complete_evaluations
+FAILED tests/test_colab_notebook.py::test_download_recovers_globals_even_when_source_is_missing
+FAILED tests/test_colab_notebook.py::test_evaluation_explains_missing_runtime_files_before_launching_jobs
+FAILED tests/test_colab_notebook.py::test_completed_gate_is_reused_only_for_identical_source_and_precision
+FAILED tests/test_colab_notebook.py::test_completed_training_is_not_repeated_and_source_changes_block_reuse
+9 failed, 52 passed, 1 skipped in 10.72s

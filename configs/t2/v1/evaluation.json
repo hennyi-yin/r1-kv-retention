@@ -1,0 +1,39 @@
+{
+  "schema_version": "t2-v1",
+  "schedules": [
+    "fixed_256",
+    "fixed_384",
+    "fixed_512",
+    "shock_train",
+    "early_train",
+    "late_train",
+    "early_ood",
+    "late_ood"
+  ],
+  "primary_schedules": [
+    "early_ood",
+    "late_ood"
+  ],
+  "primary_comparison": "shock-minus-episode_random",
+  "synthetic_test_cases_proposed": 1024,
+  "natural_test_cases_proposed": 256,
+  "test_open_authorized": false,
+  "freeze_status": "pending_M2_real_runtime_and_power_audit",
+  "features": [
+    "relative_position",
+    "key_rms_over_10",
+    "value_rms_over_10",
+    "resident_over_1024",
+    "capacity_over_1024",
+    "delta_over_1024",
+    "block_fraction",
+    "block_id_over_128",
+    "bias"
+  ],
+  "baseline_methods": [
+    "recent",
+    "norm",
+    "random",
+    "full"
+  ]
+}

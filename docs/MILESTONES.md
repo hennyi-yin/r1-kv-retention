@@ -30,9 +30,21 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 ### T2 · RL training and ablation
 
-- [ ] **T2.1 · Define the policy and training interface.** Specify available features, valid eviction actions, reward, and checkpoint format. Adapt the pilot REINFORCE policy to the shared environment.
-- [ ] **T2.2 · Configure the three training settings.** Define fixed, per-episode randomized, and within-episode shock schedules. Match case counts and update budgets, and record the realized capacities. Use separate, recorded seeds for policy training and task sampling.
-- [ ] **T2.3 · Validate learning on a short run.** Check finite gradients, controller parameter updates, frozen LLM weights, and checkpoint loading. Inspect reward frequency and action distributions so that a failed training setup is distinguishable from a valid negative result.
+T2 working materials: [experimental protocol](T2_EXPERIMENT_DESIGN.md),
+[M1/M2 execution plan](T2_M1_M2_PLAN.md), and [actual execution report](T2_EXECUTION_REPORT.md).
+The December 1 [T2/T3 compatibility contract](T2_T3_COMPATIBILITY.md) adopts the T3
+branch's strict scoring and prefix-only policy boundary; it is a new experiment
+version, not a relabeling of historical checkpoints.
+See the [December 1 T2 acceptance report](T2_T3_MILESTONE_20261201.md) for the selected
+Code-cue pilot, local integration checks, and remaining 0/9 main-run status.
+The [Colab M2 pilot analysis](T2_COLAB_M2_RESULTS_20261115.md) records three completed
+CUDA training pilots and their matched validation results. These materials do not
+mark the shared milestones complete; natural-task evaluation, system profiling,
+sample-size freeze, and cross-package review remain required.
+
+- [x] **T2.1 · Define the policy and training interface.** Specify available features, valid eviction actions, reward, and checkpoint format. Adapt the pilot REINFORCE policy to the shared environment. Prefix-v2 implements the T3 input/label boundary and strict reward; see [compatibility contract](T2_T3_COMPATIBILITY.md).
+- [x] **T2.2 · Configure the three training settings.** Define fixed, per-episode randomized, and within-episode shock schedules. Match case counts and update budgets, and record the realized capacities. Use separate, recorded seeds for policy training and task sampling. Versioned pilot and nine candidate main configurations are in `configs/t2/t3_prefix_v2_codecue_fp16/`; final main scale remains unfrozen. Plain-prompt development configurations are retained separately.
+- [x] **T2.3 · Validate learning on a short run.** Check finite gradients, controller parameter updates, frozen LLM weights, and checkpoint loading. Inspect reward frequency and action distributions so that a failed training setup is distinguishable from a valid negative result. Three real Qwen/MPS/FP16 prefix-v2 short runs passed on Dec 1; this is engineering/learning diagnostics, not evidence of RL superiority or CUDA validation. See [checkpoint audit](../evidence/t2_t3_20261201/pilot_checkpoint_index.json).
 - [ ] **T2.4 · Define and verify the main training matrix.** Give T1 the nine job configurations, track completed checkpoints against that matrix, and summarize learning curves and variation across three policy seeds. Select settings on validation data before opening the final test split.
 - [ ] **T2.5 · Analyze one focused ablation if the schedule permits.** Compare the same controller with and without capacity-change or history features under the same training budget. Report the result and any learning limitations.
 

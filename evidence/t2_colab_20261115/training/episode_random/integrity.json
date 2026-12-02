@@ -1,0 +1,17 @@
+{
+  "finite_gradients": true,
+  "controller_delta_l2": 0.17638142852998442,
+  "checkpoint_logits_identical": true,
+  "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+  "backend_weights_unchanged": true,
+  "backend_frozen_no_grads": true,
+  "positive_reward_count": 39,
+  "reward_rate": 0.40625,
+  "initial_validation": 0.484375,
+  "best_validation": 0.53125,
+  "best_update": 4,
+  "realized_token_weighted_capacity": 384.0,
+  "seconds": 526.8370091229999,
+  "backend": "qwen_cuda",
+  "pass": true
+}

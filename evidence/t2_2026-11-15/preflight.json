@@ -1,0 +1,20 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "python": "3.12.2",
+  "modules": {
+    "torch": true,
+    "transformers": false,
+    "numpy": true
+  },
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "torch": "2.7.0",
+  "cuda_available": false,
+  "bf16_supported": false,
+  "ready_for_real_run": false,
+  "missing": [
+    "transformers",
+    "CUDA GPU with BF16 support"
+  ],
+  "status": "blocked_real_model"
+}

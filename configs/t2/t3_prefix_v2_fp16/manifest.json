@@ -1,0 +1,72 @@
+{
+  "schema_version": "t2-t3-prefix-v2",
+  "status": "candidate_not_frozen",
+  "main_jobs": 9,
+  "pilot_jobs": 3,
+  "source": {
+    "scripts/t2v2/__init__.py": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+    "scripts/t2v2/backend.py": "213605633a324c3e09d00daf7a65f4b32cb80d793cc36bab540ea7d87868da36",
+    "scripts/t2v2/contract.py": "3a7167f7ac98ab1bfdbcf0dcc0b12d61dc2dcc382ded7c797e22c8c994f3da96",
+    "scripts/t2v2/handoff.py": "c20617dae2b3fc2cd5dac92a86f0394a8c7e7fcfee74ee13863f773d91a2aba4",
+    "scripts/t2v2/runtime.py": "e0688dc76d5fde2c256bd3b0238e249c120e2ff5a4d0e5b1aa1cbfe2784012f5",
+    "scripts/t2v2/tasks.py": "e567803ca4f1e905a8ed4c86c76a0a125bca4d03824347cc0d97ed9f8f2e1b99",
+    "scripts/t2v2/training.py": "b72039c8dc86629e79385df5ac2e6559dabbb2c087d3d2226ca3699766443b56",
+    "scripts/t2v2_run.py": "87512316da4fabfea9c93cd1d329170709257ea989f8022cfe63bfbeb7c70c03",
+    "scripts/t2/eviction.py": "4e1cd0d7a89ed9936b480ef2da18cb9075e5bbf4b0df1c927adec7dbdd6b2e57",
+    "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+    "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+    "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a"
+  },
+  "final_split_open": false,
+  "optional_ablation": "deferred_until_core_nine_runs_and_diagnostics_complete",
+  "jobs": [
+    {
+      "run_id": "v2-pilot-fixed-s7917",
+      "sha256": "a3f5957f42ffc7c99e83093070316c7ad97eb7ce631e52a4ef76cdd2f08c1e80"
+    },
+    {
+      "run_id": "v2-pilot-episode_random-s7917",
+      "sha256": "5d35a65277ac71e0f950e71e78897a82126f12543b3c75724403cfc9c9787b75"
+    },
+    {
+      "run_id": "v2-pilot-shock-s7917",
+      "sha256": "b1a4406fbdfd08ecae25e8580818fe55879aab16ad60d0132ce8804d04231d26"
+    },
+    {
+      "run_id": "v2-main-fixed-s7917",
+      "sha256": "7e43357a077faafe771c9f09fbdeded754ed8245f13c9124947e7e0b7d56bfe4"
+    },
+    {
+      "run_id": "v2-main-fixed-s15511",
+      "sha256": "c22fea8d618f69c5a195c696dcd2192a2babaffc1ec286c7d81a25685e6c341a"
+    },
+    {
+      "run_id": "v2-main-fixed-s29009",
+      "sha256": "8c8566799395309b1bacef112ca22f8d8a6df0e28d6f0e1849d2f7db05563bf8"
+    },
+    {
+      "run_id": "v2-main-episode_random-s7917",
+      "sha256": "5bdfca960298c1a219670fa258f44af3ca9ce8446181e95b028ccfcfb9c504e6"
+    },
+    {
+      "run_id": "v2-main-episode_random-s15511",
+      "sha256": "a410143f4f55ef0f89f183cf64353ea1cb19c2b93312f5c53946cfc7150537d3"
+    },
+    {
+      "run_id": "v2-main-episode_random-s29009",
+      "sha256": "891bf2cd7c0accd102ca8cd95a34856c035536a17575318cc7b871f46f3013a8"
+    },
+    {
+      "run_id": "v2-main-shock-s7917",
+      "sha256": "4fa341e4c471178d3a13e9a5b7ab00ef53b953682dbfa4acb2b96f1396639324"
+    },
+    {
+      "run_id": "v2-main-shock-s15511",
+      "sha256": "eb5afd590d4b8fbd871cfb830d89cf57915a1e783c5b4d91b9d927b75c5258d4"
+    },
+    {
+      "run_id": "v2-main-shock-s29009",
+      "sha256": "1b0d857cebe7bf48b61281e4a82aabdf3f93005ab6051d7e3f8bb9ec80593c66"
+    }
+  ]
+}

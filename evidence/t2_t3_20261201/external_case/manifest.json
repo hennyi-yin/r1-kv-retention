@@ -1,0 +1,22 @@
+{
+  "schema_version": "t2-t3-prefix-v2",
+  "episodes": 3,
+  "independent_cases": 1,
+  "inputs_sha256": "08d6d384861cb3b8014dcf46e91d72f2599256d056a145f120ccea9fd7a2acf3",
+  "labels_sha256": "4bc0fbe4e38ff8e7b05ea322c1ff435d4e13b7d70e0982fb059bc1dbe3d3d29b",
+  "final_split_open": false,
+  "backend": {
+    "backend": "qwen_mps",
+    "precision": "fp16",
+    "torch": "2.7.0",
+    "transformers": "4.57.6",
+    "gpu": "Apple MPS",
+    "device": "mps",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "local_model_override": false,
+    "common_sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+    "environment_contract": "prefix-freeze-no-query-eviction-v2"
+  },
+  "natural_dataset_construction_complete": false
+}

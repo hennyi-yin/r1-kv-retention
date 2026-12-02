@@ -1,0 +1,20 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "python": "3.12.2",
+  "requested_device": "mps",
+  "modules": {
+    "torch": true,
+    "transformers": true,
+    "numpy": true
+  },
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "torch": "2.7.0",
+  "cuda_available": false,
+  "bf16_supported": false,
+  "mps_available": true,
+  "mps_bf16_matmul_pass": true,
+  "ready_for_real_run": true,
+  "missing": [],
+  "status": "ready_for_gated_execution"
+}

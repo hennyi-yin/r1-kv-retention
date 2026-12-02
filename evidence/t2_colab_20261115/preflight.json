@@ -1,0 +1,20 @@
+{
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "requested_device": "cuda",
+  "requested_precision": "fp16",
+  "modules": {
+    "torch": true,
+    "transformers": true,
+    "numpy": true
+  },
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "bf16_supported": false,
+  "mps_available": false,
+  "ready_for_real_run": true,
+  "missing": [],
+  "status": "ready_for_gated_execution"
+}
