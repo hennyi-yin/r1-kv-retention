@@ -1,6 +1,7 @@
 """Contract and failure/recovery tests; mock rollouts never count as Qwen evidence."""
 import copy
 import json
+import os
 from pathlib import Path
 import random
 import sys
@@ -148,7 +149,8 @@ def test_actual_occupancy_reproduces_T3_worked_schedule_before_query():
 
 
 def test_pinned_local_tokenizer_replays_non_thinking_prompt_and_keeps_evidence():
-    snapshot=Path(__file__).resolve().parents[1]/"models/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    default_snapshot=Path(__file__).resolve().parents[1]/"models/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    snapshot=Path(os.environ.get("R1_TOKENIZER_DIR",str(default_snapshot)))
     if not snapshot.exists():pytest.skip("Pinned tokenizer cache not available; never download in unit tests")
     from transformers import AutoTokenizer
     from t2v2.tasks import synthetic,render
@@ -266,7 +268,7 @@ def test_T3_export_preserves_scores_and_rejects_duplicate_joins(tmp_path):
     with pytest.raises(ValueError,match="Duplicate"):
         export(episodes,checkpoint,tmp_path/"duplicate.jsonl","fixture-run","a"*40)
     assert not (tmp_path/"duplicate.jsonl").exists()
-    natural={**row,"task_id":"squad_qa"}
+    natural={**row,"task_id":"squad_qa","scorer_version":"t3-squad-normalized-em-v1"}
     episodes.write_text(json.dumps(natural)+"\n")
     with pytest.raises(ValueError,match="prompt_version"):
         export(episodes,checkpoint,tmp_path/"missing_prompt.jsonl","fixture-run","a"*40)

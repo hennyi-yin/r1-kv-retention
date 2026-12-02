@@ -19,7 +19,7 @@ from .tasks import score, synthetic, validate_pair
 def write(path, data):
     path = Path(path)
     tmp = path.with_suffix(path.suffix+".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     os.replace(tmp, path)
 
 
@@ -213,7 +213,7 @@ def train(config, backend, output, resume=False, max_updates=None):
             if state["validation"] is not None: validations.append(state["validation"])
         for name, rows in [("episodes", all_episodes), ("learning", learning), ("validation", validations)]:
             temp = output/(name+".jsonl.tmp")
-            temp.write_text("".join(json.dumps(r, ensure_ascii=False)+"\n" for r in rows))
+            temp.write_text("".join(json.dumps(r, ensure_ascii=False)+"\n" for r in rows), encoding="utf-8")
             os.replace(temp, output/(name+".jsonl"))
         save(output/"final.pt", checkpoint(completed))
         best_state = torch.load(updates_dir/f"u{best_update:06d}.pt", map_location="cpu", weights_only=True)

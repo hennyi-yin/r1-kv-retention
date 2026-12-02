@@ -10,3 +10,6 @@
 
 # Preserve the byte-exact gated prototype, including its recorded EOF layout.
 scripts/t2/eviction.py whitespace=-blank-at-eof
+
+# Preserve the exact review logs and their inventory hashes.
+evidence/t2_review_20261202/** -text whitespace=cr-at-eol
