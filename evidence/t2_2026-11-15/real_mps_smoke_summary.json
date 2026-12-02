@@ -1,0 +1,61 @@
+{
+  "scope": "REAL Qwen MPS FP16 integration smoke, 8 train episodes per setting; NOT full M2 pilot",
+  "training": [
+    {
+      "run_id": "real-smoke-m2-fixed-s7917",
+      "finite_gradients": true,
+      "controller_delta_l2": 0.03582488229061188,
+      "checkpoint_logits_identical": true,
+      "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "positive_reward_count": 1,
+      "reward_rate": 0.125,
+      "initial_validation": 0.0,
+      "best_validation": 0.0,
+      "best_update": 1,
+      "realized_token_weighted_capacity": 384.0,
+      "seconds": 87.65377629094291,
+      "backend": "qwen_mps",
+      "pass": true
+    },
+    {
+      "run_id": "real-smoke-m2-episode_random-s7917",
+      "finite_gradients": true,
+      "controller_delta_l2": 0.035799839242349765,
+      "checkpoint_logits_identical": true,
+      "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "positive_reward_count": 2,
+      "reward_rate": 0.25,
+      "initial_validation": 0.0,
+      "best_validation": 0.0,
+      "best_update": 1,
+      "realized_token_weighted_capacity": 384.0,
+      "seconds": 79.02853512496222,
+      "backend": "qwen_mps",
+      "pass": true
+    },
+    {
+      "run_id": "real-smoke-m2-shock-s7917",
+      "finite_gradients": true,
+      "controller_delta_l2": 0.035822256589435504,
+      "checkpoint_logits_identical": true,
+      "backend_weights_sha256_before": "ada7fa5cbc092c5821a8524b0ea92e3ca3e3858404178dd937d904d8c21b388d",
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "positive_reward_count": 1,
+      "reward_rate": 0.125,
+      "initial_validation": 0.0,
+      "best_validation": 0.0,
+      "best_update": 1,
+      "realized_token_weighted_capacity": 384.1841726618705,
+      "seconds": 68.02754320797976,
+      "backend": "qwen_mps",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "real_M2_complete": false
+}

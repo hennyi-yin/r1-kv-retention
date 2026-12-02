@@ -1,0 +1,45 @@
+{
+  "schema_version": "t2-v1",
+  "stage": "m2",
+  "run_id": "m2-fixed-s7917",
+  "regime": "fixed",
+  "policy_seed": 7917,
+  "action_seed": 77917,
+  "schedule_seed": 93001,
+  "task_seed_namespace": {
+    "train": 1000000,
+    "validation": 2000000,
+    "test": 3000000
+  },
+  "episodes": 96,
+  "batch_size": 8,
+  "learning_rate": 0.002,
+  "entropy_coefficient": 0.01,
+  "grad_clip": 1.0,
+  "baseline_decay": 0.9,
+  "validation_cases": 32,
+  "validation_every_updates": 4,
+  "validation_schedules": [
+    "fixed_384",
+    "shock_train"
+  ],
+  "history_features": true,
+  "reward": "terminal_binary_em",
+  "scorer_version": "synthetic-extracted-code-v1",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "precision": "bf16",
+  "features": [
+    "relative_position",
+    "key_rms_over_10",
+    "value_rms_over_10",
+    "resident_over_1024",
+    "capacity_over_1024",
+    "delta_over_1024",
+    "block_fraction",
+    "block_id_over_128",
+    "bias"
+  ],
+  "decode_max_tokens": 12,
+  "environment_contract": "pre-drop-post-append-v1"
+}

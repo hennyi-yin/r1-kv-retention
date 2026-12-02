@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-01",
+  "original_tests": {
+    "passed": 62,
+    "seconds": 7.37
+  },
+  "integration_full_tests": {
+    "passed": 60,
+    "skipped": 1,
+    "skip_reason": "No tokenizer model cache in isolated directory; pinned-tokenizer check passed in original directory"
+  },
+  "integration_final_targeted_checks": {
+    "passed": 2
+  },
+  "algorithm_source_hashes_matched": 17,
+  "external_real_cases": 1,
+  "external_real_episodes": 3,
+  "T3_required_fields_pass": true,
+  "no_rescore_on_export": true,
+  "selected_pilot_real_runs_complete": 3,
+  "main_real_runs_complete": 0,
+  "final_split_open": false,
+  "remote_base_T3": "9a0e7217057c539b28e2a3965692fbbe8433c0cf",
+  "local_integration_branch": "codex/t2-t3-prefix-v2",
+  "pushed": false
+}

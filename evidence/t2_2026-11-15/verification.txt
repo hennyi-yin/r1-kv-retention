@@ -1,0 +1,5 @@
+Command: .venv-mps/bin/python -m pytest tests/test_t2_protocol.py -q
+Observed result: 25 passed in 2.13s (exit 0).
+Command: .venv-mps/bin/python -m compileall -q scripts tests
+Observed result: exit 0.
+Notebook: nbformat.validate passed; all Python cells parsed with ast.parse.

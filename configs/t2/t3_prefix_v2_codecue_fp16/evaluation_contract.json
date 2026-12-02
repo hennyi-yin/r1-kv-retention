@@ -1,0 +1,28 @@
+{
+  "schema_version": "t2-t3-prefix-v2",
+  "schedules": [
+    "fixed_256",
+    "fixed_448",
+    "fixed_512",
+    "early_drop",
+    "late_drop"
+  ],
+  "timing_endpoint": "late-minus-early",
+  "validation_schedules_for_selection": [
+    "fixed_448",
+    "id_shock"
+  ],
+  "scorer_version": "strict-ascii-code-v2",
+  "prompt_version": "qwen3-nonthinking-prefix-v2-code-cue",
+  "prefix_freeze": true,
+  "training_pool": 256,
+  "train_episodes_candidate": 8192,
+  "validation_cases_candidate": 24,
+  "final_cases_T3_proposed": 96,
+  "final_split_open": false,
+  "freeze_pending": [
+    "v2_pilot",
+    "resource_queue",
+    "T1_T3_review"
+  ]
+}

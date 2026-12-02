@@ -1,0 +1,42 @@
+{
+  "schema_version": "t2-t3-prefix-v2",
+  "stage": "main",
+  "run_id": "v2-main-shock-s7917",
+  "regime": "shock",
+  "policy_seed": 7917,
+  "action_seed": 77917,
+  "data_seed": 93002,
+  "schedule_seed": 93001,
+  "episodes": 8192,
+  "batch_size": 32,
+  "train_pool_size": 256,
+  "validation_cases": 24,
+  "validation_every_updates": 32,
+  "learning_rate": 0.002,
+  "entropy_coefficient": 0.01,
+  "grad_clip": 1.0,
+  "baseline_decay": 0.9,
+  "history_features": true,
+  "precision": "fp16",
+  "features": [
+    "relative_position",
+    "key_rms_over_10",
+    "value_rms_over_10",
+    "resident_over_1024",
+    "capacity_over_1024",
+    "delta_over_1024",
+    "block_fraction",
+    "block_id_over_128",
+    "bias"
+  ],
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "environment_contract": "prefix-freeze-no-query-eviction-v2",
+  "scorer_version": "strict-ascii-code-v2",
+  "prompt_version": "qwen3-nonthinking-prefix-v2",
+  "prefix_tokens": 1024,
+  "decode_max_tokens": 12,
+  "validation_schedules": [
+    "fixed_448",
+    "id_shock"
+  ]
+}

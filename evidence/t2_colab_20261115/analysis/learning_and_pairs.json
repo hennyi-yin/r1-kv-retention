@@ -1,0 +1,315 @@
+{
+  "scope": "post-hoc validation diagnostics; not independent test inference",
+  "training": {
+    "fixed": {
+      "validation": [
+        {
+          "update": 0,
+          "score": 0.484375,
+          "selected": false
+        },
+        {
+          "update": 4,
+          "score": 0.515625,
+          "selected": true
+        },
+        {
+          "update": 8,
+          "score": 0.53125,
+          "selected": true
+        },
+        {
+          "update": 12,
+          "score": 0.53125,
+          "selected": false
+        }
+      ],
+      "rewards_by_32_episode_cycle": [
+        0.40625,
+        0.375,
+        0.5
+      ],
+      "reward_by_target_position_quartile": [
+        0.125,
+        0.2916666666666667,
+        0.4166666666666667,
+        0.875
+      ],
+      "context_tokens": 66720,
+      "eviction_decisions": 2112,
+      "entropy_first_last": [
+        3.06657075881958,
+        3.066401481628418
+      ],
+      "grad_norm_range": [
+        0.04606536775827408,
+        0.47245869040489197
+      ]
+    },
+    "episode_random": {
+      "validation": [
+        {
+          "update": 0,
+          "score": 0.484375,
+          "selected": false
+        },
+        {
+          "update": 4,
+          "score": 0.53125,
+          "selected": true
+        },
+        {
+          "update": 8,
+          "score": 0.53125,
+          "selected": false
+        },
+        {
+          "update": 12,
+          "score": 0.53125,
+          "selected": false
+        }
+      ],
+      "rewards_by_32_episode_cycle": [
+        0.46875,
+        0.46875,
+        0.28125
+      ],
+      "reward_by_target_position_quartile": [
+        0.3333333333333333,
+        0.16666666666666666,
+        0.5,
+        0.625
+      ],
+      "context_tokens": 66720,
+      "eviction_decisions": 2113,
+      "entropy_first_last": [
+        3.1826725006103516,
+        3.0866334438323975
+      ],
+      "grad_norm_range": [
+        0.021258002147078514,
+        0.3411771357059479
+      ]
+    },
+    "shock": {
+      "validation": [
+        {
+          "update": 0,
+          "score": 0.484375,
+          "selected": false
+        },
+        {
+          "update": 4,
+          "score": 0.515625,
+          "selected": true
+        },
+        {
+          "update": 8,
+          "score": 0.53125,
+          "selected": true
+        },
+        {
+          "update": 12,
+          "score": 0.53125,
+          "selected": false
+        }
+      ],
+      "rewards_by_32_episode_cycle": [
+        0.5,
+        0.5625,
+        0.4375
+      ],
+      "reward_by_target_position_quartile": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.6666666666666666,
+        1.0
+      ],
+      "context_tokens": 66720,
+      "eviction_decisions": 1632,
+      "entropy_first_last": [
+        2.626328945159912,
+        2.626053810119629
+      ],
+      "grad_norm_range": [
+        0.03467022627592087,
+        0.33687669038772583
+      ]
+    }
+  },
+  "paired_predictions": {
+    "fixed_minus_episode_random": {
+      "fixed_384": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 32
+      },
+      "shock_train": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 32
+      },
+      "early_ood": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 32
+      },
+      "late_ood": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 32
+      }
+    },
+    "shock_minus_episode_random": {
+      "fixed_384": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 32
+      },
+      "shock_train": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 31
+      },
+      "early_ood": {
+        "wins": [
+          "synthetic-v2-validation-000011"
+        ],
+        "losses": [],
+        "identical_generated_texts": 31
+      },
+      "late_ood": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 31
+      }
+    },
+    "shock_minus_recent": {
+      "fixed_384": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 29
+      },
+      "shock_train": {
+        "wins": [],
+        "losses": [
+          "synthetic-v2-validation-000013"
+        ],
+        "identical_generated_texts": 29
+      },
+      "early_ood": {
+        "wins": [
+          "synthetic-v2-validation-000011"
+        ],
+        "losses": [],
+        "identical_generated_texts": 31
+      },
+      "late_ood": {
+        "wins": [],
+        "losses": [],
+        "identical_generated_texts": 29
+      }
+    }
+  },
+  "correct_by_target_position_quartile_n8_each": {
+    "fixed": {
+      "early_ood": [
+        0,
+        4,
+        8,
+        8
+      ],
+      "late_ood": [
+        0,
+        0,
+        4,
+        8
+      ]
+    },
+    "episode_random": {
+      "early_ood": [
+        0,
+        4,
+        8,
+        8
+      ],
+      "late_ood": [
+        0,
+        0,
+        4,
+        8
+      ]
+    },
+    "shock": {
+      "early_ood": [
+        0,
+        5,
+        8,
+        8
+      ],
+      "late_ood": [
+        0,
+        0,
+        4,
+        8
+      ]
+    },
+    "recent": {
+      "early_ood": [
+        0,
+        4,
+        8,
+        8
+      ],
+      "late_ood": [
+        0,
+        0,
+        4,
+        8
+      ]
+    },
+    "norm": {
+      "early_ood": [
+        0,
+        3,
+        7,
+        8
+      ],
+      "late_ood": [
+        0,
+        2,
+        2,
+        8
+      ]
+    },
+    "random": {
+      "early_ood": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "late_ood": [
+        1,
+        1,
+        5,
+        8
+      ]
+    },
+    "full": {
+      "early_ood": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "late_ood": [
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "warning": "Equal generated outputs do not establish equal eviction actions; candidate-normalized entropy and ranking margins were not logged."
+}

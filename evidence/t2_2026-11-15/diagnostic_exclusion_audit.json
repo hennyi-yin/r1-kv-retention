@@ -1,0 +1,39 @@
+{
+  "stage": "m2",
+  "expected": 3,
+  "complete_real_runs": 0,
+  "runs": [
+    {
+      "run_id": "m2-episode_random-s7917",
+      "directory": "results/t2_cpu_m2_release_20261115/m2-episode_random-s7917",
+      "status": "incomplete_or_invalid",
+      "issues": [
+        "diagnostic_NOT_real_model",
+        "best.pt:Cannot evaluate diagnostic checkpoints as real LLM policies",
+        "final.pt:Cannot evaluate diagnostic checkpoints as real LLM policies"
+      ]
+    },
+    {
+      "run_id": "m2-fixed-s7917",
+      "directory": "results/t2_cpu_m2_release_20261115/m2-fixed-s7917",
+      "status": "incomplete_or_invalid",
+      "issues": [
+        "diagnostic_NOT_real_model",
+        "best.pt:Cannot evaluate diagnostic checkpoints as real LLM policies",
+        "final.pt:Cannot evaluate diagnostic checkpoints as real LLM policies"
+      ]
+    },
+    {
+      "run_id": "m2-shock-s7917",
+      "directory": "results/t2_cpu_m2_release_20261115/m2-shock-s7917",
+      "status": "incomplete_or_invalid",
+      "issues": [
+        "diagnostic_NOT_real_model",
+        "best.pt:Cannot evaluate diagnostic checkpoints as real LLM policies",
+        "final.pt:Cannot evaluate diagnostic checkpoints as real LLM policies"
+      ]
+    }
+  ],
+  "consistent_environment": true,
+  "pass": false
+}
