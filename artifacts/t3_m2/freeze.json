@@ -1,0 +1,175 @@
+{
+  "freeze_id": "t3-m2-freeze-v1",
+  "frozen_at": "2026-12-01T20:57:16",
+  "decisions": {
+    "decision_id": "t3-m2-decisions-v1",
+    "recorded_before_final_split_generation": true,
+    "synthetic_prompt": "syn-v1-qwen3-nonthinking-codecue",
+    "qa_prompt": "qa-v1-qwen3-nonthinking-answercue",
+    "synthetic_final_cases": 96,
+    "qa_final_per_article": 4,
+    "schedules": [
+      "fixed_256",
+      "fixed_448",
+      "fixed_512",
+      "early_drop",
+      "late_drop"
+    ],
+    "constrained_methods": [
+      "sink_recent",
+      "k_norm",
+      "random",
+      "rl"
+    ],
+    "reference_methods": [
+      "full_cache",
+      "closed_book"
+    ],
+    "k_norm_direction": "evict maximum last-layer key RMS (declared at M1). The validation min-diagnostic direction is not adopted: schedule-averaged EM difference min_diag - max was +4.2 pp synthetic [-14.2, +23.3] and -1.2 pp QA [-15.0, +14.2]; neither direction is distinguishable, so the pre-declared direction stands and k_norm_min_diag stays validation-only.",
+    "decode": {
+      "greedy": true,
+      "enable_thinking": false,
+      "max_new_tokens": {
+        "synthetic_code": 12,
+        "squad_qa": 32
+      },
+      "stop_token_ids": [
+        151643,
+        151645
+      ],
+      "query_feeding": "whole question in one forward pass after the frozen prefix (T3 runtime default; matches validation and the T2 bridge)"
+    },
+    "training_settings": [
+      "fixed",
+      "episode_random",
+      "shock"
+    ],
+    "rl_checkpoints_per_setting": 3,
+    "rl_checkpoint_selection": "T2 selects one checkpoint per setting and seed on validation data only and lists it in its checkpoint index before the final split is evaluated.",
+    "runtime_seconds_per_episode": {
+      "syn": 4.85,
+      "qa": 3.6,
+      "qa|closed_book": 0.78,
+      "syn|full_cache": 4.49,
+      "qa|full_cache": 3.28,
+      "basis": "Measured means from the M2 validation runs on an RTX 4060 Laptop 8 GB in Windows quiet power mode (CPU-bound launch overhead); RL episodes are assumed to cost the same as heuristic episodes plus policy scoring and should be re-timed by T1."
+    },
+    "statistics": {
+      "bootstrap_resamples": 10000,
+      "rng_seed": 20261124,
+      "synthetic": "resample cases within position strata",
+      "squad_qa": "resample article clusters"
+    },
+    "evidence": {
+      "plan": "artifacts/t3_m2/m2_plan.json",
+      "prompt_selection": "artifacts/t3_m2/prompt_selection.json",
+      "audit_reference": "artifacts/t3_m2/evidence/audit_reference.json",
+      "audit_matrix": "artifacts/t3_m2/evidence/audit_matrix.json",
+      "replay": [
+        "artifacts/t3_m2/evidence/replay_syn.json",
+        "artifacts/t3_m2/evidence/replay_qa.json"
+      ],
+      "rl_interop": "artifacts/t3_m2/evidence/interop_t2_bridge.json",
+      "analysis": "artifacts/t3_m2/analysis/summary.json",
+      "t1_interop": "artifacts/t3_m2/evidence/interop_t1_runtime.json"
+    },
+    "random_case_seed": "int(sha256('t3-random-v1:814:' + case_id)[:16], 16), shared across schedules and recorded per row as random_case_seed"
+  },
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "squad_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "schedules": {
+    "nominal_budget": {
+      "fixed_256": 262144,
+      "fixed_448": 458752,
+      "fixed_512": 524288,
+      "early_drop": 458752,
+      "late_drop": 458752
+    },
+    "low_chunks": {
+      "early_drop": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "late_drop": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "pass": true
+  },
+  "final_counts": {
+    "synthetic": 96,
+    "qa": 96,
+    "qa_articles": 24,
+    "qa_shortfalls": {}
+  },
+  "final_strata": {
+    "synthetic": {
+      "first": 32,
+      "last": 32,
+      "middle": 32
+    },
+    "qa_placement": {
+      "first": 32,
+      "last": 32,
+      "middle": 32
+    }
+  },
+  "final_manifests": {
+    "synthetic": {
+      "manifest_id": "final-syn-v1-qwen3-nonthinking-codecue",
+      "inputs_hash": "sha256:30e0dfcde9749426dd82c2346d1548c2df19cff12c6ceecf488245cbc72ba1ff",
+      "labels_hash": "sha256:57d1f54d84b90b943dc1e8c56fc8155d10e61d4e7729e5d9bddd8ef23c859c9d",
+      "cases": 96
+    },
+    "qa": {
+      "manifest_id": "final-qa-v1-qwen3-nonthinking-answercue",
+      "inputs_hash": "sha256:91b7ddb627942be405852c764eda102ede9f92c2041fe758f4c01b647e110b84",
+      "labels_hash": "sha256:b8df5e0a47f0c14297f557f87796a0675fb9c13364d6cbbc26a2795393cb65e9",
+      "cases": 96
+    },
+    "qa_closed_book": {
+      "manifest_id": "final-qa-closedbook-v1-qwen3-nonthinking-answercue",
+      "inputs_hash": "sha256:620000336afc71bf558a29eea1f2cd6776c2143f207c1c3ad67ddb6428d5083d",
+      "labels_hash": "sha256:bb0b1e93fc22ca19492512272fc31654a2d7ee31751e20e107961adc9d86a944",
+      "cases": 96
+    }
+  },
+  "isolation": {
+    "final_vs_validation_hash_overlap": 0,
+    "final_vs_train_hash_overlap": 0,
+    "final_vs_pilot_hash_overlap": 0,
+    "final_vs_pilot_record_set_overlap": 0,
+    "final_vs_validation_article_overlap": 0,
+    "final_hashes_unique": true
+  },
+  "git": {
+    "commit": "dfd23f7e657924f08253265f617f8bb77ce5c023",
+    "dirty_tracked_sources": false
+  },
+  "sources": {
+    "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+    "scripts/t3/analysis.py": "ae4920441f5aa3064b779275d6783b3a1c1f3c9330cc6eca65b26e6ad21e7202",
+    "scripts/t3/common.py": "d4dbf5e754aac9ac562c0ae438be05783fc7a0fdae68373782462716b8c66909",
+    "scripts/t3/data.py": "c871c1a4db49b3d22db60157f846e0f9970b25e7d5f32ca400f8f6eb354bd47e",
+    "scripts/t3/freeze.py": "d6285cce3bc9b6afa57f04646c9758f037fe03d70c0aa1dab2049dac02aba368",
+    "scripts/t3/matrix_run.py": "a47a2f6a38b15b8eabbc043f0dd553a2c623638e9de539ef61e3f64095974825",
+    "scripts/t3/policy.py": "86d3fb972cd4f15b2987a12d8256087616149a885dfbf626d1f44fc61d59e4ab",
+    "scripts/t3/runtime.py": "f86da9c5a7d2647e87b71c702afdaf3261c4ff947202573618f169adfebaca71",
+    "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+    "scripts/t3/scoring.py": "b8cfb548d7767d1654db7afd157b8fa5d03ba874825063703b0785245f21bde7",
+    "scripts/t3_run.py": "702db42cfe3d0f625644dee257a4e1dc1fde53117dc19686a5bd867c47e5e067",
+    "scripts/r1_feasibility.py": "eadd1d1ca89ef7a430df70b702b2738ba9634a7cb4c77f3808969a51b6b759c3"
+  },
+  "final_results_viewed": false
+}

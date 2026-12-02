@@ -52,9 +52,11 @@ sample-size freeze, and cross-package review remain required.
 
 ### T3 · Tasks, baselines, and evaluation
 
-- [ ] **T3.1 · Build reproducible task splits.** Expand synthetic cases across query positions and add one natural-text retrieval or QA task. Record stable case IDs, splits, and answer labels. Keep the earlier pilot cases outside the final test set.
-- [ ] **T3.2 · Validate the scorer and natural-text task.** Define normalization and scoring before final testing. Check sample predictions and run the full-cache reference on validation cases to confirm answerability.
-- [ ] **T3.3 · Define the baseline configurations.** Wire or verify sink-plus-recent, K-norm, and random eviction under the shared policy interface. Give T1 the baseline and evaluation job matrix. Use full cache as a quality reference outside the constrained ranking.
+**M2 delivery (Dec 1):** [T3 M2 report](T3_M2_REPORT.md) and [artifact](../artifacts/t3_m2/). Splits, scorer, prompts and baselines are validated. Every validation-matrix check and seed replay passes. Eviction is identical to the T2 bridge and the T1 shared runtime in every pair checked. The only output difference, T1's 32-token query chunking, is explained and fixed by convention. The final split and the T1 job matrix are frozen, with a verified, resumable runner (`t3_run.py run-matrix`) and an audit against the exact job list. T3.4–T3.5 analysis code is validated on the validation split, including RL grouped by training setting with seed variation reported separately (246-job smoke run, all nine checkpoints), and waits for the final runs.
+
+- [x] **T3.1 · Build reproducible task splits.** Expand synthetic cases across query positions and add one natural-text retrieval or QA task. Record stable case IDs, splits, and answer labels. Keep the earlier pilot cases outside the final test set.
+- [x] **T3.2 · Validate the scorer and natural-text task.** Define normalization and scoring before final testing. Check sample predictions and run the full-cache reference on validation cases to confirm answerability.
+- [x] **T3.3 · Define the baseline configurations.** Wire or verify sink-plus-recent, K-norm, and random eviction under the shared policy interface. Give T1 the baseline and evaluation job matrix. Use full cache as a quality reference outside the constrained ranking.
 - [ ] **T3.4 · Aggregate and compare outputs.** Join policies and baselines on the same case and schedule. Check case counts and missing runs, then build the main accuracy table and matched-budget early/late timing plot.
 - [ ] **T3.5 · Quantify uncertainty and inspect failures.** Report paired uncertainty over test cases separately from variation across training seeds. Analyze which tasks or schedules cause failures and write the limits of the comparison.
 

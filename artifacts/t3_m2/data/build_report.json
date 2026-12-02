@@ -1,0 +1,112 @@
+{
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "squad_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "splits": {
+    "validation/syn-v1-qwen3-nonthinking-codecue": {
+      "cases": 24,
+      "inputs_hash": "sha256:97343ab258abdde1e42df78e5a11d2e12b065fd354f5b14ddd1c384d28e7070b"
+    },
+    "validation/syn-v1-qwen3-nonthinking-plain": {
+      "cases": 24,
+      "inputs_hash": "sha256:b47479b88257af81d68806cd996a860eb6862d1bd8deb7d4b461edffc08c0e9b"
+    },
+    "validation/qa-v1-qwen3-nonthinking-answercue": {
+      "cases": 48,
+      "inputs_hash": "sha256:3c705b0d043852a55f1ec50e594daf38252a2f5d318c0066a92860784dafc284",
+      "shortfalls": {}
+    },
+    "validation/qa-v1-qwen3-nonthinking-plain": {
+      "cases": 48,
+      "inputs_hash": "sha256:9386d8e3295d56633ad18daecd9c7316f07c595ddd12840d8d57b39b283e5353",
+      "shortfalls": {}
+    }
+  },
+  "squad_article_split": {
+    "validation": [
+      "Steam_engine",
+      "Oxygen",
+      "Victoria_(Australia)",
+      "Kenya",
+      "European_Union_law",
+      "Teacher",
+      "Prime_number",
+      "Civil_disobedience",
+      "Computational_complexity_theory",
+      "Yuan_dynasty",
+      "Amazon_rainforest",
+      "Islamism",
+      "Black_Death",
+      "Super_Bowl_50",
+      "Private_school",
+      "Harvard_University",
+      "Warsaw",
+      "Nikola_Tesla",
+      "Southern_California",
+      "Economic_inequality",
+      "Packet_switching",
+      "Doctor_Who",
+      "Normans",
+      "1973_oil_crisis"
+    ],
+    "final": [
+      "Rhine",
+      "Intergovernmental_Panel_on_Climate_Change",
+      "Huguenot",
+      "Construction",
+      "Genghis_Khan",
+      "American_Broadcasting_Company",
+      "Ctenophora",
+      "Immune_system",
+      "Newcastle_upon_Tyne",
+      "University_of_Chicago",
+      "Victoria_and_Albert_Museum",
+      "Pharmacy",
+      "Martin_Luther",
+      "United_Methodist_Church",
+      "Fresno,_California",
+      "Jacksonville,_Florida",
+      "Sky_(United_Kingdom)",
+      "Force",
+      "Apollo_program",
+      "Scottish_Parliament",
+      "Imperialism",
+      "French_and_Indian_War",
+      "Geology",
+      "Chloroplast"
+    ]
+  },
+  "isolation": {
+    "validation_vs_pilot_prefix_hash_overlap": 0,
+    "validation_vs_pilot_record_set_overlap": 0,
+    "pilot_seeds_checked": 44
+  },
+  "schedules": {
+    "nominal_budget": {
+      "fixed_256": 262144,
+      "fixed_448": 458752,
+      "fixed_512": 524288,
+      "early_drop": 458752,
+      "late_drop": 458752
+    },
+    "low_chunks": {
+      "early_drop": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "late_drop": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "pass": true
+  }
+}
