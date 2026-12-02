@@ -16,7 +16,7 @@ def audit(config_dir, runs_dir, stage="main"):
     rows, keys, environments = [], set(), set()
     shared = None
     for path in paths:
-        config = validate(json.loads(path.read_text()))
+        config = validate(json.loads(path.read_text(encoding="utf-8")))
         key = (config["regime"], config["policy_seed"])
         if key in keys or config["stage"] != stage:
             raise ValueError("Duplicate/mismatched training matrix")
@@ -35,25 +35,25 @@ def audit(config_dir, runs_dir, stage="main"):
             row["issues"] = ["missing:"+name for name in required if not (directory/name).is_file()]
             if not row["issues"]:
                 try:
-                    manifest = json.loads((directory/"manifest.json").read_text())
-                    integrity = json.loads((directory/"integrity.json").read_text())
+                    manifest = json.loads((directory/"manifest.json").read_text(encoding="utf-8"))
+                    integrity = json.loads((directory/"integrity.json").read_text(encoding="utf-8"))
                     backend = manifest["backend"]
                     if backend["backend"] not in ["qwen_cuda", "qwen_mps"]:
                         row["issues"].append("diagnostic_NOT_real_model")
                     if manifest["status"] != "complete" or manifest["config_sha256"] != digest(config):
                         row["issues"].append("incomplete_or_config_mismatch")
-                    if json.loads((directory/"config.json").read_text()) != config:
+                    if json.loads((directory/"config.json").read_text(encoding="utf-8")) != config:
                         row["issues"].append("saved_config_mismatch")
                     required_checks = ["pass", "finite_gradients", "checkpoint_logits_identical",
                                        "backend_weights_unchanged", "backend_frozen_no_grads"]
                     if not all(integrity.get(k) is True for k in required_checks) or integrity.get("query_policy_calls") != 0 or integrity.get("query_evictions") != 0:
                         row["issues"].append("integrity_failed")
-                    episodes = [json.loads(s) for s in (directory/"episodes.jsonl").read_text().splitlines()]
+                    episodes = [json.loads(s) for s in (directory/"episodes.jsonl").read_text(encoding="utf-8").splitlines()]
                     if len(episodes) != config["episodes"] or [r["episode_index"] for r in episodes] != list(range(config["episodes"])):
                         row["issues"].append("missing_or_duplicate_episode_indices")
                     if any(r["split"] != "train" for r in episodes):
                         row["issues"].append("split_contamination")
-                    validations = [json.loads(s) for s in (directory/"validation.jsonl").read_text().splitlines()]
+                    validations = [json.loads(s) for s in (directory/"validation.jsonl").read_text(encoding="utf-8").splitlines()]
                     expected_updates = [0]+[u for u in range(1,config["episodes"]//config["batch_size"]+1)
                         if u%config["validation_every_updates"]==0 or u==config["episodes"]//config["batch_size"]]
                     if [v["update"] for v in validations] != expected_updates:

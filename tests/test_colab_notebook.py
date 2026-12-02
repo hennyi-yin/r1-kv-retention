@@ -19,8 +19,8 @@ NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks/T2_M2_Colab.ipynb"
 
 
 def cell(index, content):
-    notebook = json.loads(NOTEBOOK.read_text())
-    return "".join(notebook["cells"][index]["source"]).replace("/content", str(content))
+    notebook = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    return "".join(notebook["cells"][index]["source"]).replace("/content", content.as_posix())
 
 
 def colab_mock(monkeypatch, payload=None):

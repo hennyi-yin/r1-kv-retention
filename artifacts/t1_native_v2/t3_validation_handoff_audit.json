@@ -1,0 +1,125 @@
+{
+  "rows": 189,
+  "ok": 189,
+  "errors": 0,
+  "expected": 189,
+  "missing": 0,
+  "unexpected": 0,
+  "duplicates": 0,
+  "failures": {},
+  "nominal_budgets": {
+    "fixed_256": 262144,
+    "fixed_448": 458752,
+    "fixed_512": 524288,
+    "early_drop": 458752,
+    "late_drop": 458752
+  },
+  "matched_timing_budget": true,
+  "resident_tokens_at_query": {
+    "k_norm/early_drop": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "k_norm/fixed_256": {
+      "min": 256,
+      "max": 256,
+      "mean": 256
+    },
+    "k_norm/fixed_448": {
+      "min": 448,
+      "max": 448,
+      "mean": 448
+    },
+    "k_norm/fixed_512": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "k_norm/late_drop": {
+      "min": 384,
+      "max": 384,
+      "mean": 384
+    },
+    "random/early_drop": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "random/fixed_256": {
+      "min": 256,
+      "max": 256,
+      "mean": 256
+    },
+    "random/fixed_448": {
+      "min": 448,
+      "max": 448,
+      "mean": 448
+    },
+    "random/fixed_512": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "random/late_drop": {
+      "min": 384,
+      "max": 384,
+      "mean": 384
+    },
+    "rl/early_drop": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "rl/fixed_256": {
+      "min": 256,
+      "max": 256,
+      "mean": 256
+    },
+    "rl/fixed_448": {
+      "min": 448,
+      "max": 448,
+      "mean": 448
+    },
+    "rl/fixed_512": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "rl/late_drop": {
+      "min": 384,
+      "max": 384,
+      "mean": 384
+    },
+    "sink_recent/early_drop": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "sink_recent/fixed_256": {
+      "min": 256,
+      "max": 256,
+      "mean": 256
+    },
+    "sink_recent/fixed_448": {
+      "min": 448,
+      "max": 448,
+      "mean": 448
+    },
+    "sink_recent/fixed_512": {
+      "min": 512,
+      "max": 512,
+      "mean": 512
+    },
+    "sink_recent/late_drop": {
+      "min": 384,
+      "max": 384,
+      "mean": 384
+    }
+  },
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "duplicate_keys": [],
+  "error_rows": [],
+  "pass": true
+}

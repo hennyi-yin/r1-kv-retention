@@ -1,0 +1,20 @@
+{
+  "reviewed_baseline": "02b0f0d6e5f81d6b2bbbc0760bed91e98c7f5c17",
+  "baseline_utf8_windows": {
+    "passed": 52,
+    "skipped": 1,
+    "failed": 9
+  },
+  "patched_windows_utf8_disabled": {
+    "passed": 68,
+    "skipped": 0,
+    "failed": 0
+  },
+  "new_regression_cases": 6,
+  "native_main_runs_completed": 0,
+  "final_cases_opened": false,
+  "new_real_model_training": false,
+  "official_squad_dataset_evaluated": false,
+  "fixes_merged": false,
+  "decision": "changes_required_on_baseline; corrected_implementation_ready_for_review"
+}

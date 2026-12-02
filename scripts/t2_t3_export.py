@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from t2v2.training import file_hash, load_policy
+from t2v2.tasks import scorer_version
 
 
 def export(episodes, checkpoint, output, run_id, base_commit, labels=None):
@@ -13,10 +14,10 @@ def export(episodes, checkpoint, output, run_id, base_commit, labels=None):
         raise ValueError("Record the actual execution base Git commit, with source hashes separately")
     _,data=load_policy(checkpoint)
     config,backend=data["config"],data["backend"]
-    records=[json.loads(s) for s in Path(episodes).read_text().splitlines()]
+    records=[json.loads(s) for s in Path(episodes).read_text(encoding="utf-8").splitlines()]
     label_map={}
     if labels is not None:
-        for label in [json.loads(s) for s in Path(labels).read_text().splitlines()]:
+        for label in [json.loads(s) for s in Path(labels).read_text(encoding="utf-8").splitlines()]:
             key=(label["task_id"],label["split"],label["case_id"])
             if key in label_map:raise ValueError("Duplicate label metadata")
             label_map[key]=label
@@ -37,9 +38,19 @@ def export(episodes, checkpoint, output, run_id, base_commit, labels=None):
         if label.get("context_hash",record["context_hash"])!=record["context_hash"]:
             raise ValueError("Label metadata context mismatch")
         natural=record["task_id"]=="squad_qa"
-        prompt_version=record.get("prompt_version",label.get("prompt_version"))
+        expected_scorer=scorer_version(record["task_id"])
+        recorded_scorer=record.get("scorer_version")
+        if (natural and recorded_scorer != expected_scorer) or (recorded_scorer is not None and recorded_scorer != expected_scorer):
+            raise ValueError("Missing or conflicting scorer_version; export never rescores or relabels unknown scores")
+        if record.get("reward") not in [0, 1]:
+            raise ValueError("A binary scored reward is required before export")
+        if record.get("prompt_version") and label.get("prompt_version") and record["prompt_version"] != label["prompt_version"]:
+            raise ValueError("Record and label prompt_version conflict")
+        prompt_version=record.get("prompt_version") or label.get("prompt_version")
         if natural and not prompt_version:
             raise ValueError("Natural QA export needs its actual prompt_version; provide --labels metadata")
+        if not natural and prompt_version and prompt_version != config["prompt_version"]:
+            raise ValueError("Synthetic prompt_version conflicts with checkpoint config")
         row={**record,"run_id":run_id,"checkpoint_id":checkpoint_id,
              "training_setting":setting,"policy_seed":config["policy_seed"] if is_policy else None,
              "baseline_seed":record.get("baseline_seed") if method=="random" else None,
@@ -49,13 +60,13 @@ def export(episodes, checkpoint, output, run_id, base_commit, labels=None):
              "case_manifest_id":record.get("case_manifest_id",data["case_bank_sha256"]),
              "run_config_id":record.get("run_config_id",data["config_sha256"]),
              "prompt_version":prompt_version or config["prompt_version"],
-             "scorer_version":"t3-squad-normalized-em-v1" if natural else config["scorer_version"],"backend":backend,
+             "scorer_version":expected_scorer,"backend":backend,
              "git_commit_alone_is_insufficient":True}
         key=tuple(row.get(k) for k in ["task_id","split","case_id","schedule_id","method_id","checkpoint_id","baseline_seed"])
         if key in keys:raise ValueError("Duplicate successful episode join key")
         keys.add(key);rows.append(row)
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in rows))
+    output.write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in rows), encoding="utf-8")
     return {"rows":len(rows),"episodes_sha256":file_hash(episodes),"checkpoint_sha256":file_hash(checkpoint),
             "output_sha256":file_hash(output),"base_commit":base_commit,"rescored":False,
             "labels_metadata_sha256":file_hash(labels) if labels is not None else None}

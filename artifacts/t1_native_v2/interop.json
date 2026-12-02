@@ -1,0 +1,355 @@
+{
+  "pass": true,
+  "t1_t3_pairs": [
+    {
+      "case_id": "syn-v1-52000",
+      "task_id": "synthetic_code",
+      "method": "sink_recent",
+      "schedule": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "task_id": "synthetic_code",
+      "method": "sink_recent",
+      "schedule": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "task_id": "synthetic_code",
+      "method": "random",
+      "schedule": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "task_id": "synthetic_code",
+      "method": "random",
+      "schedule": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "task_id": "synthetic_code",
+      "method": "rl",
+      "schedule": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "task_id": "synthetic_code",
+      "method": "rl",
+      "schedule": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "task_id": "squad_qa",
+      "method": "sink_recent",
+      "schedule": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "task_id": "squad_qa",
+      "method": "sink_recent",
+      "schedule": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "task_id": "squad_qa",
+      "method": "random",
+      "schedule": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "task_id": "squad_qa",
+      "method": "random",
+      "schedule": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "task_id": "squad_qa",
+      "method": "rl",
+      "schedule": "early_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    },
+    {
+      "case_id": "squad11-v1-57112686b654c5140001fbd3",
+      "task_id": "squad_qa",
+      "method": "rl",
+      "schedule": "late_drop",
+      "matches": {
+        "prediction_raw": true,
+        "prefix_kept_positions": true,
+        "random_case_seed": true,
+        "context_hash": true,
+        "generated_token_ids": true
+      }
+    }
+  ],
+  "native_t2_t3_pairs": [
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-episode_random-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-episode_random-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-shock-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52000",
+      "policy_id": "v2-pilot-shock-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "policy_id": "v2-pilot-episode_random-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "policy_id": "v2-pilot-episode_random-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "policy_id": "v2-pilot-shock-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52001",
+      "policy_id": "v2-pilot-shock-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "policy_id": "v2-pilot-fixed-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "policy_id": "v2-pilot-episode_random-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "policy_id": "v2-pilot-episode_random-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "policy_id": "v2-pilot-shock-s7917",
+      "schedule_id": "early_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    },
+    {
+      "case_id": "syn-v1-52002",
+      "policy_id": "v2-pilot-shock-s7917",
+      "schedule_id": "late_drop",
+      "same_prefix_positions": true,
+      "same_prediction": true
+    }
+  ],
+  "training_query_layout": "T2 native 32-token pieces; preserved",
+  "evaluation_query_layout": "T3 whole question; preserved",
+  "native_prediction_matches": 18,
+  "provenance": {
+    "runtime": "t1-native-t2-t3-v2",
+    "source_hashes": {
+      "scripts/t1/__init__.py": "7c95f58add29c0f1495c86fda18a41b79b7179d51adf1c6984b6ae9f72f18f41",
+      "scripts/t1/gates.py": "e9f5681d6ca105cb5c72e7cd9fb21f806daa14f00a3982e1ea8d4a4b7d3dda09",
+      "scripts/t1/policies.py": "374765aad94bd30eb1896fa598ba6949be116c2b233f2bfed2bc044c2cc638da",
+      "scripts/t1/queue.py": "cd87be623f4ac7c7f1f04ab5985fa96993137c7742c3cd4a5a08bec743d91c01",
+      "scripts/t1/runtime.py": "7313e83411947350476d95e727945d6565e6e5d0174592ac8a5fd4f612acea74",
+      "scripts/t1/schedules.py": "44dd3fc92d07f03eab6a9f89f80c4ba5401b156ec70f6853900766cdd2402190",
+      "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+      "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+      "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+      "scripts/t2/eviction.py": "4e1cd0d7a89ed9936b480ef2da18cb9075e5bbf4b0df1c927adec7dbdd6b2e57",
+      "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+      "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+      "scripts/t2v2/__init__.py": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+      "scripts/t2v2/backend.py": "3375402e5ad00554e51598b02482c721a5bc0f7374fb411a52c71a504997741a",
+      "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+      "scripts/t2v2/handoff.py": "5f96eddb3f159faf4665c019a93fb3e9d473dda4cd16aff9f462bf58d63946cd",
+      "scripts/t2v2/runtime.py": "e0688dc76d5fde2c256bd3b0238e249c120e2ff5a4d0e5b1aa1cbfe2784012f5",
+      "scripts/t2v2/tasks.py": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+      "scripts/t2v2/training.py": "09a2efc2718361ed902e15824da0d184b89ae9ea1b56e0ed42a6a7daff25262c",
+      "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+      "scripts/t3/analysis.py": "2774f8de08f8db5b345f9da91ba1feb1e4bee17b6eb4de15211546437dcd95c6",
+      "scripts/t3/common.py": "d576c4461bf77ecdd9a5f8fe9e85aa9a6ac0481a3248d2b65a7cf846c71841ab",
+      "scripts/t3/data.py": "c871c1a4db49b3d22db60157f846e0f9970b25e7d5f32ca400f8f6eb354bd47e",
+      "scripts/t3/freeze.py": "6dd191fa8267d8effc8981faa23ea284f8d8179444a768abf458c73b28335273",
+      "scripts/t3/matrix_run.py": "48ffc090febc01548a471eccc4bf67046bc4cc10c94488f231a27f06f5b649c3",
+      "scripts/t3/policy.py": "dc0fb4c915b12026f488e1cdb573483779d4961901a4d801d6a714dc27fb3c09",
+      "scripts/t3/runtime.py": "2901ce317a02f951abbfe381972a1a3a171f7ab796e69d3097eb9b6a3ecf6300",
+      "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+      "scripts/t3/scoring.py": "b8cfb548d7767d1654db7afd157b8fa5d03ba874825063703b0785245f21bde7",
+      "scripts/t1_native.py": "dc436d96c4862fbcde809feabcacb7af17bbc1bf46399f11fbf547a601065bca",
+      "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+      "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+      "scripts/t3_run.py": "ba4cf7e02bcdedd441a1ba8ba477ef1c328bca91bcaee2db907bbe77d18c9181"
+    },
+    "model_assets": {
+      "verified_weights": {
+        "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+        "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+      },
+      "json_files": {
+        "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "spec_sha256": "e03ce84682b852e36bb963a281e6183294ea89ac925b63d376b4fd94d327832c",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "precision": "fp16",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8",
+    "dataset_id": "t3-published-validation-t1-native-three-per-task",
+    "final_split_open": false,
+    "checkpoint_index_sha256": "123da0e73b4330f57e68e4d96c79993a4af8a69e4598cffe51565d850d8b5a40"
+  }
+}

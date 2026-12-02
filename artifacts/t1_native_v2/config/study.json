@@ -1,0 +1,24 @@
+{
+  "schema": "t1-native-study-v2",
+  "dataset_id": "t3-published-validation-t1-native-three-per-task",
+  "precision": "fp16",
+  "repeats": 2,
+  "schedules": [
+    "fixed_256",
+    "fixed_448",
+    "fixed_512",
+    "early_drop",
+    "late_drop"
+  ],
+  "order_seed": 31415,
+  "pilot_run_ids": [
+    "v2-pilot-fixed-s7917",
+    "v2-pilot-episode_random-s7917",
+    "v2-pilot-shock-s7917"
+  ],
+  "training_scope": "three native integration pilots, not the nine main experiments",
+  "query_feeding": "whole question in one forward, T3 default",
+  "final_split_open": false,
+  "cases_sha256": "d83d01e3195fe0cbdd02fc0e3ba8d868a70775176dc306f7cb736b32ccd05da0",
+  "labels_sha256": "7e608b31b0a6c76524e429c403b319d5b92ba5f75c7f3921fffcd1895ff6d363"
+}

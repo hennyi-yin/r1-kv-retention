@@ -17,7 +17,7 @@ class Backend:
         if os.environ.get("R1_MODEL_DIR"):
             raise ValueError("Use the pinned verified snapshot, not an unchecked model override")
         if not unchecked:
-            data = json.loads(Path(gate).read_text())
+            data = json.loads(Path(gate).read_text(encoding="utf-8"))
             if data.get("schema_version") != VERSION or data.get("source") != source_identity() or not data.get("pass"):
                 raise ValueError("Stale, legacy or invalid prefix-only gate")
             if data["device"] != runtime_device() or data["precision"] != runtime_precision():
@@ -64,5 +64,5 @@ def gate(output):
               "review_status": "automated_checks_pending_T1_review",
               "probe_seconds": [r["timings_ms"]["total"]/1000 for r in results]}
     write(output/"gate.json", result)
-    (output/"episodes.jsonl").write_text("".join(json.dumps(r)+"\n" for r in results))
+    (output/"episodes.jsonl").write_text("".join(json.dumps(r)+"\n" for r in results), encoding="utf-8")
     return result

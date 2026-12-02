@@ -1,0 +1,39 @@
+{
+  "rule": "Per task, choose the variant with higher full-cache primary exact match; ties -> higher format_ok rate; ties -> the cue variant. Constrained-method results are not used for prompt selection.",
+  "tasks": {
+    "synthetic_code": {
+      "variants": {
+        "syn-v1-qwen3-nonthinking-codecue": {
+          "n": 24,
+          "exact_match": 1.0,
+          "format_ok": 1.0
+        },
+        "syn-v1-qwen3-nonthinking-plain": {
+          "n": 24,
+          "exact_match": 1.0,
+          "format_ok": 1.0
+        }
+      },
+      "selected": "syn-v1-qwen3-nonthinking-codecue",
+      "answerability_gate": 0.8,
+      "gate_pass": true
+    },
+    "squad_qa": {
+      "variants": {
+        "qa-v1-qwen3-nonthinking-answercue": {
+          "n": 48,
+          "exact_match": 0.7708333333333334,
+          "format_ok": 1.0
+        },
+        "qa-v1-qwen3-nonthinking-plain": {
+          "n": 48,
+          "exact_match": 0.5833333333333334,
+          "format_ok": 1.0
+        }
+      },
+      "selected": "qa-v1-qwen3-nonthinking-answercue",
+      "answerability_gate": 0.6,
+      "gate_pass": true
+    }
+  }
+}

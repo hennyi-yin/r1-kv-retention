@@ -76,7 +76,7 @@ def diagnose(checkpoint, gate_path, output, count, schedules):
                 summaries.append({"method": method, "schedule_id": schedule, "n": count,
                     "accuracy": sum(r["reward"] for r in group)/count,
                     "evidence_all_kept": sum(r["evidence_all_tokens_kept"] for r in group)/count})
-    (output/"episodes.jsonl").write_text("".join(json.dumps(r)+"\n" for r in records))
+    (output/"episodes.jsonl").write_text("".join(json.dumps(r)+"\n" for r in records), encoding="utf-8")
     write(output/"summary.json", {"schema_version": VERSION, "scope": "validation-only diagnostics, not final inference",
         "source": source_identity(), "checkpoint_sha256": file_hash(checkpoint), "backend": backend.identity,
         "rows": summaries, "independent_cases": count, "episodes": len(records),
@@ -89,13 +89,13 @@ def queue(config_dir, runs_dir, gate_path, stage, resume, freeze_path=None, max_
     from t2v2.backend import Backend
     from t2v2.handoff import audit
     config_dir, runs_dir = Path(config_dir), Path(runs_dir)
-    configs = [validate(json.loads(p.read_text())) for p in sorted(config_dir.glob(f"v2-{stage}-*.json"))]
+    configs = [validate(json.loads(p.read_text(encoding="utf-8"))) for p in sorted(config_dir.glob(f"v2-{stage}-*.json"))]
     # Matrix validation is performed even if no checkpoints exist.
     audit(config_dir, runs_dir, stage)
     if stage == "main":
         if freeze_path is None:
             raise ValueError("Main queue requires a concrete reviewed freeze.json; use pilot first")
-        frozen = json.loads(Path(freeze_path).read_text())
+        frozen = json.loads(Path(freeze_path).read_text(encoding="utf-8"))
         expected = {c["run_id"]:digest(c) for c in configs}
         if frozen.get("schema_version") != VERSION or frozen.get("config_sha256") != expected or frozen.get("source") != source_identity():
             raise ValueError("Freeze does not match current matrix/source")
@@ -107,7 +107,7 @@ def queue(config_dir, runs_dir, gate_path, stage, resume, freeze_path=None, max_
         current = audit(config_dir, runs_dir, stage)
         item = next(r for r in current["checkpoints"] if r["run_id"]==config["run_id"])
         if item["status"] == "complete":
-            saved = json.loads((runs_dir/config["run_id"]/"manifest.json").read_text())
+            saved = json.loads((runs_dir/config["run_id"]/"manifest.json").read_text(encoding="utf-8"))
             if saved["source"] != source_identity() or saved["backend"] != backend.identity:
                 raise ValueError("Completed run belongs to a different source/environment")
             continue
@@ -120,9 +120,9 @@ def evaluate_cases(checkpoint, gate_path, inputs_path, labels_path, output, meth
     """T3 can supply its own tokenized validation cases without changing the runner."""
     import torch
     from t2v2.backend import Backend
-    from t2v2.tasks import validate_pair, score
-    inputs = [json.loads(s) for s in Path(inputs_path).read_text().splitlines()]
-    labels = [json.loads(s) for s in Path(labels_path).read_text().splitlines()]
+    from t2v2.tasks import validate_pair, score, scorer_version
+    inputs = [json.loads(s) for s in Path(inputs_path).read_text(encoding="utf-8").splitlines()]
+    labels = [json.loads(s) for s in Path(labels_path).read_text(encoding="utf-8").splitlines()]
     def key(row):return (row["task_id"],row["split"],row["case_id"])
     if len({key(c) for c in inputs})!=len(inputs) or len({key(l) for l in labels})!=len(labels):
         raise ValueError("Duplicate input or label keys")
@@ -130,6 +130,12 @@ def evaluate_cases(checkpoint, gate_path, inputs_path, labels_path, output, meth
     if not inputs or set(map(key,inputs))!=set(by_key):
         raise ValueError("Missing or extra scoring labels")
     for c in inputs:validate_pair(c,by_key[key(c)])
+    for c in inputs:
+        label=by_key[key(c)]
+        if c.get("prompt_version") and label.get("prompt_version") and c["prompt_version"] != label["prompt_version"]:
+            raise ValueError("Input and label prompt_version conflict")
+        if c["task_id"] == "squad_qa" and not (c.get("prompt_version") or label.get("prompt_version")):
+            raise ValueError("Natural QA requires its actual prompt_version")
     if any(c["split"]!="validation" for c in inputs):
         raise ValueError("This integration evaluator only accepts validation, never final")
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
@@ -146,13 +152,15 @@ def evaluate_cases(checkpoint, gate_path, inputs_path, labels_path, output, meth
                     row,_,_=backend.run(case,schedule,method,policy,
                         history_features=data["config"]["history_features"],synchronized_timing=True)
                     row.update(reward=score(row["prediction_raw"],label["gold_aliases"],case["task_id"]),
+                        scorer_version=scorer_version(case["task_id"]),
+                        prompt_version=case.get("prompt_version") or label.get("prompt_version") or data["config"]["prompt_version"],
                         training_setting=data["config"]["regime"] if method=="rl" else None,
                         policy_seed=data["config"]["policy_seed"] if method=="rl" else None,
                         checkpoint_id=file_hash(checkpoint) if method=="rl" else None,
                         case_manifest_id=case_manifest_id,run_config_id=data["config_sha256"],
                         model_revision=data["config"]["model_revision"],code_source=source_identity())
                     results.append(row)
-    (output/"episodes.jsonl").write_text("".join(json.dumps(r)+"\n" for r in results))
+    (output/"episodes.jsonl").write_text("".join(json.dumps(r)+"\n" for r in results), encoding="utf-8")
     result={"schema_version":VERSION,"episodes":len(results),"independent_cases":len(inputs),
         "inputs_sha256":file_hash(inputs_path),"labels_sha256":file_hash(labels_path),
         "final_split_open":False,"backend":backend.identity,"natural_dataset_construction_complete":False}
@@ -197,7 +205,7 @@ def main():
         result=gate(args.output)
     elif args.command=="train":
         from t2v2.backend import Backend
-        result=train(json.loads(Path(args.config).read_text()),Backend(args.gate),args.output,args.resume,args.max_updates)
+        result=train(json.loads(Path(args.config).read_text(encoding="utf-8")),Backend(args.gate),args.output,args.resume,args.max_updates)
     elif args.command=="diagnose":
         if not 1<=args.cases<=1000 or len(set(args.schedules))!=len(args.schedules):
             parser.error("Invalid case count or duplicate schedules")

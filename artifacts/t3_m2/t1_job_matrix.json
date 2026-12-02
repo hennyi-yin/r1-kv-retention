@@ -1,0 +1,48 @@
+{
+  "freeze_id": "t3-m2-freeze-v1",
+  "split": "final",
+  "jobs": 11808,
+  "inputs": {
+    "syn-v1-qwen3-nonthinking-codecue": "data/t3_final/syn-v1-qwen3-nonthinking-codecue/inputs.jsonl.gz",
+    "qa-v1-qwen3-nonthinking-answercue": "data/t3_final/qa-v1-qwen3-nonthinking-answercue/inputs.jsonl.gz",
+    "qa-closedbook-v1-qwen3-nonthinking-answercue": "data/t3_final/qa-closedbook-v1-qwen3-nonthinking-answercue/inputs.jsonl.gz"
+  },
+  "jobs_by_prompt_and_method": {
+    "qa-closedbook-v1-qwen3-nonthinking-answercue|closed_book": 96,
+    "qa-v1-qwen3-nonthinking-answercue|full_cache": 96,
+    "qa-v1-qwen3-nonthinking-answercue|k_norm": 480,
+    "qa-v1-qwen3-nonthinking-answercue|random": 480,
+    "qa-v1-qwen3-nonthinking-answercue|rl": 4320,
+    "qa-v1-qwen3-nonthinking-answercue|sink_recent": 480,
+    "syn-v1-qwen3-nonthinking-codecue|full_cache": 96,
+    "syn-v1-qwen3-nonthinking-codecue|k_norm": 480,
+    "syn-v1-qwen3-nonthinking-codecue|random": 480,
+    "syn-v1-qwen3-nonthinking-codecue|rl": 4320,
+    "syn-v1-qwen3-nonthinking-codecue|sink_recent": 480
+  },
+  "estimated_gpu_hours_on_reference_gpu": 13.75,
+  "runtime_basis": {
+    "syn": 4.85,
+    "qa": 3.6,
+    "qa|closed_book": 0.78,
+    "syn|full_cache": 4.49,
+    "qa|full_cache": 3.28,
+    "basis": "Measured means from the M2 validation runs on an RTX 4060 Laptop 8 GB in Windows quiet power mode (CPU-bound launch overhead); RL episodes are assumed to cost the same as heuristic episodes plus policy scoring and should be re-timed by T1."
+  },
+  "join_key": [
+    "case_id",
+    "prompt_version",
+    "method_id",
+    "schedule_id",
+    "checkpoint_id"
+  ],
+  "rules": [
+    "Run every job; infrastructure failures are retried, never dropped.",
+    "Run the matrix with `scripts/t3_run.py run-matrix` (T3 runtime). It resolves the RL slots to the nine main entries of T2's checkpoint index, verifies inputs, checkpoints and seeds, resumes, and writes rows that `score` and `check` accept. Rows from another runtime are not accepted by the T3 audit.",
+    "RL slot k is the k-th entry with role 'main' in the checkpoint index, in index order; rows carry checkpoint_id, training_setting, policy_seed and checkpoint_sha256 from that entry.",
+    "Feed the question in one forward pass (T3 runtime default). The T1 runtime's 32-token query pieces flipped 5/160 validation predictions through BF16 rounding (artifacts/t3_m2/evidence/interop_t1_runtime.json).",
+    "Random-baseline jobs carry random_case_seed (T3 convention, t3.runtime.case_random_seed); the block sampler uses exactly that value, not 814 + sha256(case_id)[:8], and the row records it.",
+    "Score with `scripts/t3_run.py score`; audit with `scripts/t3_run.py check --matrix ... --checkpoint-index ...` before aggregation."
+  ],
+  "matrix_hash": "sha256:c1baba689d9e297ab0c84b66a5ed9f764bd93239efabb751b4b06ed20eaf8278"
+}
