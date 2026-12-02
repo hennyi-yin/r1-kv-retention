@@ -38,7 +38,7 @@ Use the README CUDA setup and `requirements-dev.txt`, and set `R1_MODEL_DIR` to 
 
 ```powershell
 python scripts/t1_native.py prepare  # committed inputs already exist; omit on an ordinary checkout
-python scripts/t1_native.py gate --output results/t1_native_gate_v2
+python scripts/t1_native.py gate --output results/t1_native_gate_v3
 python scripts/t1_native.py pilots --output results/t1_native_pilots
 python scripts/t1_native.py profile --output results/t1_native_profile
 python scripts/t1_native.py profile --output results/t1_native_profile --resume

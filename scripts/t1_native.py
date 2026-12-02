@@ -121,7 +121,7 @@ def main():
     ap.add_argument("mode",choices=["prepare","gate","pilots","profile","reproduce","interop"])
     ap.add_argument("--model-dir",default=os.environ.get("R1_MODEL_DIR"))
     ap.add_argument("--output")
-    ap.add_argument("--gate",default="results/t1_native_gate_v2/gate.json")
+    ap.add_argument("--gate",default="results/t1_native_gate_v3/gate.json")
     ap.add_argument("--pilots",default="results/t1_native_pilots")
     ap.add_argument("--resume",action="store_true")
     args = ap.parse_args()
