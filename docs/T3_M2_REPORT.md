@@ -39,8 +39,8 @@ It follows the [M1 protocol](T3_M1_PROTOCOL.md) and the pre-registered [M2 plan]
 | T3.1 Reproducible task splits | Done | [`data/build_report.json`](../artifacts/t3_m2/data/build_report.json), [`freeze.json`](../artifacts/t3_m2/freeze.json), [`final_manifest/`](../artifacts/t3_m2/final_manifest/) |
 | T3.2 Scorer and natural-text validation | Done | [`prompt_selection.json`](../artifacts/t3_m2/prompt_selection.json), [`tests/test_t3_scoring.py`](../tests/test_t3_scoring.py), [reference runs](../artifacts/t3_m2/results/reference_scored.jsonl.gz) |
 | T3.3 Baseline configurations and T1 job matrix | Done | [`evidence/`](../artifacts/t3_m2/evidence/), [`t1_job_matrix.json`](../artifacts/t3_m2/t1_job_matrix.json) |
-| T3.4 Aggregation, main table, timing plot | Pipeline validated on the validation split; final run pending T1 | [`analysis/`](../artifacts/t3_m2/analysis/) |
-| T3.5 Uncertainty and failure analysis | Pipeline validated on the validation split; final run pending T1 | [`analysis/summary.json`](../artifacts/t3_m2/analysis/summary.json) |
+| T3.4 Aggregation, main table, timing plot | Pipeline validated on the validation split, including RL per training setting on a 246-job smoke run with all nine checkpoints; final run pending T1 | [`analysis/`](../artifacts/t3_m2/analysis/), [`smoke/`](../artifacts/t3_m2/smoke/) |
+| T3.5 Uncertainty and failure analysis | Same; seed variation is reported separately from case-level intervals | [`analysis/summary.json`](../artifacts/t3_m2/analysis/summary.json), [`smoke/analysis/`](../artifacts/t3_m2/smoke/analysis/) |
 
 The M2 target date was November 24, so this delivery is a week late. The final split is frozen, but it has not been run yet.
 
@@ -240,7 +240,9 @@ The T1 check verifies algorithm identity by injecting T1's seed into the T3 runt
 - the realized counts: 96 synthetic (32/32/32) and 96 QA over 24 articles (32/32/32 placements), with no shortfalls;
 - zero overlap with validation, train, pilot and validation articles;
 - the model and tokenizer revisions;
-- source hashes and the git state: code commit `58ef01f`, no uncommitted changes to tracked sources. (The first freeze ran at `1271d2d`; the re-freeze at `58ef01f` only added per-job random seeds to the matrix and the seed-convention audit check. Final inputs, labels and manifests are byte-identical.)
+- source hashes and the git state: code commit `dfd23f7`, no uncommitted changes to tracked sources.
+
+The split was first frozen at `1271d2d` and re-frozen twice after handoff tooling was added (per-job random seeds at `58ef01f`; the matrix runner, final-split materialization and matrix-exact audit at `dfd23f7`). Each re-freeze reproduced byte-identical final inputs, labels and manifests, and the job list hash is unchanged since `58ef01f`.
 
 [`t1_job_matrix.json`](../artifacts/t3_m2/t1_job_matrix.json) and its `.jobs.jsonl.gz` list every final job keyed by `(case_id, prompt_version, method_id, schedule_id, checkpoint_id)`. Random jobs also carry `random_case_seed` (null for other methods):
 
@@ -256,7 +258,40 @@ The T1 check verifies algorithm identity by injecting T1's seed into the T3 runt
 - That gives about 13.8 GPU-hours for the whole matrix: about 3.5 h for baselines and references, and about 10.3 h for RL.
 - No cuts are needed. Before launch, T1 should re-time RL episodes on its own GPU.
 
-Final rows must be scored with `t3_run.py score` and audited with `t3_run.py check` before aggregation.
+### Running the final matrix (for T1)
+
+T1's launcher (`t1_run.py execute`) reads its own spec format and writes T1 records. Those records lack fields the T3 scorer and audit need (`prompt_version`, `eviction_events`, `nominal_prefix_budget`, `random_case_seed`, `checkpoint_id`), use a different context-hash serialization, derive random seeds differently and feed the question in 32-token pieces. So the final matrix runs through the T3 runtime with one resumable command. T1 still owns GPU scheduling, and its resource profiling is unaffected.
+
+```bash
+PY=./.venv/Scripts/python.exe          # or python
+IDX=<path to T2's checkpoint_index.json>   # e.g. artifacts/t2_v1/checkpoint_index.json on codex/t1-runtime
+# 1. rebuild the git-ignored final split and verify it against freeze.json (needs data/raw/dev-v1.1.json)
+$PY scripts/t3_run.py materialize-final
+# 2. pre-flight: matrix hash, inputs, nine checkpoint hashes and settings, random seeds; runs no episode
+$PY scripts/t3_run.py run-matrix --matrix artifacts/t3_m2/t1_job_matrix.json --checkpoint-index $IDX     --output results/t3_final/run --allow-final --verify-only
+# 3. run (resumable: rerun the same command after an interruption; failed jobs are retried, never dropped)
+$PY scripts/t3_run.py run-matrix --matrix artifacts/t3_m2/t1_job_matrix.json --checkpoint-index $IDX     --output results/t3_final/run --allow-final
+#    several GPUs: add --shard 1/2 and --shard 2/2 with separate --output directories
+# 4. score and audit against the exact job list (T3 does this, T1 may too)
+$PY scripts/t3_run.py score --results results/t3_final/run/results.jsonl     --labels data/t3_final/*/labels.jsonl.gz --output results/t3_final/scored.jsonl.gz
+$PY scripts/t3_run.py check --scored results/t3_final/scored.jsonl.gz --inputs data/t3_final/*/inputs.jsonl.gz     --expect-methods full_cache closed_book sink_recent k_norm random rl     --matrix artifacts/t3_m2/t1_job_matrix.json --checkpoint-index $IDX --output results/t3_final/audit.json
+```
+
+What the runner and audit guarantee:
+- **Inputs.** The runner refuses inputs whose hash differs from the frozen manifest, a job list that does not match the matrix hash, the final split without `--allow-final`, and uncommitted changes to tracked sources.
+- **Checkpoints.** RL slot *k* is the *k*-th `role: main` entry of the checkpoint index. The runner requires exactly nine main entries, three per training setting, checks every file against its index hash, and writes `checkpoint_id`, `training_setting`, `policy_seed` and `checkpoint_sha256` on each RL row. With the current T2 index (`codex/t1-runtime`), the pre-flight on the final matrix passes. A tampered hash or a missing checkpoint is refused.
+- **Completeness.** With `--matrix`, the expected keys are exactly the 11,808 jobs. A checkpoint that never ran is reported missing, which the row-inferred audit used for validation could not detect. RL rows whose provenance differs from the index fail.
+- **Seeds.** Each random row's seed must equal the matrix seed and the T3 convention.
+
+**Smoke run.** The same commands ran on a 246-job validation matrix with the same layout: 2 synthetic, 2 QA and 2 closed-book cases, all methods, all nine checkpoints. The run was interrupted after 12 jobs and resumed. It produced 246/246 rows, the matrix-exact audit passed, and the analysis produced per-setting RL tables and seed variation. See [`smoke/`](../artifacts/t3_m2/smoke/). These are validation cases, so the numbers are a pipeline check, not results.
+
+**RL in the analysis.** RL rows are grouped by training setting (`rl:fixed`, `rl:episode_random`, `rl:shock`). For the accuracy table and the paired bootstrap, each case's EM is first averaged over the three policy seeds of the setting. Variation across seeds is reported separately (per-checkpoint EM by schedule, and the per-seed late − early estimate with its SD), as T3.5 requires. Earlier code would have pooled the nine checkpoints and, in the timing contrast, kept only one checkpoint per case. It never ran on RL rows, and the fix leaves every validation table byte-identical.
+
+### Interfaces with T1 and T2 (checked Dec 1)
+
+- **T2 has two implementations.** `codex/t2-training` (on `codex/t1-runtime`) delivered nine BF16 main checkpoints plus three ablations, schema `r1-t2-policy-v1`. Branch `T2` (`02b0f0d`) holds a separate prefix-v2 study with three short pilots and 0/9 main runs. `docs/T2_BRANCH_COMPARISON.md` on the T1 branch says the team must choose one before final evaluation. T3 loads `r1-t2-policy-v1`. With both the T2 and the T1 loader, it gives identical eviction decisions on every pair checked. If the team adopts prefix-v2, T3's loader needs that schema and an interop check before its checkpoints enter the matrix. The job matrix itself does not change, because its RL slots are filled from whichever index is supplied.
+- **Training data.** The delivered policies were trained on T2's own synthetic generator (`t2-synthetic-v1-nonthinking-codecue`: 44 records, then neutral padding), not on T3's training pool. The T3 final evaluation is therefore also a shift from the training construction, and the report should say so. T2's documents state that the final seed range 53000–53999 and natural-text cases were never used. T3's final split is isolated from T3's own validation, train and pilot data by context hash.
+- **Precision.** All T3 evidence uses CUDA BF16. The prefix-v2 pilots used MPS FP16 and are not comparable without a new gate.
 
 ## Reproduction
 

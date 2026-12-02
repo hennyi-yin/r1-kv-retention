@@ -1,6 +1,6 @@
 {
   "freeze_id": "t3-m2-freeze-v1",
-  "frozen_at": "2026-12-01T20:38:55",
+  "frozen_at": "2026-12-01T20:57:16",
   "decisions": {
     "decision_id": "t3-m2-decisions-v1",
     "recorded_before_final_split_generation": true,
@@ -154,20 +154,21 @@
     "final_hashes_unique": true
   },
   "git": {
-    "commit": "58ef01f4948c968288e3ed761affcad370304441",
+    "commit": "dfd23f7e657924f08253265f617f8bb77ce5c023",
     "dirty_tracked_sources": false
   },
   "sources": {
     "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
-    "scripts/t3/analysis.py": "4be38e9228dc72f8332aff0fbfde88f2f24252232f100fe7caa544170f7dfba6",
+    "scripts/t3/analysis.py": "ae4920441f5aa3064b779275d6783b3a1c1f3c9330cc6eca65b26e6ad21e7202",
     "scripts/t3/common.py": "d4dbf5e754aac9ac562c0ae438be05783fc7a0fdae68373782462716b8c66909",
     "scripts/t3/data.py": "c871c1a4db49b3d22db60157f846e0f9970b25e7d5f32ca400f8f6eb354bd47e",
-    "scripts/t3/freeze.py": "238003771cd4e9a422a6f5482e6a73271e15ed6775a5872e149feea852486ac3",
+    "scripts/t3/freeze.py": "d6285cce3bc9b6afa57f04646c9758f037fe03d70c0aa1dab2049dac02aba368",
+    "scripts/t3/matrix_run.py": "a47a2f6a38b15b8eabbc043f0dd553a2c623638e9de539ef61e3f64095974825",
     "scripts/t3/policy.py": "86d3fb972cd4f15b2987a12d8256087616149a885dfbf626d1f44fc61d59e4ab",
     "scripts/t3/runtime.py": "f86da9c5a7d2647e87b71c702afdaf3261c4ff947202573618f169adfebaca71",
     "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
     "scripts/t3/scoring.py": "b8cfb548d7767d1654db7afd157b8fa5d03ba874825063703b0785245f21bde7",
-    "scripts/t3_run.py": "f160333f5f4b3ee1f497edd55c7b0d59e6e5cb916c44eecb8233f6f242f08ef2",
+    "scripts/t3_run.py": "702db42cfe3d0f625644dee257a4e1dc1fde53117dc19686a5bd867c47e5e067",
     "scripts/r1_feasibility.py": "eadd1d1ca89ef7a430df70b702b2738ba9634a7cb4c77f3808969a51b6b759c3"
   },
   "final_results_viewed": false

@@ -29,6 +29,8 @@ Use this log at each **Tuesday check-in** to record what was completed, what the
   - Last-layer key-RMS scores barely vary between blocks (median relative range 3–12%). Neither K-norm direction is distinguishable, so the declared direction stands.
 - **Blockers or decisions:**
   - Two conventions are fixed for the final runs: the T3 random case seed (the algorithms are identical; only the seed derivation differs), and feeding the whole question in one forward pass.
+  - T1's launcher output cannot be scored or audited by T3: its fields, context-hash format, seed and query feeding differ. The final matrix therefore runs through `t3_run.py run-matrix`. This command verifies inputs, checkpoints and seeds, and resumes after an interruption. A 246-job validation smoke run with all nine checkpoints passed the matrix-exact audit.
+  - Team decision needed: T2 exists as two implementations, the delivered BF16 `r1-t2-policy-v1` checkpoints and the prefix-v2 branch with 0/9 main runs. T3 is ready for the former. The latter would need loader support and an interop check.
   - M2 was due Nov 24, so this delivery is a week late.
 - **Next week:** T1 runs the frozen final matrix, with baselines first (about 3.5 GPU-hours on the reference laptop). T3 then scores, audits and builds the main table, the timing plot and paired uncertainty (T3.4–T3.5) for the Dec 8 freeze.
 - **Schedule:** At risk by one week. The final matrix fits in the remaining time without cuts.

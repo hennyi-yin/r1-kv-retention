@@ -1,0 +1,15 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 48.89it/s]
+246 jobs in this run, 12 already complete
+{"case_id": "syn-v1-52000", "method_id": "rl", "schedule_id": "fixed_256", "checkpoint_id": "shock_seed7919", "status": "ok", "prediction_raw": " 6651", "done": 1, "of": 234, "ms": 1925}
+{"case_id": "syn-v1-52000", "method_id": "rl", "schedule_id": "fixed_512", "checkpoint_id": "episode_random_seed7918", "status": "ok", "prediction_raw": " 6651", "done": 21, "of": 234, "ms": 810}
+{"case_id": "syn-v1-52000", "method_id": "rl", "schedule_id": "late_drop", "checkpoint_id": "fixed_seed7917", "status": "ok", "prediction_raw": " 6651", "done": 41, "of": 234, "ms": 878}
+{"case_id": "syn-v1-52001", "method_id": "rl", "schedule_id": "fixed_256", "checkpoint_id": "episode_random_seed7919", "status": "ok", "prediction_raw": " 7106", "done": 61, "of": 234, "ms": 782}
+{"case_id": "syn-v1-52001", "method_id": "rl", "schedule_id": "fixed_512", "checkpoint_id": "fixed_seed7918", "status": "ok", "prediction_raw": " 1441", "done": 81, "of": 234, "ms": 765}
+{"case_id": "syn-v1-52001", "method_id": "random", "schedule_id": "late_drop", "checkpoint_id": null, "status": "ok", "prediction_raw": " 0000", "done": 101, "of": 234, "ms": 671}
+{"case_id": "squad11-v1-57112686b654c5140001fbd3", "method_id": "rl", "schedule_id": "fixed_256", "checkpoint_id": "fixed_seed7919", "status": "ok", "prediction_raw": " geothermal", "done": 121, "of": 234, "ms": 617}
+{"case_id": "squad11-v1-57112686b654c5140001fbd3", "method_id": "rl", "schedule_id": "fixed_512", "checkpoint_id": "shock_seed7917", "status": "ok", "prediction_raw": " geothermal", "done": 141, "of": 234, "ms": 673}
+{"case_id": "squad11-v1-57112686b654c5140001fbd3", "method_id": "k_norm", "schedule_id": "late_drop", "checkpoint_id": null, "status": "ok", "prediction_raw": " geothermal", "done": 161, "of": 234, "ms": 656}
+{"case_id": "squad11-v1-571126dfa58dae1900cd6cb2", "method_id": "rl", "schedule_id": "fixed_256", "checkpoint_id": "shock_seed7918", "status": "ok", "prediction_raw": " Steam engine", "done": 181, "of": 234, "ms": 693}
+{"case_id": "squad11-v1-571126dfa58dae1900cd6cb2", "method_id": "rl", "schedule_id": "fixed_512", "checkpoint_id": "episode_random_seed7917", "status": "ok", "prediction_raw": " Thomas Newcomen's steam engine.", "done": 201, "of": 234, "ms": 782}
+{"case_id": "squad11-v1-571126dfa58dae1900cd6cb2", "method_id": "sink_recent", "schedule_id": "late_drop", "checkpoint_id": null, "status": "ok", "prediction_raw": " Steam engine", "done": 221, "of": 234, "ms": 585}

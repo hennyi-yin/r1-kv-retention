@@ -1,0 +1,120 @@
+{
+  "run_id": "smoke",
+  "matrix": "results/t3_m2/smoke/validation_smoke_matrix.json",
+  "matrix_hash": "sha256:8b4d19e5c9a3c9a7c6276a9770ed7a184ac506349baa1f31786102750bd36d30",
+  "split": "validation",
+  "freeze_id": "t3-m2-freeze-v1",
+  "shard": null,
+  "limit": null,
+  "jobs_in_this_run": 246,
+  "inputs": {
+    "syn-v1-qwen3-nonthinking-codecue": "artifacts/t3_m2/data/validation/syn-v1-qwen3-nonthinking-codecue/inputs.jsonl.gz",
+    "qa-v1-qwen3-nonthinking-answercue": "artifacts/t3_m2/data/validation/qa-v1-qwen3-nonthinking-answercue/inputs.jsonl.gz",
+    "qa-closedbook-v1-qwen3-nonthinking-answercue": "artifacts/t3_m2/data/validation/qa-closedbook-v1-qwen3-nonthinking-answercue/inputs.jsonl.gz"
+  },
+  "checkpoint_index": {
+    "path": "results/t1_interop/src/artifacts/t2_v1/checkpoint_index.json",
+    "sha256": "5101efcd5887738094c499c78472b3b5461bc8b5e6bdea9465d670e08520f973",
+    "main_count": 9
+  },
+  "checkpoint_slots": {
+    "<T2 checkpoint index entry 1/9>": {
+      "checkpoint_id": "fixed_seed7917",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "checkpoint_sha256": "b409078404630d9f4227be0dd4a711ed8145996d1b654f11136b793643d97f09"
+    },
+    "<T2 checkpoint index entry 2/9>": {
+      "checkpoint_id": "episode_random_seed7917",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "checkpoint_sha256": "a3df969bb23157d25018a81c7a2f3e718b283af99aa75d8fec3ec0e893c81eb4"
+    },
+    "<T2 checkpoint index entry 3/9>": {
+      "checkpoint_id": "shock_seed7917",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "checkpoint_sha256": "35fc9da47c1f7f74c5e4edbd66cf8e1c09189872c417c49fe268879b16f6ed1e"
+    },
+    "<T2 checkpoint index entry 4/9>": {
+      "checkpoint_id": "fixed_seed7918",
+      "training_setting": "fixed",
+      "policy_seed": 7918,
+      "checkpoint_sha256": "f4cea40b50915ea54e507e04bd02ae4d3a3126b68234ef1ecb3aa5e19e11739b"
+    },
+    "<T2 checkpoint index entry 5/9>": {
+      "checkpoint_id": "episode_random_seed7918",
+      "training_setting": "episode_random",
+      "policy_seed": 7918,
+      "checkpoint_sha256": "0fc2428b559ee9f9d93bae5a8eef23f3823f4ba931fe4f4e3f6a237548f464e9"
+    },
+    "<T2 checkpoint index entry 6/9>": {
+      "checkpoint_id": "shock_seed7918",
+      "training_setting": "shock",
+      "policy_seed": 7918,
+      "checkpoint_sha256": "7da489ea771e49be558025ae82420cbb4938b0a68704d484b01f32d385265bfc"
+    },
+    "<T2 checkpoint index entry 7/9>": {
+      "checkpoint_id": "fixed_seed7919",
+      "training_setting": "fixed",
+      "policy_seed": 7919,
+      "checkpoint_sha256": "e096f7584d47c7d5f8cd567e82ed1b57bf1a6ba66ec3de457fe8aff15e54eb30"
+    },
+    "<T2 checkpoint index entry 8/9>": {
+      "checkpoint_id": "episode_random_seed7919",
+      "training_setting": "episode_random",
+      "policy_seed": 7919,
+      "checkpoint_sha256": "aa1a2c8b0bcf9d5d3cad8b3913ddba09126fc839a0615abecdef6b3ada605218"
+    },
+    "<T2 checkpoint index entry 9/9>": {
+      "checkpoint_id": "shock_seed7919",
+      "training_setting": "shock",
+      "policy_seed": 7919,
+      "checkpoint_sha256": "730286340293054831d710bb5888595eef9882ee483beea065ebd3b40a45ff19"
+    }
+  },
+  "git": {
+    "commit": "dfd23f7e657924f08253265f617f8bb77ce5c023",
+    "dirty_tracked_sources": false
+  },
+  "sources": {
+    "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+    "scripts/t3/analysis.py": "ae4920441f5aa3064b779275d6783b3a1c1f3c9330cc6eca65b26e6ad21e7202",
+    "scripts/t3/common.py": "d4dbf5e754aac9ac562c0ae438be05783fc7a0fdae68373782462716b8c66909",
+    "scripts/t3/data.py": "c871c1a4db49b3d22db60157f846e0f9970b25e7d5f32ca400f8f6eb354bd47e",
+    "scripts/t3/freeze.py": "d6285cce3bc9b6afa57f04646c9758f037fe03d70c0aa1dab2049dac02aba368",
+    "scripts/t3/matrix_run.py": "a47a2f6a38b15b8eabbc043f0dd553a2c623638e9de539ef61e3f64095974825",
+    "scripts/t3/policy.py": "86d3fb972cd4f15b2987a12d8256087616149a885dfbf626d1f44fc61d59e4ab",
+    "scripts/t3/runtime.py": "f86da9c5a7d2647e87b71c702afdaf3261c4ff947202573618f169adfebaca71",
+    "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+    "scripts/t3/scoring.py": "b8cfb548d7767d1654db7afd157b8fa5d03ba874825063703b0785245f21bde7",
+    "scripts/t3_run.py": "702db42cfe3d0f625644dee257a4e1dc1fde53117dc19686a5bd867c47e5e067",
+    "scripts/r1_feasibility.py": "eadd1d1ca89ef7a430df70b702b2738ba9634a7cb4c77f3808969a51b6b759c3"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "local_dir": true,
+    "file_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python": "3.13.2",
+  "started": "2026-12-01T20:53:24"
+}

@@ -1,0 +1,6 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 39.66it/s]
+12 jobs in this run, 0 already complete
+{"case_id": "syn-v1-52000", "method_id": "full_cache", "schedule_id": null, "checkpoint_id": null, "status": "ok", "prediction_raw": " 6651", "done": 1, "of": 12, "ms": 3435}
+{"case_id": "syn-v1-52000", "method_id": "rl", "schedule_id": "fixed_256", "checkpoint_id": "fixed_seed7917", "status": "ok", "prediction_raw": " 6651", "done": 5, "of": 12, "ms": 803}
+{"case_id": "syn-v1-52000", "method_id": "rl", "schedule_id": "fixed_256", "checkpoint_id": "episode_random_seed7918", "status": "ok", "prediction_raw": " 6651", "done": 9, "of": 12, "ms": 803}

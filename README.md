@@ -37,7 +37,8 @@ T3 builds the task splits, scorers, baselines and evaluation. The [T3 M2 report]
 - the synthetic and SQuAD v1.1 splits;
 - validation results for sink-plus-recent, K-norm and random eviction on five capacity schedules;
 - integrity and cross-runtime checks;
-- the frozen final split and the job matrix for T1.
+- the frozen final split and the job matrix for T1;
+- how to run the final matrix: `t3_run.py materialize-final`, then `t3_run.py run-matrix` with T2's checkpoint index, then `score` and `check --matrix`. See [Running the final matrix](docs/T3_M2_REPORT.md#running-the-final-matrix-for-t1).
 
 The code lives in `scripts/t3/`, with `scripts/t3_run.py` as the command line. Run the tests with `python -m pytest -q tests`.
 
