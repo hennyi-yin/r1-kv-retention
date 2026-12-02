@@ -24,7 +24,7 @@ def test_embedded_source_is_exact_and_rejects_corruption(tmp_path):
         "os":SimpleNamespace(environ={})}
     exec(bootstrap,namespace)
     for name,text in namespace["sources"].items():
-        assert (target/name).read_text()==(root/name).read_text()==text
+        assert (target/name).read_text(encoding="utf-8")==(root/name).read_text(encoding="utf-8")==text
     corrupt=bootstrap.replace(namespace["PAYLOAD"],base64.b64encode(zlib.compress(b'{}')).decode())
     with pytest.raises(AssertionError):exec(corrupt,namespace)
     assert "files.download(" not in "\n".join(code)

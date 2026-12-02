@@ -6,6 +6,16 @@ import string
 from .contract import PROMPT, SCORER, SPLIT_START
 from t2.protocol import MODEL_REVISION, digest
 
+QA_SCORER = "t3-squad-normalized-em-v1"
+
+
+def scorer_version(task_id):
+    if task_id == "synthetic_code":
+        return SCORER
+    if task_id == "squad_qa":
+        return QA_SCORER
+    raise ValueError("Unsupported task scorer")
+
 
 def score(prediction, aliases, task_id="synthetic_code"):
     if not aliases or not all(isinstance(a, str) for a in aliases):

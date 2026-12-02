@@ -14,7 +14,7 @@ def build():
     paths=sorted((ROOT/"scripts/t2").glob("*.py"))+sorted((ROOT/"scripts/t2v2").glob("*.py"))
     paths += [ROOT/"scripts/r1_common.py",ROOT/"scripts/r1_feasibility.py",ROOT/"scripts/t2v2_run.py",ROOT/"scripts/t2_t3_export.py",
               ROOT/"docs/T3_M1_PROTOCOL.md",ROOT/"docs/T2_T3_COMPATIBILITY.md"]
-    sources={str(p.relative_to(ROOT)):p.read_text() for p in paths}
+    sources={p.relative_to(ROOT).as_posix():p.read_text(encoding="utf-8") for p in paths}
     payload=base64.b64encode(zlib.compress(json.dumps(sources).encode(),9)).decode()
     source_digest=hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest()
     cells=[]
@@ -49,7 +49,7 @@ for name,text in sources.items():
     destination=(REPO/name).resolve()
     assert destination.is_relative_to(REPO.resolve())
     destination.parent.mkdir(parents=True,exist_ok=True)
-    destination.write_text(text)
+    destination.write_text(text, encoding="utf-8")
 os.environ['HF_HOME']='/content/t2v2_huggingface'
 print('Source:',REPO)
 """)
