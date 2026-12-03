@@ -64,10 +64,12 @@ def test_deterministic_ids_and_split_isolation(tok):
               for split in ("train", "validation") for i in range(12)}
     assert len(hashes) == 24
     # Test the closed-final guard without materializing any final examples.
-    final, lfinal = {**a,"split":"final"}, {**la,"split":"final"}
-    with pytest.raises(ValueError):
+    final, lfinal = {**a, "split": "final"}, {**la, "split": "final"}
+    with pytest.raises(ValueError, match="closed"):
         validate_pair(final, lfinal)  # closed to training unless allow_final
-    validate_pair(final, lfinal, allow_final=True)
+    with pytest.raises(ValueError, match="seed and split"):
+        validate_pair(final, lfinal, allow_final=True)  # a relabeled validation pair is not a final pair
+    validate_pair(a, la, allow_final=True, tok=tok)
 
 
 def test_strata_cycle_and_alt_wording(tok):
@@ -91,3 +93,43 @@ def test_uniform_control_proxy_spans_cover_all_32_records(tok):
     assert label['evidence_token_span'] in label['askable_spans']
     assert proxy_reward(label,range(1024))==1
     assert all(len(tok.decode(case['prefix_ids'][s:e]))==4 for s,e in label['askable_spans'])
+
+
+def _broken(pair, edit):
+    import copy
+    case, label = copy.deepcopy(pair)
+    edit(case, label)
+    with pytest.raises(ValueError):
+        validate_pair(case, label)
+
+
+def test_validator_rejects_wrong_gold_empty_query_and_non_greedy_decoding(tok):
+    pair = synthetic_priority(tok, "train", 11)
+    validate_pair(*pair, tok=tok)
+    case, label = pair
+    other = next(sp for sp in label["askable_spans"] if sp != label["evidence_token_span"])
+    wrong_gold = next(c for c in ("0000", "1111") if c != label["gold_aliases"][0])
+    _broken(pair, lambda c, l: l.update(gold_aliases=[wrong_gold]))
+    _broken(pair, lambda c, l: l.update(gold_aliases=[]))
+    _broken(pair, lambda c, l: l.update(evidence_token_span=other))  # gold no longer at the evidence span
+    _broken(pair, lambda c, l: l.update(evidence_token_span=other, evidence_block=other[0] // BLOCK,
+                                        gold_aliases=[tok.decode(c["prefix_ids"][other[0]:other[1]])]))  # query asks another record
+    _broken(pair, lambda c, l: l.update(asked_record="999" if l["asked_record"] != "999" else "998"))
+    _broken(pair, lambda c, l: c.update(query_ids=[]))
+    _broken(pair, lambda c, l: c["decode"].update(strategy="sample"))
+    _broken(pair, lambda c, l: c["decode"].update(max_new_tokens=64))
+    _broken(pair, lambda c, l: c["decode"].update(stop_token_ids=[]))
+    _broken(pair, lambda c, l: c.update(gold_aliases=l["gold_aliases"]))  # label leaked into runner input
+    _broken(pair, lambda c, l: l["askable_spans"].pop())
+    _broken(pair, lambda c, l: l.update(block_kinds=l["block_kinds"][::-1]))
+    _broken(pair, lambda c, l: c.update(case_id="synp-v3-52000"))  # train seed range, validation id
+
+
+def test_stratum_weights_are_the_question_distribution(tok):
+    for i in range(6):
+        _, label = synthetic_priority(tok, "train", i)
+        assert abs(sum(label["askable_weights"]) - 1) < 1e-12
+        kept = range(*label["evidence_token_span"])
+        weight = label["askable_weights"][label["askable_spans"].index(label["evidence_token_span"])]
+        assert askable_retained(label, kept, weighted=True) == weight
+        assert askable_retained(label, kept) == 1 / N_ACTIVE

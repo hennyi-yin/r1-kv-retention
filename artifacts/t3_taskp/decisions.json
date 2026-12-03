@@ -1,0 +1,23 @@
+{
+  "decision_id": "t3-taskp-decisions-v1",
+  "recorded_before_final_split_generation": true,
+  "task_id": "synthetic_priority",
+  "prompt_version": "synp-v3-qwen3-nonthinking-code-cue",
+  "markers": "default",
+  "alt_wording_check": "not run on final; the LIVE/CLOSED wording stays a validation-only check unless the team declares it before the freeze",
+  "train_cases": 256,
+  "validation_cases": 24,
+  "final_cases": 96,
+  "schedules": ["fixed_256", "fixed_448", "fixed_512", "early_drop", "late_drop"],
+  "constrained_methods": ["sink_recent", "k_norm", "random", "position_only", "oracle", "untrained", "rl"],
+  "reference_methods": ["full_cache"],
+  "checkpoint_slots": {
+    "untrained": {"main": 3},
+    "rl": {"main": 9, "ablation": 3, "control": 3}
+  },
+  "decode": {"strategy": "greedy", "enable_thinking": false, "max_new_tokens": 12, "stop_token_ids": "t3.data.STOP_TOKEN_IDS"},
+  "scorer": "strict four-digit exact match (t2v3.tasks.score, same as Task U)",
+  "precision": "bf16",
+  "full_cache_gate": 0.9,
+  "proxy_reward": "decided by the T2 owner from artifacts/t3_taskp/evidence/calibration.json (equal-weight vs stratum-weighted)"
+}

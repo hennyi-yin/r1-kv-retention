@@ -3,7 +3,11 @@ import re
 from t2v2.tasks import synthetic, score
 from t3.common import context_hash
 from t3.data import decode_settings
-from .tasks import synthetic_priority, validate_pair as validate_priority
+from .tasks import DIGIT_IDS, MAX_NEW_TOKENS, synthetic_priority, validate_pair as validate_priority
+
+# CPU unit-test cases use fake token ids; they get only the structural checks below and can never pass as
+# Qwen data (every real case carries a Task P/Task U prompt version and is fully validated).
+CPU_FIXTURE_VERSION="CPU_fixture_NOT_QWEN"
 
 
 def uniform(tok,split,index):
@@ -37,8 +41,20 @@ def validate_reward_pair(case,label):
         raise ValueError("Labels must never be part of runner inputs")
     if case["split"] not in ["train","validation"]:raise ValueError("Final is closed to v3 training/tuning")
     if label["context_hash"]!=context_hash(case["prefix_ids"]):raise ValueError("Context hash mismatch")
-    if case["task_id"]=="synthetic_priority":validate_priority(case,label)
+    fixture=case.get("prompt_version")==CPU_FIXTURE_VERSION
+    decode=case.get("decode",{})
+    if decode.get("strategy")!="greedy" or decode.get("max_new_tokens")!=MAX_NEW_TOKENS or not decode.get("stop_token_ids"):
+        raise ValueError("Decoding must be greedy with 12 new tokens and stop tokens")
+    query=case.get("query_ids")
+    if not isinstance(query,list) or not query or any(type(i) is not int or i<0 for i in query):
+        raise ValueError("Nonempty integer query required")
+    if fixture:pass
+    elif case["task_id"]=="synthetic_priority":validate_priority(case,label)
     else:
+        if decode!=decode_settings(MAX_NEW_TOKENS):raise ValueError("Task U decoding differs from the shared settings")
+        gold=label.get("gold_aliases") or [""];a,b=label["evidence_token_span"]
+        if len(gold)!=1 or "".join(str(DIGIT_IDS.index(i)) for i in case["prefix_ids"][a:b] if i in DIGIT_IDS)!=gold[0] or b-a!=4:
+            raise ValueError("Task U gold code is not the four digits at the evidence span")
         from t2v2.tasks import validate_pair
         validate_pair(case,{**label,"context_hash":label["context_hash"].removeprefix("sha256:")})
     spans=label.get("askable_spans")

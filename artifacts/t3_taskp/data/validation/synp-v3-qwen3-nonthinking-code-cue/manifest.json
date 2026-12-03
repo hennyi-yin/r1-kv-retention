@@ -1,0 +1,84 @@
+{
+  "manifest_id": "validation-synp-v3-qwen3-nonthinking-code-cue",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "cases": 24,
+  "prompt_versions": [
+    "synp-v3-qwen3-nonthinking-code-cue"
+  ],
+  "case_ids": [
+    "synp-v3-52000",
+    "synp-v3-52001",
+    "synp-v3-52002",
+    "synp-v3-52003",
+    "synp-v3-52004",
+    "synp-v3-52005",
+    "synp-v3-52006",
+    "synp-v3-52007",
+    "synp-v3-52008",
+    "synp-v3-52009",
+    "synp-v3-52010",
+    "synp-v3-52011",
+    "synp-v3-52012",
+    "synp-v3-52013",
+    "synp-v3-52014",
+    "synp-v3-52015",
+    "synp-v3-52016",
+    "synp-v3-52017",
+    "synp-v3-52018",
+    "synp-v3-52019",
+    "synp-v3-52020",
+    "synp-v3-52021",
+    "synp-v3-52022",
+    "synp-v3-52023"
+  ],
+  "context_hashes": {
+    "synp-v3-52000": "sha256:e7a96ce5353acafcbebdc0c9da1ed63d688e3da1bd85c821df4012c6a6a4f65d",
+    "synp-v3-52001": "sha256:f6d71382fc5e208831271c10da10f60bdedc40a4f9df1631445d91f92860b878",
+    "synp-v3-52002": "sha256:5dd1fc3a65d1ebaae9257638b663e490751cf177abf023be1aa244f65120ef14",
+    "synp-v3-52003": "sha256:90291fdf7e4fe16af7c64b5dd8a955678036c997b87eb4ffe525449b0d33352e",
+    "synp-v3-52004": "sha256:6e205d8fead2457a225d1987212cd031ac2a5059446b566bf900513d4cea960c",
+    "synp-v3-52005": "sha256:4032e1976d299a76c5ebd8c106fa4cbfe8a3a288569a7dc568a53b45b90f9b12",
+    "synp-v3-52006": "sha256:24911fd40fa1d4542852e0832affb1638b3ca6c47eaaf1b65ce3844dd5e13e8e",
+    "synp-v3-52007": "sha256:a87402f387f81b097342519646269c3b0692b3cee8b1a0c91075de62d2006e16",
+    "synp-v3-52008": "sha256:8db38ba589b71aa59d2d999c9836a4310bdcddc7969f9ca5a17c45dffca07ef2",
+    "synp-v3-52009": "sha256:155a00306baf91c25562204f04ae05ca6f6bf208fc95cf946a2ba87bf5806d42",
+    "synp-v3-52010": "sha256:b070c23b9fd6ef8bfacd869dab52d3670283270456f4aba613011b8aece61146",
+    "synp-v3-52011": "sha256:95942ff11179eef4f7a68111709d32ab134b2ba56a1749af85b64ac0ad46e9b0",
+    "synp-v3-52012": "sha256:d03fd82ac36d7212109156bd787725598f6e524589a37dff147db93167fde225",
+    "synp-v3-52013": "sha256:c8c1508772acb60a91debfe10ff8ffc69d8b5145dbb33d022e265af52f09da9a",
+    "synp-v3-52014": "sha256:a53794874a3b1d59f36bf9d123bfbf4324f05d5891d065ec73f2daf31b630c7e",
+    "synp-v3-52015": "sha256:d9ef553b55fd785c5e1cd049ea2de836a7c775e906da9458413435b6756745cf",
+    "synp-v3-52016": "sha256:194cd5a4aa81ed999a8738c5382ef280a8f381fc3c61b5d17e010805b4c2a1ff",
+    "synp-v3-52017": "sha256:ea09db07cdfec4773679be77a47d05b045fdcb097ce7e1e0c7374e0b3aca80f4",
+    "synp-v3-52018": "sha256:d39c423347fc0581713d9e5b3ce068c0d82077c8efa4ddf03a86f10e52dca7cb",
+    "synp-v3-52019": "sha256:2686b3355d4bc78e7ac8ef7fad00d6084a2d87946e14e3f268253e651b78530a",
+    "synp-v3-52020": "sha256:586d6518b5596046ed667f37977609ce8277bd9e9c6578269b96725048410cc4",
+    "synp-v3-52021": "sha256:eb714d29ac1b728ca9c4c8f809133576c059840885e7fe4e0cfa004f767a7e59",
+    "synp-v3-52022": "sha256:9b781209387870d894e486e92b181e86c0e77380b62e99acb6db3fd0e22014a8",
+    "synp-v3-52023": "sha256:21a14b309c913cdab144c075ad5c904f7f8f7729c0e635101ec6e3ce3691566e"
+  },
+  "inputs_hash": "sha256:eaf91cfd00fa5eec1528accc363e70ad8bca4fecc43f80581012ca31b5eedb58",
+  "labels_hash": "sha256:e207515051a510ec3a237f9ee62af954f33021c7654b5317a48f6901a6861817",
+  "split": "validation",
+  "strata": {
+    "position_stratum": {
+      "first": 8,
+      "last": 8,
+      "middle": 8
+    },
+    "evidence_in_protected_tail": 1
+  },
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "sources": {
+    "scripts/t2v3/tasks.py": "a4af4d818913a58520db947ade2bf93f5afdaaa63e2714173dae5210ae6e69c9",
+    "scripts/t2v3/task_adapter.py": "9e7769f6a00baf8b1512606323c83d4e4381cf98150708bd8e445d502b291ba6",
+    "scripts/t3_taskp.py": "293998382f5ea878c6bc7a95c038297f28be32720928148277213aadf9b27fa0",
+    "scripts/t3/data.py": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
+    "scripts/t3/common.py": "18b99ce722bf96f12ef07cb833e5913e7df9464ec9db3d249018fd7c1ee650e1"
+  }
+}
