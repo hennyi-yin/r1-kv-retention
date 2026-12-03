@@ -3,6 +3,9 @@
 Subcommands, in the order they are used:
 
   build              Write the train/validation Task P sets and their manifests (artifacts/t3_taskp/data).
+  fit-prior          Fit the position_prior baseline on the train labels (artifacts/t3_taskp/position_prior.json).
+  baselines          Real Qwen run of all non-learned baselines, including position_prior and the privileged
+                     oracle, on the validation cases with the T3 runtime. Validation only.
   calibrate          Real Qwen run on the 24 validation cases: full-cache answerability gate (EM >= 0.90) and
                      calibration of the proxy rewards against generated strict EM. Validation only.
   freeze             After a passing calibration: generate the final split once into data/t3_final (ignored by
@@ -33,12 +36,16 @@ DECISIONS = ART / "decisions.json"
 CALIBRATION = ART / "evidence" / "calibration.json"
 CALIBRATION_SCHEDULES = ["fixed_448", "early_drop", "late_drop"]
 CALIBRATION_METHODS = ["sink_recent", "k_norm", "random"]
+PRIOR = ART / "position_prior.json"
+BASELINES = ART / "evidence" / "baselines_validation.json"
+BASELINE_METHODS = ["sink_recent", "k_norm", "random", "position_prior", "oracle"]
 FULL_CACHE_GATE = 0.90
 
 
 def sources():
     files = [ROOT / "scripts" / "t2v3" / "tasks.py", ROOT / "scripts" / "t2v3" / "task_adapter.py",
-             ROOT / "scripts" / "t3_taskp.py", ROOT / "scripts" / "t3" / "data.py", ROOT / "scripts" / "t3" / "common.py"]
+             ROOT / "scripts" / "t3_taskp.py", ROOT / "scripts" / "t3" / "data.py", ROOT / "scripts" / "t3" / "common.py",
+             ROOT / "scripts" / "t3" / "baselines.py", ROOT / "scripts" / "t3" / "runtime.py", ROOT / "scripts" / "t2" / "eviction.py"]
     return {p.relative_to(ROOT).as_posix(): sha256_file(p) for p in files}
 
 
@@ -88,6 +95,79 @@ def cmd_build(args):
         if any(make_case(tok, "synthetic_priority", split, i)[0] != c for i, c in enumerate(cases)):
             raise SystemExit(f"T2 make_case disagrees with the {split} set")
     print(json.dumps(out, indent=1))
+
+
+def cmd_fit_prior(args):
+    from t3.baselines import fit_position_prior
+    d = load_json(args.decisions)
+    folder = set_dir("train", d["prompt_version"])
+    prior = fit_position_prior(read_jsonl(folder / "labels.jsonl.gz"))
+    prior["train_labels_hash"] = load_json(folder / "manifest.json")["labels_hash"]
+    dump_json(args.output, prior)
+    top = sorted(range(len(prior["scores"])), key=lambda b: -prior["scores"][b])[:8]
+    print(json.dumps({"train_cases": prior["train_cases"], "scores_hash": prior["scores_hash"],
+                      "highest_blocks": top, "zero_blocks": [b for b, x in enumerate(prior["scores"]) if x == 0]}))
+
+
+def cmd_baselines(args):
+    import torch
+    from t3.baselines import block_scores
+    from t3.common import load_model
+    from t3.runtime import run_episode
+    from t3.schedules import TEST_SCHEDULES
+    d = load_json(args.decisions)
+    prior = load_json(args.prior)
+    pv = d["prompt_version"]
+    if prior["train_labels_hash"] != load_json(set_dir("train", pv) / "manifest.json")["labels_hash"]:
+        raise SystemExit("Position prior was fitted on different train labels")
+    cases = read_jsonl(set_dir("validation", pv) / "inputs.jsonl.gz")
+    labels = {l["case_id"]: l for l in read_jsonl(set_dir("validation", pv) / "labels.jsonl.gz")}
+    tok = load_tokenizer()
+    model = load_model(precision="bf16")
+    rows = []
+    jobs = [("full_cache", None)] + [(m, s) for s in TEST_SCHEDULES for m in BASELINE_METHODS]
+    for case in cases:
+        label = labels[case["case_id"]]
+        tasks.validate_pair(case, label, tok=tok)
+        for method, schedule in jobs:
+            with torch.no_grad():
+                row = run_episode(model, tok, case, schedule, method, block_scores=block_scores(method, label, prior))
+            kept = set(row["prefix_kept_positions"])
+            s, e = label["evidence_token_span"]
+            rows.append({"case_id": case["case_id"], "method": method, "schedule": schedule,
+                         "position_stratum": label["position_stratum"], "prediction": row["prediction_raw"],
+                         "em": tasks.score(row["prediction_raw"], label["gold_aliases"]),
+                         "evidence_kept": all(p in kept for p in range(s, e)),
+                         "active_codes_kept": tasks.askable_retained(label, kept),
+                         "resident_tokens_at_query": row["resident_tokens_at_query"],
+                         "nominal_prefix_budget": row["nominal_prefix_budget"],
+                         "block_scores_hash": row["block_scores_hash"],
+                         "privileged_labels_used": row["privileged_labels_used"]})
+            print(json.dumps(rows[-1]), flush=True)
+    cells = defaultdict(list)
+    for r in rows:
+        cells[(r["method"], r["schedule"])].append(r)
+    table = {f"{m}|{s}": {"em": sum(r["em"] for r in v) / len(v),
+                          "evidence_kept": sum(r["evidence_kept"] for r in v) / len(v),
+                          "active_codes_kept": sum(r["active_codes_kept"] for r in v) / len(v),
+                          "nominal_prefix_budget": sorted({r["nominal_prefix_budget"] for r in v})}
+             for (m, s), v in sorted(cells.items(), key=lambda kv: (kv[0][0], kv[0][1] or ""))}
+    by_method = {m: sum(r["em"] for r in rows if r["method"] == m) / sum(r["method"] == m for r in rows)
+                 for m in ["full_cache"] + BASELINE_METHODS}
+    budgets = defaultdict(set)
+    for r in rows:
+        if r["schedule"]:
+            budgets[r["schedule"]].add(r["nominal_prefix_budget"])
+    record = {"schema": "t3-taskp-baselines-v1", "split": "validation", "prompt_version": pv, "cases": len(cases),
+              "runtime": "t3.runtime.run_episode, question in one forward pass", "precision": "bf16",
+              "device": torch.cuda.get_device_name(), "model_revision": MODEL_REVISION,
+              "position_prior": {k: prior[k] for k in ("version", "scores_hash", "train_cases", "train_labels_hash")},
+              "note": "Validation only. oracle reads the case's labels and is a privileged reference, not a constrained baseline.",
+              "summary": {"em_by_method": by_method, "equal_budget_per_schedule": all(len(b) == 1 for b in budgets.values()),
+                          "em_by_method_schedule": table},
+              "git": git_state(), "sources": sources(), "rows": rows}
+    dump_json(args.output, record)
+    print(json.dumps(record["summary"]["em_by_method"], indent=1), json.dumps(record["summary"]["equal_budget_per_schedule"]))
 
 
 # ---------------------------------------------------------------- calibration (validation only)
@@ -199,6 +279,11 @@ def cmd_freeze(args):
         raise SystemExit("A passing BF16 calibration for the declared prompt version is required before the freeze")
     if cal["sources"]["scripts/t2v3/tasks.py"] != sources()["scripts/t2v3/tasks.py"]:
         raise SystemExit("The generator changed after calibration; recalibrate first")
+    prior = load_json(ROOT / d["position_prior_file"])
+    from t3.baselines import block_scores
+    block_scores("position_prior", None, prior)  # checks version and hash
+    if prior["train_labels_hash"] != load_json(set_dir("train", d["prompt_version"]) / "manifest.json")["labels_hash"]:
+        raise SystemExit("The position prior must be fitted on the committed train labels")
     git = git_state()
     if git.get("dirty_tracked_sources") and not args.allow_dirty:
         raise SystemExit("Commit the sources before freezing")
@@ -212,6 +297,7 @@ def cmd_freeze(args):
     record = {"freeze_id": "t3-taskp-freeze-v1", "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "decisions": d,
               "model_revision": MODEL_REVISION, "tokenizer": tokenizer_identity(tok),
               "calibration_sha256": sha256_file(args.calibration),
+              "position_prior": {k: prior[k] for k in ("version", "scores_hash", "train_labels_hash")},
               "final_manifest": {k: man[k] for k in ("manifest_id", "inputs_hash", "labels_hash", "cases")},
               "final_strata": strata(labels), "isolation": isolation, "git": git, "sources": sources(),
               "final_results_viewed": False}
@@ -271,6 +357,9 @@ def cmd_matrix(args):
                      "Checkpoint slots map, in index order, to the passing T2 v3 handoff index of the named stage "
                      "(main: 9 Task P runs; ablation: 3 no-content-feature runs; control: 3 Task U runs). Untrained "
                      "slots are the initial policies of the three main policy seeds.",
+                     "position_prior and oracle run with t3.runtime block_scores from t3.baselines: position_prior uses the "
+                     "frozen prior (hash in the freeze record), oracle the case's own labels (privileged; reported apart from "
+                     "the constrained-baseline ranking).",
                      "Random jobs carry random_case_seed (t3.runtime.case_random_seed); the block sampler uses exactly that value.",
                      "Score with the strict four-digit scorer (t2v3.tasks.score). Labels stay in data/t3_final and are "
                      "joined only after every job has run."],
@@ -285,6 +374,13 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--decisions", default=str(DECISIONS))
+    fp = sub.add_parser("fit-prior")
+    fp.add_argument("--decisions", default=str(DECISIONS))
+    fp.add_argument("--output", default=str(PRIOR))
+    bl = sub.add_parser("baselines")
+    bl.add_argument("--decisions", default=str(DECISIONS))
+    bl.add_argument("--prior", default=str(PRIOR))
+    bl.add_argument("--output", default=str(BASELINES))
     c = sub.add_parser("calibrate")
     c.add_argument("--decisions", default=str(DECISIONS))
     c.add_argument("--output", default=str(CALIBRATION))
@@ -301,7 +397,7 @@ def main():
     x.add_argument("--freeze", default=str(ART / "freeze.json"))
     x.add_argument("--output", default=str(ART / "taskp_job_matrix.json"))
     args = ap.parse_args()
-    {"build": cmd_build, "calibrate": cmd_calibrate, "freeze": cmd_freeze,
+    {"build": cmd_build, "fit-prior": cmd_fit_prior, "baselines": cmd_baselines, "calibrate": cmd_calibrate, "freeze": cmd_freeze,
      "materialize-final": cmd_materialize, "matrix": cmd_matrix}[args.cmd](args)
 
 
