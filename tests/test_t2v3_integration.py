@@ -138,11 +138,11 @@ def test_validation_generates_answers_not_proxy_and_final_labels_stay_closed():
     p=training.new_policy(matrix('cpu')[0],'cpu')
     assert training.evaluate(backend,p,matrix('cpu')[0],[(c,l)])==0
     assert len(seen)==2
-    validate_reward_pair(c,l)
+    validate_reward_pair(c,l,allow_fixture=True)
     with pytest.raises(ValueError,match='Final'):
-        validate_reward_pair({**c,'split':'final'},{**l,'split':'final'})
+        validate_reward_pair({**c,'split':'final'},{**l,'split':'final'},allow_fixture=True)
     bad=copy.deepcopy(l);bad['askable_spans'][0]=[0,4]
-    with pytest.raises(ValueError,match='ACTIVE'):validate_reward_pair(c,bad)
+    with pytest.raises(ValueError,match='ACTIVE'):validate_reward_pair(c,bad,allow_fixture=True)
 
 
 def test_missing_main_index_and_fixture_cannot_be_a_real_pilot(tmp_path,fixture_bank):
@@ -206,7 +206,8 @@ def test_freeze_requires_passing_real_pilots_and_exact_source_and_job(tmp_path):
     assert not (tmp_path/'freeze.json').exists()
     # Fixture metadata to exercise freeze verification; not a real freeze or GPU pass.
     c=matrix('main')[0];write(tmp_path/'gate.json',{'CPU_TEST_ONLY':True})
-    frozen={'schema_version':VERSION,'status':'frozen_after_validation_pilots','final_split_open':False,
+    from t2v3.storage import TRAINER_VERSION
+    frozen={'schema_version':VERSION,'trainer_version':TRAINER_VERSION,'status':'frozen_after_validation_pilots','final_split_open':False,
         'source':source_identity(),'gate_sha256':file_hash(tmp_path/'gate.json'),
         'jobs':[{'run_id':c['run_id'],'config_sha256':digest(c)}]}
     write(tmp_path/'fixture_freeze.json',frozen)

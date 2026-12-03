@@ -30,7 +30,7 @@ def fixture_forward(model,ids,cache,old_positions,new_positions):
 
 class CPUFixture(Backend):
     def __init__(self,tokenizer):
-        super().__init__(FixtureModel(),tokenizer,{"backend":"CPU_TENSOR_FIXTURE_NOT_LLM",
+        super().__init__(FixtureModel().eval(),tokenizer,{"backend":"CPU_TENSOR_FIXTURE_NOT_LLM",
                          "precision":"fp32","mock_NOT_LLM":True},fixture_forward)
 
     def run(self,*args,**kwargs):

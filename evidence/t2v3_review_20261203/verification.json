@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "trainer_version": "group-loo-prefix-v3.1",
+  "scope": "CPU_tensor_fixture_NOT_QWEN",
+  "tests": {
+    "passed": 152,
+    "skipped": 1,
+    "deselected": 2,
+    "skip_reason": "Raw SQuAD JSON not downloaded",
+    "deselected_reason": "Keep inherited final generators closed"
+  },
+  "CPU_primary_rollouts": 32,
+  "CPU_reference_rollouts": 32,
+  "unique_training_contexts": 8,
+  "resume_vs_whole_policy_weights_identical": true,
+  "optimizer_steps_primary_run": 4,
+  "committed_journal_updates": 4,
+  "CPU_diagnostic_rows": 22,
+  "diagnosis_recomputed_and_verified": true,
+  "pilot_decision": "pending",
+  "source_matches_current": true,
+  "T3_saved_GPU_predictions_rescored_without_new_inference": 240,
+  "new_GPU_training_runs": 0,
+  "main_completed": 0,
+  "final_split_open": false,
+  "research_claim_approved": false,
+  "binary_checkpoint_scope": "Local ignored results only; hashes in original manifest/journal retained",
+  "source_sha256": "5914c5e0544d10c63b8850530e70f27535a7e0877cd1e1735e78731f1dc86182"
+}

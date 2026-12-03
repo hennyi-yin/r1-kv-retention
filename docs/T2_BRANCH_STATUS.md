@@ -1,5 +1,10 @@
 # T2 branch · 2026-12-01
 
+**Dec 3 update:** [current trainer review](T2_TRAINER_REVIEW_20261203.md) supersedes the development
+training/recovery procedure below. T3 Task P strict validation and published data are now integrated.
+The author’s objective and hyperparameters stay fixed; group-wise backward, durable update journals,
+run/diagnostic audits and explicit CPU scope are verified. Real v3.1 pilots/main remain 0/2 and 0/9.
+
 **Dec 2 update:** [v3 implementation and CPU acceptance](T2_V3_IMPLEMENTATION_20261202.md),
 [experiment/claim criteria](T2_V3_ACCEPTANCE.md), [commands](T2_V3_RUNBOOK.md).
 The canonical code described below is now an ancestor of main. The new work extends it with content-aware
