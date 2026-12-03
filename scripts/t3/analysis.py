@@ -85,7 +85,7 @@ def _audit_rows(rows, ok, errors, expected, missing, unexpected, duplicates, fai
             failures["post_prefix_policy_or_eviction"] += 1
         if r["resident_tokens_at_query"] != trace[-1]["resident_tokens_after_append"]:
             failures["query_occupancy_mismatch"] += 1
-        if r["generated_tokens"] > (12 if r["task_id"] == "synthetic_code" else 32):
+        if r["generated_tokens"] > (12 if r["task_id"] in ["synthetic_code", "synthetic_priority"] else 32):
             failures["decode_limit"] += 1
         if r["generated_tokens_written_to_kv"] > r["generated_tokens"]:
             failures["written_tokens"] += 1
@@ -326,7 +326,7 @@ def analyze(args):
     strata = defaultdict(list)
     for r in main:
         if is_constrained(r["method_id"]) or r["method_id"] == "full_cache":
-            key = r["position_stratum"] if r["task_id"] == "synthetic_code" else r.get("passage_placement")
+            key = r["position_stratum"] if r["task_id"] in ["synthetic_code", "synthetic_priority"] else r.get("passage_placement")
             strata[(r["task_id"], r["method_id"], r.get("schedule_id"), key)].append(r["exact_match"])
     summary["by_position"] = {f"{t}|{m}|{s}|{k}": {"n": len(v), "exact_match": mean(v)}
                               for (t, m, s, k), v in sorted(strata.items(), key=str)}
@@ -349,7 +349,7 @@ def analyze(args):
     summary["qa_by_closed_book"] = qa_cb
 
     # scorer comparison (synthetic strict vs pilot rule)
-    syn = [r for r in raw if r["task_id"] == "synthetic_code"]
+    syn = [r for r in raw if r["task_id"] in ["synthetic_code", "synthetic_priority"]]
     comp = defaultdict(Counter)
     for r in syn:
         comp[r["prompt_version"]][(r["exact_match"], r["pilot_rule_match"])] += 1
@@ -365,7 +365,7 @@ def analyze(args):
         if r["method_id"] in ("k_norm", "k_norm_min_diag", "random", "sink_recent"):
             for e in r["eviction_events"]:
                 for s in e["steps"]:
-                    if s["candidate_count"] > 1:
+                    if s["candidate_count"] > 1 and all(s.get(k) is not None for k in ["k_score_range", "k_score_std", "k_score"]):
                         spread[(r["task_id"], r["method_id"])].append((s["k_score_range"], s["k_score_std"], s["k_score"]))
     summary["k_norm_spread"] = {
         f"{t}|{m}": {"steps": len(v), "median_range": statistics.median(x[0] for x in v),
@@ -406,7 +406,7 @@ def describe(v):
     d = {"n": len(v), "exact_match": mean([r["exact_match"] for r in v]),
          "format_ok": mean([float(r["format_ok"]) for r in v]),
          "stop_token_rate": mean([r.get("_stop_rate", float(r["stop_reason"] == "stop_token")) for r in v])}
-    if v and v[0]["task_id"] == "synthetic_code":
+    if v and v[0]["task_id"] in ["synthetic_code", "synthetic_priority"]:
         d["pilot_rule_match"] = mean([r["pilot_rule_match"] for r in v])
     else:
         d["token_f1"] = mean([r.get("token_f1", 0) for r in v])

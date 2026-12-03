@@ -32,6 +32,14 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 ### T2 · RL training and ablation
 
+**Dec 2 v3 delivery:** [implementation/CPU report](T2_V3_IMPLEMENTATION_20261202.md),
+[predeclared acceptance and research criteria](T2_V3_ACCEPTANCE.md), [runbook](T2_V3_RUNBOOK.md).
+Extends the author's canonical prefix-v2 with content features, a new policy, vectorized deletion,
+and grouped leave-one-out proxy-reward training. 120 CPU tests pass; the candidate matrix is
+9 Task P main + 3 content ablations + 3 Task U controls, with two short GPU pilots before freezing.
+v3 GPU pilots remain 0/2, main runs 0/9, content ablations 0/3. These are implementation deliverables,
+not completion of T2.4/T2.5 or shared M3; prior v2 GPU gates/costs do not certify the new runtime.
+
 T2 working materials: [experimental protocol](T2_EXPERIMENT_DESIGN.md),
 [M1/M2 execution plan](T2_M1_M2_PLAN.md), and [actual execution report](T2_EXECUTION_REPORT.md).
 The December 1 [T2/T3 compatibility contract](T2_T3_COMPATIBILITY.md) adopts the T3
