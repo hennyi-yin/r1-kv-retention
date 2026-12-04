@@ -83,5 +83,5 @@ def group_stream(config):
 def source_identity():
     root=Path(__file__).resolve().parents[2]
     files=[p for folder in ["t2","t2v2","t2v3","t1","t3"] for p in sorted((root/"scripts"/folder).glob("*.py"))]
-    files += [root/"scripts"/name for name in ["r1_common.py","r1_feasibility.py","t2v3_run.py","t1_native.py","t3_run.py"]]
+    files += [root/"scripts"/name for name in ["r1_common.py","r1_feasibility.py","t2v3_run.py","t1_native.py","t3_run.py","t3_taskp.py"]]
     return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.exists()}

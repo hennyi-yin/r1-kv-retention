@@ -8,13 +8,14 @@ import sys
 from t2.protocol import digest
 from t2v2.training import write
 from t2v3.contract import VERSION,matrix,source_identity
+from t2v3.storage import TRAINER_VERSION
 
 
 def prepare(output,precision):
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     jobs=[c for stage in ["pilot","main","ablation","control","cpu"] for c in matrix(stage,precision)]
     for c in jobs:write(output/(c["run_id"]+".json"),c)
-    result={"schema_version":VERSION,"status":"candidate_not_frozen","main_jobs":9,"content_ablation_jobs":3,
+    result={"schema_version":VERSION,"trainer_version":TRAINER_VERSION,"status":"candidate_not_frozen","main_jobs":9,"content_ablation_jobs":3,
         "Task_U_control_jobs":3,"pilot_jobs":2,"main_updates":48,"rollouts_per_update":32,
         "main_rollouts_per_run":1536,"case_groups_per_run":384,"independent_train_context_pool":256,
         "projection_shared_across_policy_seeds":True,"final_split_open":False,"source":source_identity(),
@@ -30,6 +31,7 @@ def real_backend(gate_path,model_dir,precision):
     from t1.runtime import load_model,forward
     from t2v3.runtime import Backend
     from t2.protocol import MODEL_REVISION
+    from t2v3.execution import execution_settings
     gate=json.loads(Path(gate_path).read_text(encoding="utf-8"))
     verified=assets(model_dir)
     provenance=gate.get("provenance",{})
@@ -37,6 +39,8 @@ def real_backend(gate_path,model_dir,precision):
         raise ValueError("Fresh v3 target-precision gate required; old FP32/FP16 evidence is not a BF16 pass")
     if provenance.get("source_hashes")!=sources() or provenance.get("model_assets")!=verified or provenance.get("precision")!=precision:
         raise ValueError("Stale source/model/precision gate")
+    if provenance.get('execution')!=execution_settings('cuda'):
+        raise ValueError('Numerical execution settings differ from the gate')
     if not torch.cuda.is_available():raise RuntimeError("Real v3 training requires the frozen CUDA environment; use cpu-smoke for fixtures")
     for key,value in {"gpu":torch.cuda.get_device_name(),"torch":str(torch.__version__),"transformers":transformers.__version__,"cuda":torch.version.cuda}.items():
         if provenance.get(key)!=value:raise ValueError("Gate environment mismatch: "+key)
@@ -56,8 +60,9 @@ def gate(output,model_dir,precision):
     from t2v3.policy import RetainerV3
     from t2v3.tasks import synthetic_priority
     from t3.runtime import run_episode
+    from t2v3.execution import execution_settings
     out=Path(output);out.mkdir(parents=True,exist_ok=False)
-    provenance={"source_hashes":sources(),"model_assets":assets(model_dir),"precision":precision,
+    provenance={"source_hashes":sources(),"model_assets":assets(model_dir),"precision":precision,"execution":execution_settings('cuda'),
         "torch":str(torch.__version__),"transformers":transformers.__version__,"cuda":torch.version.cuda,
         "gpu":torch.cuda.get_device_name() if torch.cuda.is_available() else None}
     write(out/"gate.json",{"schema_version":VERSION,"pass":False,"provenance":provenance})
@@ -91,6 +96,8 @@ def main():
     sub=parser.add_subparsers(dest="command",required=True)
     p=sub.add_parser("prepare");p.add_argument("--output",required=True);p.add_argument("--precision",choices=["bf16","fp16"],default="bf16")
     s=sub.add_parser("cpu-smoke");s.add_argument("--output",required=True);s.add_argument("--tokenizer-dir",default=os.environ.get("R1_TOKENIZER_DIR"));s.add_argument("--resume",action="store_true")
+    s.add_argument('--max-updates',type=int)
+    v=sub.add_parser('verify-run');v.add_argument('--run',required=True)
     g=sub.add_parser("gate");g.add_argument("--output",required=True);g.add_argument("--model-dir",default=os.environ.get("R1_MODEL_DIR"));g.add_argument("--precision",choices=["bf16","fp16"],default="bf16")
     t=sub.add_parser("train")
     for field in ["config","gate","output"]:t.add_argument("--"+field,required=True)
@@ -115,7 +122,7 @@ def main():
         if not args.tokenizer_dir:raise ValueError("Pass a LOCAL pinned tokenizer snapshot; CPU smoke never downloads model assets")
         torch.set_num_threads(1)
         tok=AutoTokenizer.from_pretrained(args.tokenizer_dir,local_files_only=True)
-        result=train(matrix("cpu")[0],CPUFixture(tok),args.output,resume=args.resume)
+        result=train(matrix("cpu")[0],CPUFixture(tok),args.output,resume=args.resume,max_updates=args.max_updates)
         result={"scope":"CPU plumbing fixture only; no Qwen inference or research EM","result":result,"real_experiments_completed":0}
         write(Path(args.output)/"CPU_SCOPE.json",result)
     elif args.command=="gate":
@@ -141,6 +148,11 @@ def main():
     elif args.command=="audit":
         from t2v3.handoff import audit
         result=audit(args.configs,args.runs,args.stage);write(args.output,result)
+    elif args.command=='verify-run':
+        from t2v3.audit import verify_run
+        verified=verify_run(args.run)
+        result={'trainer_version':TRAINER_VERSION,'artifact_and_semantic_checks_pass':True,
+                'real_model':verified['integrity']['real_model'],'integrity':verified['integrity']}
     else:
         from t2v3.acceptance import assess_pilot
         result=assess_pilot(json.loads(Path(args.metrics).read_text(encoding="utf-8")))

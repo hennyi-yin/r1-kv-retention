@@ -1,0 +1,20 @@
+{
+  "scope": "saved_T3_validation_predictions_only_NO_NEW_GPU_INFERENCE",
+  "rescored_rows": 240,
+  "unique_validation_cases": 24,
+  "constrained_rows": 216,
+  "bootstrap_unit": "case within position stratum; keep all method/schedule rows paired",
+  "bootstrap_resamples": 10000,
+  "valid_resamples": 10000,
+  "rng_seed": 20261124,
+  "proxy_equal_r": 0.21966040394307149,
+  "proxy_weighted_r": 0.2208837337945515,
+  "weighted_minus_equal_r": 0.0012233298514800206,
+  "paired_bootstrap_ci95_weighted_minus_equal_r": [
+    -0.13694692215279994,
+    0.15237545839264616
+  ],
+  "interpretation": "Descriptive comparison conditional on these baselines/schedules. Not a learned-policy result or final-test evidence.",
+  "reward_decision": "Retain predeclared equal-weight surrogate; no reliable evidence to switch.",
+  "final_split_open": false
+}

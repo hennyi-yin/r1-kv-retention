@@ -32,6 +32,12 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 ### T2 · RL training and ablation
 
+**Dec 3 trainer audit:** [current report](T2_TRAINER_REVIEW_20261203.md) integrates T3-taskP `bcdc9b5`
+and adds group-wise backward, T1-style locking/hashed commits, strict data and numerical provenance,
+and prediction-derived paired validation gates. Reward/hyperparameters remain the predeclared equal-weight v1.
+See [updated criteria](T2_V3_ACCEPTANCE.md). CPU engineering completion does not complete T2.4/T2.5;
+real trainer-v3.1 pilot/main completion is 0/2 and 0/9.
+
 **Dec 2 v3 delivery:** [implementation/CPU report](T2_V3_IMPLEMENTATION_20261202.md),
 [predeclared acceptance and research criteria](T2_V3_ACCEPTANCE.md), [runbook](T2_V3_RUNBOOK.md).
 Extends the author's canonical prefix-v2 with content features, a new policy, vectorized deletion,

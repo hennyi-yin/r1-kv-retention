@@ -1,5 +1,12 @@
 # R1 — RL for KV Retention under Time-Varying Memory Budgets
 
+**T2 trainer review (Dec 3):** merged T3's strict Task P/data handoff and retained the author's grouped
+leave-one-out proxy objective. Training now backpropagates one group at a time, steps once per batch,
+verifies a hashed update journal on resume, and recomputes diagnostic gates from saved predictions.
+See the [review and CPU results](docs/T2_TRAINER_REVIEW_20261203.md),
+[current criteria](docs/T2_V3_ACCEPTANCE.md), and [commands](docs/T2_V3_RUNBOOK.md).
+Trainer version `group-loo-prefix-v3.1` requires fresh gates and run directories; GPU pilot/main remain 0/2 and 0/9.
+
 **T2 v3 (Dec 2):** the author's prefix-v2 now has value-content features, a 1,730-parameter policy,
 vectorized block reductions and one physical gather, and grouped leave-one-out REINFORCE with prefix-survival reward.
 See the [implementation and CPU evidence](docs/T2_V3_IMPLEMENTATION_20261202.md),

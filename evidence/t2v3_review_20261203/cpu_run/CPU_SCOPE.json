@@ -1,0 +1,29 @@
+{
+  "scope": "CPU plumbing fixture only; no Qwen inference or research EM",
+  "result": {
+    "trainer_version": "group-loo-prefix-v3.1",
+    "finite_gradients": true,
+    "controller_delta_l2": 0.36755085544623545,
+    "checkpoint_logits_identical": true,
+    "projection_unchanged": true,
+    "backend_weights_unchanged": true,
+    "backend_frozen_no_grads": true,
+    "train_episodes": 32,
+    "case_groups": 8,
+    "unique_train_cases": 8,
+    "training_generated_tokens": 0,
+    "query_policy_calls": 0,
+    "query_evictions": 0,
+    "group_signal_fraction": 1.0,
+    "nominal_token_weighted_capacity": 448.0,
+    "realized_token_weighted_occupancy": 364.0,
+    "initial_validation": 0.0,
+    "best_validation": 0.0,
+    "best_update": 2,
+    "optimizer_steps": 4,
+    "journal_updates_verified": 4,
+    "real_model": false,
+    "pass": true
+  },
+  "real_experiments_completed": 0
+}
