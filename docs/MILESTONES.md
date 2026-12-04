@@ -1,5 +1,7 @@
 # R1 Task Packages and Milestones
 
+**T1 update, Dec 4 (v3.1 BF16):** The fresh target-precision GPU gate passes. Current-version engineering profiles, native-runtime checks, reproduction evidence and the 2-pilot/15-job handoff are documented in [T1 v3.1 handoff](T1_V31_HANDOFF.md) and [systems results](T1_V31_RESULTS.md). The controller in these measurements is explicitly untrained. T1.5 and the final trained-controller cost table remain open until T2 delivers accepted v3.1 checkpoints; no formal training job is completed by this T1 update. The v2 results below remain historical evidence for their stated version only.
+
 **Course deadline: Wednesday, December 16, 2026.** Internal milestones and weekly summaries are due on Tuesdays. Freeze the report and code on **Tuesday, December 8**; December 9–15 is reserved for final checks and submission fixes. The three task packages are open for team members to claim.
 
 ## Research objective

@@ -1,0 +1,52 @@
+........................................................................ [ 45%]
+...F.................................................................s.. [ 91%]
+.............                                                            [100%]
+================================== FAILURES ===================================
+____________ test_embedded_source_is_exact_and_rejects_corruption _____________
+
+tmp_path = WindowsPath('C:/Users/25696/AppData/Local/Temp/pytest-of-25696/pytest-90/test_embedded_source_is_exact_0')
+
+    def test_embedded_source_is_exact_and_rejects_corruption(tmp_path):
+        import ast
+        root=Path(__file__).resolve().parents[1]
+        notebook=nbformat.read(root/"notebooks/T2_T3_PrefixV2.ipynb",as_version=4)
+        nbformat.validate(notebook)
+        code=[c.source for c in notebook.cells if c.cell_type=="code"]
+        for cell in code:ast.parse(cell)
+        bootstrap=code[1]
+        target=tmp_path/"source";target.mkdir()
+        namespace={"json":json,"base64":base64,"zlib":zlib,"hashlib":hashlib,"Path":Path,
+            "tempfile":SimpleNamespace(mkdtemp=lambda **kwargs:str(target)),
+            "os":SimpleNamespace(environ={})}
+        exec(bootstrap,namespace)
+        for name,text in namespace["sources"].items():
+>           assert (target/name).read_text(encoding="utf-8")==(root/name).read_text(encoding="utf-8")==text
+E           assert '"""Vectorize...es, dropped\n' == '"""Vectorize...es, dropped\n'
+E             
+E             Skipping 3556 identical leading characters in diff, use -v to show
+E             - ethod == 'scores':
+E             ?           -- ^
+E             + ethod == 'oldest':
+E             ?            ^^  +
+E             -             # Fixed keep scores indexed by original 16-token block id (T3 oracle / position-prior baselines):...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests\test_t2v2_notebook.py:27: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Source: C:\Users\25696\AppData\Local\Temp\pytest-of-25696\pytest-90\test_embedded_source_is_exact_0\source
+============================== warnings summary ===============================
+tests/test_t2v3_core.py::test_projection_buffer_temperature_and_gradient_isolation
+  C:\Users\25696\Documents\ChatGPT\r1-t1-v31\tests\test_t2v3_core.py:87: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+    policy.constrain_temperature();assert float(policy.temperature)>0 and float(policy.log_tau)==-4
+
+tests/test_t3_data.py::test_synthetic_strata_balanced_and_deterministic
+  C:\Users\25696\Documents\ChatGPT\6885-FinalProject\.venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\25696\.cache\huggingface\hub\models--Qwen--Qwen3-1.7B. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+  To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+    warnings.warn(message)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_t2v2_notebook.py::test_embedded_source_is_exact_and_rejects_corruption
+1 failed, 155 passed, 1 skipped, 2 deselected, 2 warnings in 51.59s
