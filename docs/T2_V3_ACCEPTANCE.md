@@ -134,6 +134,14 @@ main：Task P三训练设置×3seed；投影特征消融：P shock×3seed；对�
 每run48updates×8case×4=1,536轨迹，256个context、384次case-group visit；不是1,536个独立问题。
 三设置名义平均容量448（random的低/高为1:3）；另报实际occupancy，不能混作名义预算。
 
+**评估矩阵完整性：** 按 [运行手册的第6步口径](T2_V3_RUNBOOK.md#评估设置口径表格第6步)，
+每个受限方法/适用policy slot必须覆盖同一批case上的5种轨迹：
+`fixed_256`、`fixed_448`、`fixed_512`、`early_drop`、`late_drop`，与T3 `TEST_SCHEDULES`完全一致。
+这是3个固定容量加2种动态轨迹，不是“4档预算”或5个不同固定容量。
+early/late的低谷长度、极值和名义累计预算须匹配；其平均名义容量均为448，与`fixed_448`相同，
+但实际驻留量须另报。`id_shock`不加入正式测试矩阵；full-cache/closed-book单列，不重复计作受限schedule。
+缺失或重复的case/method/slot/schedule单元不能作为完整矩阵通过验收；early/late不得用于checkpoint选择。
+
 primary预声明为Task P shock在early/late上的case内平均EM。fixed、random、单schedule、换词为secondary。
 
 1. 对validation预选的最强受限基线给出配对差值95%bootstrap CI，下界>0才支持该优越性主张。

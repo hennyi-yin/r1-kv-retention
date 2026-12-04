@@ -70,6 +70,29 @@ python scripts/t2v3_run.py freeze --configs configs/t2/v3_bf16 --runs results/v3
 只用fixed_448/id_shock；基线不复制成额外独立样本。summary绑定episodes SHA和best/initial SHA。
 freeze再独立重算配对摘要；条件不足或内容改动均拒绝放行。CPU评估永远pending。
 
+## 评估设置口径（表格第6步）
+
+第6步统一写为：**在相同测试题上评估全部5种容量轨迹，报告固定容量表现，并比较预算匹配的早降与晚降效果。**
+“4档预算”的表格说明不符合当前协议；也不能把这5种轨迹称为5个不同的固定预算档位。
+正式评估采用 **3个固定容量 + 2种动态轨迹**，以 [T3协议](T3_M1_PROTOCOL.md#baselines-and-capacity-controls)
+和 [`TEST_SCHEDULES`](../scripts/t3/schedules.py) 为准：
+
+| schedule ID | 前缀容量轨迹 | 名义平均容量 |
+|---|---|---:|
+| `fixed_256` | 始终256 | 256 |
+| `fixed_448` | 始终448；动态轨迹的平均名义预算参照 | 448 |
+| `fixed_512` | 始终512 | 512 |
+| `early_drop` | 512→256→512；零基chunk 6–9为低谷 | 448 |
+| `late_drop` | 512→256→512；零基chunk 10–13为低谷 | 448 |
+
+前缀为1024 token、每chunk 64 token；早降/晚降均有4个低谷chunk。
+两者与`fixed_448`的名义累计预算均为458752（输入token数×容量token数）。
+名义预算相同不代表实际驻留量相同；须另报逐chunk occupancy、query前驻留量及峰值KV。
+
+`id_shock`只用于训练/ID验证，不计入上述5种正式测试轨迹；checkpoint仍仅按
+`fixed_448`/`id_shock`的validation选择，early/late不参与选checkpoint或改奖励。
+`full_cache`（以及适用任务的`closed_book`）为单列参考，不计入受限轨迹数量，避免按5种轨迹重复计算参考样本。
+
 ## 正式矩阵与T1/T3
 
 训练freeze绑定15作业；一条命令形式如下，其余由T1队列逐条执行，所有run目录唯一：
