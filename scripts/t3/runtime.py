@@ -24,10 +24,13 @@ from transformers import DynamicCache
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from r1_feasibility import cache_bytes, compact, forward  # noqa: E402
 
-from .common import BLOCK_TOKENS, CHUNK_TOKENS, RECENT_WINDOW, RUNTIME_VERSION, SINK_TOKENS, context_hash  # noqa: E402
+from .common import BLOCK_TOKENS, CHUNK_TOKENS, RECENT_WINDOW, RUNTIME_VERSION, SINK_TOKENS, context_hash, obj_hash  # noqa: E402
 from .schedules import capacities  # noqa: E402
 
-CONSTRAINED = ["sink_recent", "k_norm", "k_norm_min_diag", "random", "rl"]
+CONSTRAINED = ["sink_recent", "k_norm", "k_norm_min_diag", "random", "rl", "position_prior", "oracle"]
+# Baselines driven by fixed per-block keep scores (t3.baselines): the position prior is fitted on train labels
+# only; the oracle reads the case's own labels and is a privileged reference, never a constrained competitor.
+SCORED = ["position_prior", "oracle"]
 REFERENCE = ["full_cache", "closed_book"]
 BASELINE_SEED = 814
 
@@ -50,9 +53,15 @@ def _sync():
 class Episode:
     def __init__(self, model, case, schedule_id, method, policy=None, baseline_seed=BASELINE_SEED,
                  record_candidates=False, query_chunk_tokens=None, forward_fn=None,
-                 profile=False, capacity_plan=None):
+                 profile=False, capacity_plan=None, block_scores=None):
         if method not in CONSTRAINED + REFERENCE:
             raise ValueError(f"Unknown method {method}")
+        if (block_scores is not None) != (method in SCORED):
+            raise ValueError("block_scores are required for, and only for, position_prior and oracle")
+        if block_scores is not None and (len(block_scores) != -(-len(case["prefix_ids"]) // BLOCK_TOKENS)
+                                         or not all(isinstance(x, (int, float)) for x in block_scores)):
+            raise ValueError("One numeric keep score per 16-token prefix block required")
+        self.block_scores = list(block_scores) if block_scores is not None else None
         if method == "rl" and policy is None:
             raise ValueError("rl requires a policy")
         self.model, self.case, self.method, self.policy = model, case, method, policy
@@ -110,7 +119,8 @@ class Episode:
         collected = []
         self.pos, _, _, dropped = evict(self.cache, self.pos, cap,
             {"sink_recent": "recent", "k_norm": "norm_max", "k_norm_min_diag": "norm",
-             "random": "random", "rl": "policy"}[self.method], self.policy, False, self.rng, delta,
+             "random": "random", "rl": "policy", "position_prior": "scores", "oracle": "scores"}[self.method],
+            self.block_scores if self.method in SCORED else self.policy, False, self.rng, delta,
             history_features=getattr(self.policy, "history_features", True), diagnostics=collected,
             synchronize=_sync, capture_candidates=self.record_candidates)
         self.deleted.update(dropped)
@@ -232,11 +242,13 @@ class Episode:
             "prefix_kept_positions": kept, "deleted_positions_count": len(self.deleted),
             "no_resurrection": True, "baseline_seed": BASELINE_SEED if self.method == "random" else None,
             "random_case_seed": self.seed, "context_hash": context_hash(prefix),
+            "block_scores_hash": obj_hash(self.block_scores) if self.block_scores is not None else None,
+            "privileged_labels_used": self.method == "oracle",
         }
 
 
 def run_episode(model, tokenizer, case, schedule_id, method, policy=None, record_candidates=False,
-                query_chunk_tokens=None, forward_fn=None, profile=False, capacity_plan=None):
+                query_chunk_tokens=None, forward_fn=None, profile=False, capacity_plan=None, block_scores=None):
     return Episode(model, case, schedule_id, method, policy, record_candidates=record_candidates,
                    query_chunk_tokens=query_chunk_tokens, forward_fn=forward_fn,
-                   profile=profile, capacity_plan=capacity_plan).run(tokenizer)
+                   profile=profile, capacity_plan=capacity_plan, block_scores=block_scores).run(tokenizer)

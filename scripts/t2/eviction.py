@@ -78,6 +78,11 @@ def evict(cache, pos, capacity, method, policy, train, rng, delta, action_genera
             rank = int(key_scores[alive].argmin())
         elif method == 'norm_max':
             rank = int(key_scores[alive].argmax())
+        elif method == 'scores':
+            # Fixed keep scores indexed by original 16-token block id (T3 oracle / position-prior baselines):
+            # evict the eligible block with the lowest score; ties go to the oldest block. Never reads K/V.
+            keep = [float(policy[int(layout.ids[i])]) for i in alive]
+            rank = min(range(len(keep)), key=keep.__getitem__)
         elif method == 'oldest':
             rank = len(alive) - 1  # historical ID: newest eligible
         elif method == 'reservoir':
