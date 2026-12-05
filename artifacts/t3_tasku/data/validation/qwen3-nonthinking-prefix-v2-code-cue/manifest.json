@@ -1,0 +1,88 @@
+{
+  "manifest_id": "validation-qwen3-nonthinking-prefix-v2-code-cue",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "cases": 24,
+  "prompt_versions": [
+    "qwen3-nonthinking-prefix-v2-code-cue"
+  ],
+  "case_ids": [
+    "syn-v1-52000",
+    "syn-v1-52001",
+    "syn-v1-52002",
+    "syn-v1-52003",
+    "syn-v1-52004",
+    "syn-v1-52005",
+    "syn-v1-52006",
+    "syn-v1-52007",
+    "syn-v1-52008",
+    "syn-v1-52009",
+    "syn-v1-52010",
+    "syn-v1-52011",
+    "syn-v1-52012",
+    "syn-v1-52013",
+    "syn-v1-52014",
+    "syn-v1-52015",
+    "syn-v1-52016",
+    "syn-v1-52017",
+    "syn-v1-52018",
+    "syn-v1-52019",
+    "syn-v1-52020",
+    "syn-v1-52021",
+    "syn-v1-52022",
+    "syn-v1-52023"
+  ],
+  "context_hashes": {
+    "syn-v1-52000": "sha256:e30c7c1476248a85a9c00022ac63eb32d24053275595fc46d667f258bde46423",
+    "syn-v1-52001": "sha256:00e1d90546c51f75089cd223841ae5de2a783245f4e33f575172dd84016b0843",
+    "syn-v1-52002": "sha256:3359a0142dcab51fcd13bb002b8433933ab24ba633e96c5f98b4d5b0b56650be",
+    "syn-v1-52003": "sha256:5ad4eccb43a090da445046c47124f2a050954c9abd5a2f54e23cfe3ea43e54e4",
+    "syn-v1-52004": "sha256:561b1a1eee4687eb76f3d0c8a0be604e5f52cc9ac663a92c1deb430a2e2b8f6b",
+    "syn-v1-52005": "sha256:5307bad7eb4ea7c1b960c230d4c30eeddde3be39700b4f6e16eca936f733ca04",
+    "syn-v1-52006": "sha256:0a0fbef475d3c92f6b22281ba79359e865d6bfc95f1ab9f1c72a84f38205699a",
+    "syn-v1-52007": "sha256:03ed74a374f185341257268a5f60f6d31b8ebe4ed43c56bdf1d152fe8b3c7cf6",
+    "syn-v1-52008": "sha256:fe796512124cab8ab7257afd57311c3630821c8b1d60fd3dd0d75737f7409578",
+    "syn-v1-52009": "sha256:e85f325d079574d3d2f78e2320fd1e1def0d879db9d88daffe2992a44258507c",
+    "syn-v1-52010": "sha256:bb8ddcc184b86818af68409f85435d72ce4895886241e1336afeb63dd3c6a380",
+    "syn-v1-52011": "sha256:4564c2ec0fc490fba62904c039c946fc0c1d5c57de742176a2d7e5f00e19aaf6",
+    "syn-v1-52012": "sha256:146f596cfb9982171088056d3c920d28b9ec5526bff89838e467b5001ee63d99",
+    "syn-v1-52013": "sha256:bbb1cf9d278add719984c3048749136b7158a2df8b30b07127eb81818f2d849b",
+    "syn-v1-52014": "sha256:089c82502f7733b501b2562e2826b2a148661945e7c95f85e55e409f63530f9a",
+    "syn-v1-52015": "sha256:cb35b948ac19c268be1196eb706fb1a22a785a7d14d05c4976d1ab12685b4153",
+    "syn-v1-52016": "sha256:7ba9e7ed9b47b8005e4485b0e66902207108bd8242460b22bb2375c7d6ab987d",
+    "syn-v1-52017": "sha256:343f0fea3dbe5a84678f7d040f79a84b209c5ddf8f32933cb3298d356f4cf0fb",
+    "syn-v1-52018": "sha256:1bbfc0e829638631e053b84c126dd0121219beb6d1df5277e9b00b804a242196",
+    "syn-v1-52019": "sha256:735f2654052d9e7e0f080b4f338a94f6110da08a869ce8f4b49c98efa804dd6d",
+    "syn-v1-52020": "sha256:f1d3486a375f0def216c1658d54b32481e634adb50f994d4ca12b23b858f7ce1",
+    "syn-v1-52021": "sha256:0abee7fbedc6b90fb8831ee47a896a60331a56dabf3c84e45361cb7578b83d57",
+    "syn-v1-52022": "sha256:97939c8b794ca1366987e9608177cffc4b94fbbdd67b52125efe1a5cef0b0895",
+    "syn-v1-52023": "sha256:0ddab25f1502b3246269e574050003fd88b67018625a3302de67f83be3e0a0c0"
+  },
+  "inputs_hash": "sha256:d4188d8e9fef4b4982d048db12ffb91f04b24b2b4e924a324ba6deac3da7a497",
+  "labels_hash": "sha256:c00e07c2e2e2223e5be47c8bac23c39857a927388bd9c3520f023362713acf5f",
+  "split": "validation",
+  "strata": {
+    "position_stratum": {
+      "first": 8,
+      "last": 8,
+      "middle": 8
+    },
+    "evidence_in_protected_tail": 0
+  },
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "sources": {
+    "scripts/t3_tasku.py": "a0fa72916d16f7ddd7542bdf100a278190ee8c2581ed0b56dd596f98b88b4c2e",
+    "scripts/t2v3/task_adapter.py": "9e7769f6a00baf8b1512606323c83d4e4381cf98150708bd8e445d502b291ba6",
+    "scripts/t2v2/tasks.py": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+    "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+    "scripts/t3/data.py": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
+    "scripts/t3/common.py": "18b99ce722bf96f12ef07cb833e5913e7df9464ec9db3d249018fd7c1ee650e1",
+    "scripts/t3/baselines.py": "1d2e54f6c9b1608fba66f1861df287df491d4104dca532fc9bb427607e4a5465",
+    "scripts/t3/runtime.py": "842e03ec043939cd1cc3c43ac686b6ae000dd9c36a36ffcd499bc5b5253c75b9",
+    "scripts/t2/eviction.py": "8e18d2519ec4cd7e4564d338c00d543c9c8eb351dc3c3c31fe9d80fd58b8fd32"
+  }
+}
