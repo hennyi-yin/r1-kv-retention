@@ -1,0 +1,591 @@
+{
+  "schema": "t3-v3-analysis-v1",
+  "spec_hash": "sha256:acbb4f013ed01332c04f42ac5ffee6003dbc8ea6a4d288943aea64f6a7bd1638",
+  "audit": {
+    "rows": 624,
+    "precision": "bf16",
+    "checks": "complete, unique, scored, BF16 runs and checkpoints"
+  },
+  "main_table": {
+    "synthetic_priority|k_norm|fixed_256": {
+      "em": 0.2916666666666667,
+      "cases": 24
+    },
+    "synthetic_priority|k_norm|fixed_448": {
+      "em": 0.4583333333333333,
+      "cases": 24
+    },
+    "synthetic_priority|k_norm|fixed_512": {
+      "em": 0.5416666666666666,
+      "cases": 24
+    },
+    "synthetic_priority|k_norm|early_drop": {
+      "em": 0.4166666666666667,
+      "cases": 24
+    },
+    "synthetic_priority|k_norm|late_drop": {
+      "em": 0.4166666666666667,
+      "cases": 24
+    },
+    "synthetic_priority|position_prior|fixed_256": {
+      "em": 0.25,
+      "cases": 24
+    },
+    "synthetic_priority|position_prior|fixed_448": {
+      "em": 0.4166666666666667,
+      "cases": 24
+    },
+    "synthetic_priority|position_prior|fixed_512": {
+      "em": 0.4583333333333333,
+      "cases": 24
+    },
+    "synthetic_priority|position_prior|early_drop": {
+      "em": 0.4583333333333333,
+      "cases": 24
+    },
+    "synthetic_priority|position_prior|late_drop": {
+      "em": 0.375,
+      "cases": 24
+    },
+    "synthetic_priority|random|fixed_256": {
+      "em": 0.2916666666666667,
+      "cases": 24
+    },
+    "synthetic_priority|random|fixed_448": {
+      "em": 0.5833333333333334,
+      "cases": 24
+    },
+    "synthetic_priority|random|fixed_512": {
+      "em": 0.4166666666666667,
+      "cases": 24
+    },
+    "synthetic_priority|random|early_drop": {
+      "em": 0.625,
+      "cases": 24
+    },
+    "synthetic_priority|random|late_drop": {
+      "em": 0.375,
+      "cases": 24
+    },
+    "synthetic_priority|sink_recent|fixed_256": {
+      "em": 0.20833333333333334,
+      "cases": 24
+    },
+    "synthetic_priority|sink_recent|fixed_448": {
+      "em": 0.3333333333333333,
+      "cases": 24
+    },
+    "synthetic_priority|sink_recent|fixed_512": {
+      "em": 0.3333333333333333,
+      "cases": 24
+    },
+    "synthetic_priority|sink_recent|early_drop": {
+      "em": 0.3333333333333333,
+      "cases": 24
+    },
+    "synthetic_priority|sink_recent|late_drop": {
+      "em": 0.3333333333333333,
+      "cases": 24
+    }
+  },
+  "references_not_ranked": {
+    "synthetic_priority|full_cache|None": {
+      "em": 1.0,
+      "cases": 24
+    },
+    "synthetic_priority|oracle|fixed_256": {
+      "em": 1.0,
+      "cases": 24
+    },
+    "synthetic_priority|oracle|fixed_448": {
+      "em": 1.0,
+      "cases": 24
+    },
+    "synthetic_priority|oracle|fixed_512": {
+      "em": 1.0,
+      "cases": 24
+    },
+    "synthetic_priority|oracle|early_drop": {
+      "em": 1.0,
+      "cases": 24
+    },
+    "synthetic_priority|oracle|late_drop": {
+      "em": 1.0,
+      "cases": 24
+    }
+  },
+  "residency": {
+    "synthetic_priority|k_norm|early_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|k_norm|fixed_256": {
+      "nominal_prefix_budget": [
+        262144
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 256,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|k_norm|fixed_448": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 448,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|k_norm|fixed_512": {
+      "nominal_prefix_budget": [
+        524288
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|k_norm|late_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 384,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|oracle|early_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|oracle|fixed_256": {
+      "nominal_prefix_budget": [
+        262144
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 256,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|oracle|fixed_448": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 448,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|oracle|fixed_512": {
+      "nominal_prefix_budget": [
+        524288
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|oracle|late_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 384,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|position_prior|early_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|position_prior|fixed_256": {
+      "nominal_prefix_budget": [
+        262144
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 256,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|position_prior|fixed_448": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 448,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|position_prior|fixed_512": {
+      "nominal_prefix_budget": [
+        524288
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|position_prior|late_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 384,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|random|early_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|random|fixed_256": {
+      "nominal_prefix_budget": [
+        262144
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 256,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|random|fixed_448": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 448,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|random|fixed_512": {
+      "nominal_prefix_budget": [
+        524288
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|random|late_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 384,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|sink_recent|early_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|sink_recent|fixed_256": {
+      "nominal_prefix_budget": [
+        262144
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 256,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|sink_recent|fixed_448": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 448,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|sink_recent|fixed_512": {
+      "nominal_prefix_budget": [
+        524288
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 512,
+      "mean_resident_kv_bytes_at_query": null
+    },
+    "synthetic_priority|sink_recent|late_drop": {
+      "nominal_prefix_budget": [
+        458752
+      ],
+      "mean_resident_prefix_tokens": null,
+      "mean_resident_tokens_at_query": 384,
+      "mean_resident_kv_bytes_at_query": null
+    }
+  },
+  "budget_matched": [
+    {
+      "task": "synthetic_priority",
+      "method": "k_norm",
+      "comparison": "early_drop - late_drop",
+      "estimate": 0.0,
+      "ci95": [
+        -0.20833333333333334,
+        0.25
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "k_norm",
+      "comparison": "early_drop - fixed_448",
+      "estimate": -0.041666666666666664,
+      "ci95": [
+        -0.20833333333333334,
+        0.125
+      ],
+      "p_two_sided": 0.8366,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "k_norm",
+      "comparison": "late_drop - fixed_448",
+      "estimate": -0.041666666666666664,
+      "ci95": [
+        -0.25,
+        0.16666666666666666
+      ],
+      "p_two_sided": 0.8576,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "oracle",
+      "comparison": "early_drop - late_drop",
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "oracle",
+      "comparison": "early_drop - fixed_448",
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "oracle",
+      "comparison": "late_drop - fixed_448",
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "position_prior",
+      "comparison": "early_drop - late_drop",
+      "estimate": 0.08333333333333333,
+      "ci95": [
+        -0.08333333333333333,
+        0.25
+      ],
+      "p_two_sided": 0.416,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "position_prior",
+      "comparison": "early_drop - fixed_448",
+      "estimate": 0.041666666666666664,
+      "ci95": [
+        -0.08333333333333333,
+        0.16666666666666666
+      ],
+      "p_two_sided": 0.7328,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "position_prior",
+      "comparison": "late_drop - fixed_448",
+      "estimate": -0.041666666666666664,
+      "ci95": [
+        -0.20833333333333334,
+        0.125
+      ],
+      "p_two_sided": 0.8238,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "random",
+      "comparison": "early_drop - late_drop",
+      "estimate": 0.25,
+      "ci95": [
+        0.08333333333333333,
+        0.375
+      ],
+      "p_two_sided": 0.0034,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "random",
+      "comparison": "early_drop - fixed_448",
+      "estimate": 0.041666666666666664,
+      "ci95": [
+        -0.16666666666666666,
+        0.25
+      ],
+      "p_two_sided": 0.861,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "random",
+      "comparison": "late_drop - fixed_448",
+      "estimate": -0.20833333333333334,
+      "ci95": [
+        -0.4166666666666667,
+        0.0
+      ],
+      "p_two_sided": 0.0738,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "sink_recent",
+      "comparison": "early_drop - late_drop",
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "sink_recent",
+      "comparison": "early_drop - fixed_448",
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    },
+    {
+      "task": "synthetic_priority",
+      "method": "sink_recent",
+      "comparison": "late_drop - fixed_448",
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two_sided": 1.0,
+      "n_cases": 24,
+      "n_groups": 3,
+      "resamples": 10000,
+      "resampling": "cases within position strata"
+    }
+  ],
+  "holm_family": [],
+  "holm_note": "not run: [{\"name\": \"primary: Task P shock policy vs validation-selected baseline\", \"status\": \"validation_selected_baseline not declared\"}, {\"name\": \"learning: shock policy vs its untrained initialization\", \"status\": \"no rows\", \"a\": \"rl:main:shock\", \"b\": \"untrained:main:shock\"}, {\"name\": \"content features: shock policy vs content-ablated shock policy\", \"status\": \"no rows\", \"a\": \"rl:main:shock\", \"b\": \"rl:ablation:shock\"}]",
+  "secondary": [],
+  "task_u_equivalence": [],
+  "not_run": [
+    {
+      "name": "fixed-regime policy vs baseline",
+      "status": "validation_selected_baseline not declared"
+    },
+    {
+      "name": "episode_random policy vs baseline",
+      "status": "validation_selected_baseline not declared"
+    },
+    {
+      "name": "primary: Task P shock policy vs validation-selected baseline",
+      "status": "validation_selected_baseline not declared"
+    },
+    {
+      "name": "learning: shock policy vs its untrained initialization",
+      "status": "no rows",
+      "a": "rl:main:shock",
+      "b": "untrained:main:shock"
+    },
+    {
+      "name": "content features: shock policy vs content-ablated shock policy",
+      "status": "no rows",
+      "a": "rl:main:shock",
+      "b": "rl:ablation:shock"
+    }
+  ],
+  "note": "Seeds are averaged within each case before resampling; intervals are conditional on these seeds. Secondary contrasts are descriptive and not multiplicity-corrected.",
+  "validation_selected_baseline_by_rule": {
+    "early_late_mean_em": {
+      "sink_recent": 0.3333333333333333,
+      "k_norm": 0.4166666666666667,
+      "random": 0.5,
+      "position_prior": 0.41666666666666663
+    },
+    "selected": "random"
+  },
+  "source": {
+    "file": "artifacts/t3_taskp/evidence/baselines_validation.json",
+    "rows": 624,
+    "scope": "validation smoke; no RL rows yet"
+  }
+}

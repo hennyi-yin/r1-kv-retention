@@ -1,0 +1,30 @@
+{
+  "spec_id": "t3-v3-analysis-spec-v1",
+  "status": "draft: freeze with the final split; validation_selected_baseline must be filled from validation before final",
+  "precision": "bf16",
+  "schedules": ["fixed_256", "fixed_448", "fixed_512", "early_drop", "late_drop"],
+  "budget_matched_pairs": [["early_drop", "late_drop"], ["early_drop", "fixed_448"], ["late_drop", "fixed_448"]],
+  "references": ["full_cache", "closed_book", "oracle"],
+  "bootstrap_resamples": 10000,
+  "rng_seed": 20261124,
+  "alpha": 0.05,
+  "validation_selected_baseline": null,
+  "validation_selected_baseline_rule": "the constrained non-learned baseline (sink_recent, k_norm, random, position_prior) with the highest Task P validation EM averaged over early_drop and late_drop; fixed before the final split is opened",
+  "holm_family": [
+    {"name": "primary: Task P shock policy vs validation-selected baseline", "task": "synthetic_priority",
+     "a": "rl:main:shock", "b": "<validation_selected_baseline>", "schedules": ["early_drop", "late_drop"]},
+    {"name": "learning: shock policy vs its untrained initialization", "task": "synthetic_priority",
+     "a": "rl:main:shock", "b": "untrained:main:shock", "schedules": ["early_drop", "late_drop"]},
+    {"name": "content features: shock policy vs content-ablated shock policy", "task": "synthetic_priority",
+     "a": "rl:main:shock", "b": "rl:ablation:shock", "schedules": ["early_drop", "late_drop"]}
+  ],
+  "secondary": [
+    {"name": "fixed-regime policy vs baseline", "task": "synthetic_priority", "a": "rl:main:fixed", "b": "<validation_selected_baseline>", "schedules": ["early_drop", "late_drop"]},
+    {"name": "episode_random policy vs baseline", "task": "synthetic_priority", "a": "rl:main:episode_random", "b": "<validation_selected_baseline>", "schedules": ["early_drop", "late_drop"]}
+  ],
+  "task_u_equivalence_margin": 0.05,
+  "task_u_equivalence": [
+    {"name": "Task U: Task U control policy vs validation-selected baseline", "task": "synthetic_code",
+     "a": "rl:control:fixed", "b": "<validation_selected_baseline>", "schedules": ["early_drop", "late_drop"]}
+  ]
+}
