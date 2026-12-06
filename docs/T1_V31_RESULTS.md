@@ -1,5 +1,7 @@
 # T1 v3.1 BF16 systems results — 2026-12-04
 
+**Historical scope:** This report records the December 4 untrained-controller engineering study. The two real canonical pilots have since completed and passed their existing acceptance checks; see the [December 6 pilot execution report](T1_V31_PILOT_RESULTS.md). Its new trained-checkpoint evidence is separate from the measurements below.
+
 Evidence: `artifacts/t1_v31_readiness/`. This is a development-validation systems sample, with zero optimizer steps and an unchanged seed-7917 untrained controller. It makes no learning or accuracy claim.
 
 ## Checks

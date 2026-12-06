@@ -1,5 +1,7 @@
 # T1 v3.1 systems handoff — 2026-12-04
 
+**Execution update, 2026-12-06:** The canonical fixed and shock GPU pilots have now run, using T2's unchanged configuration and training core. Their actual checkpoints and diagnostics are covered by the [real pilot execution report](T1_V31_PILOT_RESULTS.md). The candidate queue and the untrained profiling sample below describe the original December 4 handoff; they are not the completion ledger for this new execution. Formal training remains a separate stage.
+
 This handoff covers systems engineering only. It does not approve the learning hypothesis, replace the two T2 pilots, count untrained controllers as trained policies, or create final-set results.
 
 ## Dependency and evidence boundary
@@ -32,7 +34,7 @@ Timing synchronizes CUDA and includes policy and physical compaction. Rows disti
 
 ## T2 owner: execute after review
 
-`artifacts/t1_v31_readiness/queue.json` contains the exact 2 pilot and 15 formal job candidates, configuration hashes and argument lists. It is a handoff, not an execution or training freeze. Formal jobs are 9 main, 3 content ablations and 3 Task U controls. T1 has not started any of them.
+`artifacts/t1_v31_readiness/queue.json` contains the exact 2 pilot and 15 formal job candidates, configuration hashes and argument lists. It records the December 4 handoff, not a live execution ledger or training freeze. Formal jobs are 9 main, 3 content ablations and 3 Task U controls. The two pilots were subsequently executed on December 6; the formal jobs remain unstarted by T1.
 
 1. Review/merge the pending v3.1 dependency and this T1 change. If core bytes change, regenerate candidate metadata and rerun the GPU gate. Never edit hashes to bypass stale-source checks.
 2. The T2 owner runs the fixed and shock pilots with the published candidate configurations and a matching local gate. Existing run directories require `--resume`; changed sources/data/configuration need a new directory. Preserve failed attempts.

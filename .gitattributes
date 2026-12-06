@@ -21,3 +21,4 @@ artifacts/t1_native_v2/**/t2/eviction.py whitespace=-blank-at-eof,cr-at-eol
 # Current BF16 engineering evidence retains the exact recorded bytes.
 artifacts/t1_v31_readiness/** -text whitespace=cr-at-eol
 artifacts/t1_v31_readiness/pytest.log whitespace=-blank-at-eol,cr-at-eol
+artifacts/t1_v31_pilots_20261206/** -text whitespace=cr-at-eol
