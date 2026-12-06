@@ -1,6 +1,6 @@
 # T2 v3.1：组内训练器与实验判定标准
 
-更新：2026-12-03（America/New_York）。
+更新：2026-12-06（America/New_York）；补充决策/冻结引用，12/3的学习门槛与统计规则保持。
 适用训练器：`group-loo-prefix-v3.1`；推理 checkpoint schema 仍为 `t2-t3-prefix-v3`。
 本文件替代12/2开发版的当前验收标准；历史实验报告和证据保留原样。
 
@@ -125,7 +125,8 @@ T3既有early/late描述性校准不能用于挑选最有利的训练设置。
 `freeze`须重新核验run文件和journal、diagnostic原始episode SHA，并从prediction/positions重算摘要。
 仅手写一个“pass”或改summary数字不能生成正式训练许可。
 两pilot都通过才能自动冻结9 main+3投影特征消融+3 Task U对照；CPU数据永远pending。
-12/5中午开发决策点按当前America/New_York时区记录，团队另有约定须在截止前统一，不以final结果倒推调整。
+原开发决策点为12/5中午；真实pilot于12/6提交，T2同日记录继续决定，见[决策与冻结记录](T2_V31_FREEZE_20261206.md)。
+该延期明确保留，不倒填签发时间，不以final结果倒推调整。
 没有信号则保留负结果并停止无限调参。
 
 ## 正式矩阵与研究结论
@@ -157,5 +158,6 @@ primary预声明为Task P shock在early/late上的case内平均EM。fixed、rand
    Task U版本、自然任务与正式统计须T1/T3交叉验收。只允许重试基础设施失败的缺失单元，不能换seed或择题。
 7. T1重测相同输入/schedule上的KV、峰值/临时workspace、选择/compaction/总耗时；不能从CPU结构优化宣称GPU提速。
 
-当前本轮只完成CPU工程验收。真实v3.1 pilot为0/2，main为0/9，投影特征消融0/3；原capacity-history消融也未新增。
+12/3复审时真实v3.1 pilot为0/2；12/6 T1已提交fixed/shock两组真实pilot，T2复核与训练冻结见
+[12/6记录](T2_V31_FREEZE_20261206.md)。正式main仍为0/9，投影特征消融0/3；原capacity-history消融也未新增。
 这些门槛全部独立于“完整项目M3已经完成”的判断。

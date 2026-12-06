@@ -4,6 +4,10 @@
 当前方法与门槛见 [判定标准](T2_V3_ACCEPTANCE.md)，本轮结果见 [复审报告](T2_TRAINER_REVIEW_20261203.md)。
 旧prefix-v2 notebook仍运行v2；本版使用以下CLI，不需要源ZIP或连续下载多个结果包。
 
+12/6继续决定、Task P/Task U独立基线选择及已签发训练freeze的核验入口，见
+[T2 v3.1决策与冻结记录](T2_V31_FREEZE_20261206.md)。此处保留原始执行命令；不要重复跑已完成的pilot，
+也不要把训练freeze当作final运行器已验收或最终评估已获授权。
+
 ## CPU检查与可恢复实跑
 
 使用已经安装PyTorch/Transformers/pytest的Python，以及本地pinned tokenizer，不加载Qwen权重。
