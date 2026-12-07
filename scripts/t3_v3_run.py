@@ -123,7 +123,7 @@ def task_sets(split):
             man = load_json(freeze)["final_manifest"]
             folder = FINAL_DIR / pv
         prior = load_json(ROOT / d["position_prior_file"]) if "position_prior_file" in d else load_json(art / "position_prior.json")
-        out[task] = {"decisions": {"path": rel(art / "decisions.json"), "sha256": sha256_file(art / "decisions.json")},
+        out[task] = {"decisions": binding(art / "decisions.json"),
                      "prior": {"path": rel(art / "position_prior.json"), "scores_hash": prior["scores_hash"]},
                      "sets": {pv: {**_set(folder, pv, split), "inputs_hash": man["inputs_hash"],
                                    "labels_hash": man["labels_hash"], "cases": man["cases"]}}}
@@ -137,7 +137,7 @@ def task_sets(split):
             folder = FINAL_DIR / pv
         qa[pv] = {**_set(folder, pv, split), "inputs_hash": man["inputs_hash"], "labels_hash": man["labels_hash"],
                   "cases": man["cases"]}
-    out["squad_qa"] = {"decisions": {"path": rel(M2 / "freeze.json"), "sha256": sha256_file(M2 / "freeze.json")},
+    out["squad_qa"] = {"decisions": binding(M2 / "freeze.json"),
                        "sets": qa}
     return out
 
@@ -150,6 +150,27 @@ def file_hashes(folder):
     cases = read_jsonl(Path(folder) / "inputs.jsonl.gz")
     return {"inputs_hash": rows_hash(cases), "labels_hash": rows_hash(read_jsonl(Path(folder) / "labels.jsonl.gz")),
             "cases": len(cases)}
+
+
+def binding(path):
+    """A JSON file the plan depends on: its bytes for the record, its canonical content for the check
+    (canonical, so a CRLF/LF checkout on another machine is not mistaken for a change)."""
+    return {"path": rel(path), "sha256": sha256_file(path), "canonical": obj_hash(load_json(path))}
+
+
+def check_bindings(plan):
+    """Refuse a stale plan: every entry point calls this through load_plan, before inputs, labels or the model."""
+    bound = [("T2 decision", plan["t2_decision"]), ("analysis spec", plan["analysis_spec"])]
+    bound += [(f"{task} decisions", t["decisions"]) for task, t in plan["tasks"].items()]
+    stale = [name for name, b in bound if obj_hash(load_json(ROOT / b["path"])) != b["canonical"]]
+    if obj_hash(load_json(SPEC)) != plan["analysis_spec"]["spec_hash"] or rel(SPEC) != plan["analysis_spec"]["path"]             or rel(T2_DECISION) != plan["t2_decision"]["path"]:
+        stale.append("analysis spec / T2 decision location")
+    for task, t in plan["tasks"].items():
+        if "prior" in t and load_json(ROOT / t["prior"]["path"])["scores_hash"] != t["prior"]["scores_hash"]:
+            stale.append(f"{task} position prior")
+    if stale:
+        raise SystemExit("Stale plan: " + ", ".join(sorted(set(stale))) + " changed since the plan was written; "
+                         "write a new plan (a final plan needs a new, recorded freeze)")
 
 
 def read_set(entry, kind="inputs"):
@@ -252,9 +273,9 @@ def build_plan(split, cases_per_task=None, tasks=None):
     plan = {"schema": PLAN_SCHEMA, "split": split, "subset": cases_per_task,
             "tasks": {t: {**sets[t], **per_task[t]} for t in per_task},
             "schedules": fr_schedules(decision), "slots": dict(sorted(slots.items())),
-            "t2_decision": {"path": rel(T2_DECISION), "sha256": sha256_file(T2_DECISION),
+            "t2_decision": {**binding(T2_DECISION),
                             "decision_id": decision["decision_id"], "task_u_option": decision["task_u"]["option"]},
-            "analysis_spec": {"path": rel(SPEC), "spec_hash": obj_hash(spec), "sha256": sha256_file(SPEC)},
+            "analysis_spec": {**binding(SPEC), "spec_hash": obj_hash(spec)},
             "resolved_pending": {"task_u_equivalence": "option (a) per the T2 decision: rl:control:fixed vs "
                                  "sink_recent, early/late, +/-5 pp; no Task P policies on Task U"},
             "precision": EXPECTED_PRECISION, "model_revision": MODEL_REVISION,
@@ -301,6 +322,7 @@ def load_plan(path):
             raise SystemExit(f"Random seed differs from the T3 convention for {j['case_id']}")
         if (j["slot"] is not None) != (j["method_id"] in POLICY_METHODS) or (j["slot"] and plan["slots"][j["slot"]]["method_id"] != j["method_id"]):
             raise SystemExit(f"Job slot does not match its method: {j}")
+    check_bindings(plan)
     return plan, jobs
 
 
@@ -506,10 +528,7 @@ def cmd_preflight(args):
     report["sources_match_plan"] = sources() == plan["sources"]
     if plan["split"] == "final" and not report["sources_match_plan"]:
         raise SystemExit("Sources changed since the final plan was written")
-    report["t2_decision_matches"] = sha256_file(T2_DECISION) == plan["t2_decision"]["sha256"]
-    report["analysis_spec_matches"] = obj_hash(load_json(SPEC)) == plan["analysis_spec"]["spec_hash"]
-    if not (report["t2_decision_matches"] and report["analysis_spec_matches"]):
-        raise SystemExit("The T2 decision or analysis spec changed since the plan")
+    report["bindings"] = "T2 decision, analysis spec, task decisions and priors match the plan"  # checked in load_plan
     cases = verify_inputs(plan, jobs)
     report["cases_verified"] = len(cases)
     scores = scored_inputs(plan, jobs)

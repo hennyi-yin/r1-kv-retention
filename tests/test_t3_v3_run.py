@@ -228,3 +228,59 @@ def test_runner_rows_feed_the_v3_analysis(world):
     assert len(out["task_u_equivalence"]) == 1 and not out["not_run"]
     labels = {k.split("|")[1] for k in out["main_table"]}
     assert {"untrained:main:shock", "rl:ablation:shock", "rl:control:fixed", "rl:main:episode_random"} <= labels
+
+
+# ---------------------------------------------------------------- stale bindings (T2 acceptance P1)
+
+@pytest.fixture
+def written_plan(tmp_path):
+    from t3.common import write_jsonl
+    plan, jobs = R.build_plan("validation", 1)
+    path = tmp_path / "plan.json"
+    R.dump_json(path, plan)
+    write_jsonl(R.jobs_path(path), jobs)
+    return path
+
+
+def edited_copy(tmp_path, source, edit):
+    d = R.load_json(source)
+    edit(d)
+    path = tmp_path / Path(source).name
+    path.write_text(json.dumps(d), encoding="utf-8")
+    return path
+
+
+@pytest.mark.parametrize("target", ["spec", "decision", "task_decisions"])
+@pytest.mark.parametrize("entry", ["preflight", "run", "score", "check"])
+def test_every_entry_refuses_a_stale_plan_before_loading_anything(written_plan, tmp_path, monkeypatch, target, entry):
+    from types import SimpleNamespace
+    import t3.common as C
+    if target == "spec":
+        monkeypatch.setattr(R, "SPEC", edited_copy(tmp_path, R.SPEC, lambda d: d.update(validation_selected_baseline="sink_recent")))
+        monkeypatch.setattr(R, "rel", lambda p, real=R.rel: "artifacts/t3_v3/analysis_spec.json" if Path(p) == R.SPEC else real(p))
+        real_load = R.load_json
+        monkeypatch.setattr(R, "load_json", lambda p: real_load(R.SPEC if str(p).replace("\\", "/").endswith("artifacts/t3_v3/analysis_spec.json") else p))
+    elif target == "decision":
+        real_load = R.load_json
+        monkeypatch.setattr(R, "load_json", lambda p: {**real_load(p), "decision": "edited"} if Path(p) == R.T2_DECISION else real_load(p))
+    else:
+        real_load = R.load_json
+        monkeypatch.setattr(R, "load_json", lambda p: {**real_load(p), "final_cases": 95}
+                            if str(p).replace("\\", "/").endswith("artifacts/t3_tasku/decisions.json") else real_load(p))
+
+    def sentinel(*a, **k):
+        raise AssertionError("reached inputs/labels/model loading with a stale plan")
+    for name in ("verify_inputs", "scored_inputs", "resolve_slots", "read_set"):
+        monkeypatch.setattr(R, name, sentinel)
+    monkeypatch.setattr(C, "load_model", sentinel)
+    monkeypatch.setattr(C, "load_tokenizer", sentinel)
+    args = SimpleNamespace(plan=str(written_plan), index=None, pilot_index=None, checkpoint_root=None, output=str(tmp_path / "o"),
+                           run_id=None, shard=None, limit=None, retries=0, log_every=1, allow_final=False,
+                           results=[str(tmp_path / "r.jsonl")], scored=[str(tmp_path / "s.jsonl")], run_configs=[str(tmp_path)])
+    with pytest.raises(SystemExit, match="Stale plan"):
+        {"preflight": R.cmd_preflight, "run": R.cmd_run, "score": R.cmd_score, "check": R.cmd_check}[entry](args)
+
+
+def test_fresh_plan_passes_the_binding_check(written_plan):
+    plan, jobs = R.load_plan(written_plan)
+    assert plan["analysis_spec"]["canonical"] and plan["t2_decision"]["canonical"] and len(jobs) == plan["jobs"]

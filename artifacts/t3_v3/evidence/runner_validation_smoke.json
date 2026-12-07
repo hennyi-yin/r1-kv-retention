@@ -89,7 +89,7 @@
     "resume": "first 30 jobs, then a resumed run completed the remaining 398 with identical provenance",
     "rows": 428,
     "error_rows": 0,
-    "mean_ms_per_episode": 730
+    "mean_ms_per_episode": 724
   },
   "integrity": {
     "policy_calls_after_prefix_freeze": 0,
@@ -112,6 +112,7 @@
     }
   },
   "note": "Accuracy of stand-in rows is not reported: pilots fill main/ablation/control/initial slots only to exercise loading, execution, scoring and coverage. t3_v3_analysis rejects such a batch as duplicates (one checkpoint fills several slots), as intended.",
-  "runner_sha256": "3cae81febe02ffcd2453f70594567a8934a892bae5e51f9c56fa9c1dd054d68d",
-  "training_freeze_sources_unchanged": true
+  "runner_sha256": "e25a2e7fe828d9bc39c2d06e6d88656cbb967b9ee7b3faa4b24444dd34ff371f",
+  "training_freeze_sources_unchanged": true,
+  "rerun_after_t2_acceptance": "Rerun on the runner with the shared stale-binding guard (T2 acceptance P1); job lists and matrix hashes are unchanged."
 }

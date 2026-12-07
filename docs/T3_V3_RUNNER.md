@@ -86,6 +86,8 @@ python t3_v3_analysis.py --scored OUT/scored.jsonl --run-configs OUT --output OU
 
 ## Final plan binding
 
+Every entry point (`preflight`, `run`, `score`, `check`) first refuses a stale plan: if the T2 decision, the analysis spec, a task's decisions file or position prior changed after the plan was written (canonical JSON content, so line endings do not matter), it stops before reading inputs, labels or the model.
+
 A final plan refuses to be written unless:
 
 - the Task P and Task U freezes exist, and the M2 QA final manifests match;
