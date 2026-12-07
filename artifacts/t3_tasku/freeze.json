@@ -1,0 +1,95 @@
+{
+  "freeze_id": "t3-tasku-freeze-v1",
+  "frozen_at": "2026-12-06T21:01:49",
+  "decisions": {
+    "decision_id": "t3-tasku-decisions-v1",
+    "recorded_before_final_split_generation": true,
+    "task_id": "synthetic_code",
+    "role": "v3 Task U control: T2's 32-record generator (t2v3.task_adapter.uniform), the cases T2 trains the control runs on",
+    "generator": "t2v3.task_adapter.uniform -> t2v2.tasks.synthetic(cue=True); replaces the T3 M2 syn-v1 generator for v3",
+    "prompt_version": "qwen3-nonthinking-prefix-v2-code-cue",
+    "train_cases": 256,
+    "validation_cases": 24,
+    "final_cases": 96,
+    "schedules": [
+      "fixed_256",
+      "fixed_448",
+      "fixed_512",
+      "early_drop",
+      "late_drop"
+    ],
+    "constrained_methods": [
+      "sink_recent",
+      "k_norm",
+      "random",
+      "position_prior",
+      "rl"
+    ],
+    "reference_methods": [
+      "full_cache"
+    ],
+    "checkpoint_slots": {
+      "rl": {
+        "control": 3
+      }
+    },
+    "pending_team_decision": "Which policies run on Task U (equivalence contrast): (a) control policies only [current], (b) also the 9 Task P main policies, (c) Task P policies vs control policies. (b)/(c) add checkpoint slots here before the freeze. No oracle: Task U has no ACTIVE structure.",
+    "position_prior_file": "artifacts/t3_tasku/position_prior.json",
+    "decode": {
+      "strategy": "greedy",
+      "enable_thinking": false,
+      "max_new_tokens": 12,
+      "stop_token_ids": "t3.data.STOP_TOKEN_IDS"
+    },
+    "scorer": "strict four-digit exact match",
+    "precision": "bf16",
+    "full_cache_gate": 0.9
+  },
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "tokenizer": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "vocab_size": 151669
+  },
+  "calibration_sha256": "cde9be158fdc74f8effb66b8caac27a407dd0686ae977d8f80596608c47850c5",
+  "position_prior": {
+    "version": "t3-taskp-position-prior-v1",
+    "scores_hash": "sha256:e5cfb356b4fa5139385b14adddb05f4c2919e09b9dd2bdc5e481c58ea20f8765",
+    "train_labels_hash": "sha256:871a5c501b50eba6e6207db7b5b6979f1be3da12ef023c627b353a4408dfec9a"
+  },
+  "final_manifest": {
+    "manifest_id": "final-qwen3-nonthinking-prefix-v2-code-cue",
+    "inputs_hash": "sha256:ef101efe6bafecad0b4b8b5e5e566e658aede3d78bf094d6393444e47c37d545",
+    "labels_hash": "sha256:ffca4425ae454b0a04e009aa67b66b159b85dfacde84cfe41336e50ed1fa2d8d",
+    "cases": 96
+  },
+  "final_strata": {
+    "position_stratum": {
+      "first": 32,
+      "last": 32,
+      "middle": 32
+    },
+    "evidence_in_protected_tail": 7
+  },
+  "isolation": {
+    "final_vs_other_sets_hash_overlap": 0,
+    "final_hashes_unique": true
+  },
+  "git": {
+    "commit": "184f672787c3b868eea507ad07592b0ee24cf69b",
+    "dirty_tracked_sources": false
+  },
+  "sources": {
+    "scripts/t3_tasku.py": "a0fa72916d16f7ddd7542bdf100a278190ee8c2581ed0b56dd596f98b88b4c2e",
+    "scripts/t2v3/task_adapter.py": "e51e74d67baf7d0dc81c103573c917aa89f7d151f697e9e8ccba261f75ac1679",
+    "scripts/t2v2/tasks.py": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+    "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+    "scripts/t3/data.py": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
+    "scripts/t3/common.py": "8a4b3e09feb9039c91c11b71f01f6e821e9e896b5d2a882d1627518ed186b390",
+    "scripts/t3/baselines.py": "1d2e54f6c9b1608fba66f1861df287df491d4104dca532fc9bb427607e4a5465",
+    "scripts/t3/runtime.py": "842e03ec043939cd1cc3c43ac686b6ae000dd9c36a36ffcd499bc5b5253c75b9",
+    "scripts/t2/eviction.py": "8e18d2519ec4cd7e4564d338c00d543c9c8eb351dc3c3c31fe9d80fd58b8fd32"
+  },
+  "final_results_viewed": false
+}
