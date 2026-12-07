@@ -38,6 +38,10 @@ from t3.runtime import case_random_seed  # noqa: E402
 
 PLAN_SCHEMA = "t3-v3-eval-plan-v1"
 T2_DECISION = ROOT / "configs" / "t2" / "v31_decision_20261206.json"
+TRAINING_FREEZE = ROOT / "artifacts" / "t2_v31_freeze_20261206" / "training_freeze.json"
+PINNED_WEIGHTS = ROOT / "configs" / "t1_native_v2" / "model_assets.json"
+IDENTITY_FIELDS = ["schema", "split", "subset", "tasks", "schedules", "slots", "t2_decision", "analysis_spec", "precision",
+                   "model_revision", "expected_model_assets", "matrix_hash", "sources"]
 SPEC = ROOT / "artifacts" / "t3_v3" / "analysis_spec.json"
 M2 = ROOT / "artifacts" / "t3_m2"
 FINAL_DIR = ROOT / "data" / "t3_final"
@@ -158,9 +162,38 @@ def binding(path):
     return {"path": rel(path), "sha256": sha256_file(path), "canonical": obj_hash(load_json(path))}
 
 
+def expected_model_assets():
+    """The Qwen files the policies were trained against: every audited training backend in the T2 freeze must
+    record the same verified_model_assets, and its weights must equal the pinned T1 weight manifest."""
+    freeze = load_json(TRAINING_FREEZE)
+    seen = [c["backend"]["verified_model_assets"] for c in freeze["pilot_index"]["checkpoints"]]
+    pinned = load_json(PINNED_WEIGHTS)["weight_lfs_sha256"]
+    if not seen or any(a != seen[0] for a in seen) or seen[0]["verified_weights"] != pinned:
+        raise SystemExit("The T2 training freeze does not record one model-asset set matching the pinned weights")
+    return {"assets": seen[0], "source": binding(TRAINING_FREEZE), "pinned_weights": binding(PINNED_WEIGHTS)}
+
+
+def plan_identity(plan):
+    """Semantic identity of a plan: jobs plus everything that changes what a row means (data, decisions, priors,
+    analysis spec, slots, model assets, sources). Rows and run configurations carry it; resume and coverage require it."""
+    return obj_hash({k: plan.get(k) for k in IDENTITY_FIELDS})
+
+
+def local_model_assets():
+    """Hash the inference model folder the way T1/T2 recorded it for training (t1_native.assets)."""
+    from t1_native import assets
+    from t3.common import model_dir
+    try:
+        return assets(str(model_dir()))
+    except (ValueError, OSError, KeyError) as error:
+        raise SystemExit(f"Inference model folder {model_dir()} is not the pinned model: {error}")
+
+
 def check_bindings(plan):
     """Refuse a stale plan: every entry point calls this through load_plan, before inputs, labels or the model."""
-    bound = [("T2 decision", plan["t2_decision"]), ("analysis spec", plan["analysis_spec"])]
+    bound = [("T2 decision", plan["t2_decision"]), ("analysis spec", plan["analysis_spec"]),
+             ("T2 training freeze (model assets)", plan["expected_model_assets"]["source"]),
+             ("pinned weight manifest", plan["expected_model_assets"]["pinned_weights"])]
     bound += [(f"{task} decisions", t["decisions"]) for task, t in plan["tasks"].items()]
     stale = [name for name, b in bound if obj_hash(load_json(ROOT / b["path"])) != b["canonical"]]
     if obj_hash(load_json(SPEC)) != plan["analysis_spec"]["spec_hash"] or rel(SPEC) != plan["analysis_spec"]["path"]             or rel(T2_DECISION) != plan["t2_decision"]["path"]:
@@ -278,11 +311,12 @@ def build_plan(split, cases_per_task=None, tasks=None):
             "analysis_spec": {**binding(SPEC), "spec_hash": obj_hash(spec)},
             "resolved_pending": {"task_u_equivalence": "option (a) per the T2 decision: rl:control:fixed vs "
                                  "sink_recent, early/late, +/-5 pp; no Task P policies on Task U"},
-            "precision": EXPECTED_PRECISION, "model_revision": MODEL_REVISION,
+            "precision": EXPECTED_PRECISION, "model_revision": MODEL_REVISION, "expected_model_assets": expected_model_assets(),
             "jobs": len(jobs), "jobs_by_task_method": dict(sorted(Counter(f"{j['task_id']}|{j['method_id']}" for j in jobs).items())),
             "join_key": ["task_id", "case_id", "prompt_version", "method_id", "schedule_id", "slot"],
             "matrix_hash": obj_hash(jobs), "git": git_state(), "sources": sources(),
             "final_results_viewed": False}
+    plan["plan_id"] = plan_identity(plan)
     return plan, jobs
 
 
@@ -322,6 +356,8 @@ def load_plan(path):
             raise SystemExit(f"Random seed differs from the T3 convention for {j['case_id']}")
         if (j["slot"] is not None) != (j["method_id"] in POLICY_METHODS) or (j["slot"] and plan["slots"][j["slot"]]["method_id"] != j["method_id"]):
             raise SystemExit(f"Job slot does not match its method: {j}")
+    if plan.get("plan_id") != plan_identity(plan):
+        raise SystemExit("Plan identity does not match its contents (edited plan or pre-identity plan); write a new plan")
     check_bindings(plan)
     return plan, jobs
 
@@ -411,6 +447,8 @@ def resolve_slots(plan, needed, indexes, pilot_index=None, root=None):
             problems.append(f"precision {config.get('precision')}/{backend.get('precision')}")
         if payload.get("config_sha256") != entry["config_sha256"] or backend != entry["backend"]:
             problems.append("payload differs from its index entry")
+        if backend.get("verified_model_assets") != plan["expected_model_assets"]["assets"]:
+            problems.append("trained against different model assets")
         if config["run_id"] != entry["run_id"] or (config["regime"], config["policy_seed"]) != want:
             problems.append("run/setting/seed")
         if s["checkpoint"] == "best" and payload["completed_updates"] != entry["selection_update"]:
@@ -528,7 +566,11 @@ def cmd_preflight(args):
     report["sources_match_plan"] = sources() == plan["sources"]
     if plan["split"] == "final" and not report["sources_match_plan"]:
         raise SystemExit("Sources changed since the final plan was written")
-    report["bindings"] = "T2 decision, analysis spec, task decisions and priors match the plan"  # checked in load_plan
+    report["bindings"] = "T2 decision, analysis spec, task decisions, priors and model-asset contract match the plan"
+    report["plan_id"] = plan["plan_id"]
+    if local_model_assets() != plan["expected_model_assets"]["assets"]:
+        raise SystemExit("Local model assets differ from the audited training assets")
+    report["model_assets_match_training"] = True
     cases = verify_inputs(plan, jobs)
     report["cases_verified"] = len(cases)
     scores = scored_inputs(plan, jobs)
@@ -569,7 +611,14 @@ def cmd_run(args):
     results_path = out / "results.jsonl"
     done = set()
     if results_path.exists():
-        done = {job_key(r) for r in read_jsonl(results_path) if r["status"] == "ok"}
+        previous_rows = read_jsonl(results_path)
+        foreign = {r.get("plan_id") for r in previous_rows} - {plan["plan_id"]}
+        if foreign:  # rows from another plan identity (e.g. a changed prior) are never reused
+            raise SystemExit(f"{results_path} holds rows of another plan identity {sorted(map(str, foreign))[:2]}; use a fresh output")
+        done = {job_key(r) for r in previous_rows if r["status"] == "ok"}
+    assets = local_model_assets()
+    if assets != plan["expected_model_assets"]["assets"]:
+        raise SystemExit("Local model assets differ from the audited training assets; refuse to evaluate under the pinned label")
     tok = load_tokenizer()
     model = load_model(precision=EXPECTED_PRECISION)
     if next(model.parameters()).dtype != torch.bfloat16:
@@ -584,7 +633,8 @@ def cmd_run(args):
 
     run_id = args.run_id or f"{plan['split']}-v3"
     shard = f"_shard{args.shard.replace('/', 'of')}" if args.shard else ""
-    config = {"run_id": run_id, "plan": rel(args.plan), "matrix_hash": plan["matrix_hash"], "split": plan["split"],
+    config = {"run_id": run_id, "plan": rel(args.plan), "plan_id": plan["plan_id"], "matrix_hash": plan["matrix_hash"],
+              "split": plan["split"], "model_assets": assets,
               "shard": args.shard, "limit": args.limit, "precision": EXPECTED_PRECISION, "jobs_in_this_run": len(jobs),
               "inputs": {t: v["sets"] for t, v in plan["tasks"].items()},
               "checkpoint_slots": {sid: {k: (str(v) if k == "path" else v) for k, v in s.items() if k != "path"} for sid, s in slots.items()},
@@ -597,8 +647,8 @@ def cmd_run(args):
         if not config_path.exists():
             raise SystemExit("Existing results lack their run configuration; use a fresh output folder")
         previous = load_json(config_path)
-        keys = ["run_id", "matrix_hash", "precision", "inputs", "checkpoint_slots", "sources", "model", "tokenizer",
-                "torch", "transformers", "gpu"]
+        keys = ["run_id", "plan_id", "matrix_hash", "precision", "inputs", "checkpoint_slots", "sources", "model",
+                "model_assets", "tokenizer", "torch", "transformers", "gpu"]
         if any(previous.get(k) != config.get(k) for k in keys):
             raise SystemExit("Resume provenance differs (source/data/checkpoint/model/precision); use a fresh output")
     dump_json(config_path, config)
@@ -606,7 +656,7 @@ def cmd_run(args):
     print(f"{len(jobs)} jobs in this run, {len(jobs) - len(todo)} already complete", flush=True)
     for n, j in enumerate(todo):
         s = slots.get(j["slot"]) if j["slot"] else None
-        base = {"run_id": run_id, "run_config_id": config_path.name, "plan_matrix_hash": plan["matrix_hash"],
+        base = {"run_id": run_id, "run_config_id": config_path.name, "plan_id": plan["plan_id"], "plan_matrix_hash": plan["matrix_hash"],
                 "checkpoint_slot": j["slot"], "code_commit": git["commit"], "model_revision": MODEL_REVISION,
                 "case_manifest_id": j["prompt_version"], "execution_method": "rl" if s else j["method_id"],
                 **({k: s[k] for k in ("checkpoint_id", "checkpoint_sha256", "training_stage", "training_setting",
@@ -657,6 +707,9 @@ def cmd_score(args):
     rows = [r for p in args.results for r in read_jsonl(p)]
     scored, counts = [], Counter()
     for r in rows:
+        if r.get("plan_id") != plan["plan_id"]:  # a row of another plan identity is never scored under this plan
+            counts["stale_plan_rows"] += 1
+            continue
         if r["status"] != "ok":
             counts["error_rows"] += 1
             continue
@@ -676,7 +729,7 @@ def cmd_score(args):
     write_jsonl(args.output, scored)
     report = {"rows": len(rows), "scored": len(scored), **counts}
     print(json.dumps(report))
-    if counts["unlabeled"]:
+    if counts["unlabeled"] or counts["stale_plan_rows"]:
         raise SystemExit(1)
 
 
@@ -689,15 +742,20 @@ def coverage(plan, jobs, rows, configs):
         if r.get("status") != "ok" or "exact_match" not in r:
             fails["unscored"] += 1
             continue
+        if r.get("plan_id") != plan["plan_id"]:  # rows of another plan identity never count toward coverage
+            fails["stale_plan_rows"] += 1
+            continue
         key = job_key(r)
         if key not in planned:
             fails["outside_plan"] += 1
             continue
         found[key].append(r)
         config = configs.get(r.get("run_config_id"))
-        if config is None or config.get("matrix_hash") != plan["matrix_hash"]:
+        if config is None or config.get("plan_id") != plan["plan_id"] or config.get("matrix_hash") != plan["matrix_hash"]:
             fails["missing_or_foreign_run_config"] += 1
             continue
+        if config.get("model_assets") != plan["expected_model_assets"]["assets"]:
+            fails["wrong_model_assets"] += 1
         if config.get("precision") != EXPECTED_PRECISION:
             fails["run_not_bf16"] += 1
         if r["checkpoint_slot"]:

@@ -15,7 +15,8 @@ from t2.protocol import POLICY_SEEDS, REGIMES  # noqa: E402
 
 P = json.loads((ROOT / "artifacts" / "t3_taskp" / "decisions.json").read_text(encoding="utf-8"))
 U = json.loads((ROOT / "artifacts" / "t3_tasku" / "decisions.json").read_text(encoding="utf-8"))
-BACKEND = {"backend": "qwen_cuda", "precision": "bf16", "model_revision": R.MODEL_REVISION}
+ASSETS = R.expected_model_assets()["assets"]
+BACKEND = {"backend": "qwen_cuda", "precision": "bf16", "model_revision": R.MODEL_REVISION, "verified_model_assets": ASSETS}
 
 
 def test_slots_are_typed_and_follow_the_t2_contract():
@@ -172,12 +173,13 @@ def test_pilot_stand_ins_only_for_validation(world, tmp_path, monkeypatch):
 # ---------------------------------------------------------------- coverage
 
 def complete_rows(plan, jobs, slots):
-    config = {"matrix_hash": plan["matrix_hash"], "precision": "bf16",
+    config = {"matrix_hash": plan["matrix_hash"], "plan_id": plan["plan_id"], "precision": "bf16", "model_assets": ASSETS,
               "checkpoint_slots": {k: {"checkpoint_id": v["checkpoint_id"], "checkpoint_sha256": v["checkpoint_sha256"]} for k, v in slots.items()}}
     rows = []
     for j in jobs:
         s = slots.get(j["slot"]) if j["slot"] else None
         rows.append({**j, "checkpoint_slot": j["slot"], "status": "ok", "exact_match": 1, "run_config_id": "run_config_x.json",
+                     "plan_id": plan["plan_id"],
                      "privileged_labels_used": j["method_id"] == "oracle",
                      **({"checkpoint_id": s["checkpoint_id"], "checkpoint_sha256": s["checkpoint_sha256"],
                          "policy_seed": s["policy_seed"], "training_precision": "bf16", "pilot_substitute": False} if s else {})})
@@ -284,3 +286,110 @@ def test_every_entry_refuses_a_stale_plan_before_loading_anything(written_plan, 
 def test_fresh_plan_passes_the_binding_check(written_plan):
     plan, jobs = R.load_plan(written_plan)
     assert plan["analysis_spec"]["canonical"] and plan["t2_decision"]["canonical"] and len(jobs) == plan["jobs"]
+
+
+# ---------------------------------------------------------------- T1 acceptance: plan identity (P1) and model assets (P2)
+
+def changed_prior_loader(monkeypatch):
+    real = R.load_json
+
+    def load(p):
+        d = real(p)
+        if str(p).replace("\\", "/").endswith("artifacts/t3_taskp/position_prior.json"):
+            d = dict(d, scores=[x * 0.5 for x in d["scores"]])
+            d["scores_hash"] = R.obj_hash(d["scores"])
+        return d
+    monkeypatch.setattr(R, "load_json", load)
+
+
+def test_changed_prior_gives_a_new_identity_and_old_rows_are_rejected(world, tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from t3.common import write_jsonl
+    import t3.common as C
+    old, jobs, idx, _, _ = world
+    slots, _ = R.resolve_slots(old, R.needed_slots(jobs), idx)
+    rows, configs = complete_rows(old, jobs, slots)
+    changed_prior_loader(monkeypatch)
+    new, new_jobs = R.build_plan("validation", 1, ["synthetic_priority"])
+    assert new["matrix_hash"] == old["matrix_hash"] and new["plan_id"] != old["plan_id"]
+    fails = R.coverage(new, new_jobs, rows, configs)
+    assert fails["stale_plan_rows"] == len(rows) and fails["missing"] == len(new_jobs)
+    # score refuses the old rows under the new plan
+    plan_path = tmp_path / "new.json"
+    R.dump_json(plan_path, new)
+    write_jsonl(R.jobs_path(plan_path), new_jobs)
+    write_jsonl(tmp_path / "old.jsonl", rows)
+    monkeypatch.setattr(R, "read_set", lambda entry, kind="inputs": [])
+    with pytest.raises(SystemExit):
+        R.cmd_score(SimpleNamespace(plan=str(plan_path), results=[str(tmp_path / "old.jsonl")], output=str(tmp_path / "s.jsonl")))
+    # resume into a folder holding the old plan's rows stops before the model is touched
+    out = tmp_path / "run"
+    out.mkdir()
+    write_jsonl(out / "results.jsonl", rows)
+
+    def sentinel(*a, **k):
+        raise AssertionError("model or tokenizer loaded for a stale resume")
+    monkeypatch.setattr(R, "verify_inputs", lambda plan, jobs: {})
+    monkeypatch.setattr(R, "scored_inputs", lambda plan, jobs: {})
+    monkeypatch.setattr(R, "resolve_slots", lambda *a, **k: ({}, {"pending": []}))
+    monkeypatch.setattr(C, "load_model", sentinel)
+    monkeypatch.setattr(C, "load_tokenizer", sentinel)
+    monkeypatch.setattr(R, "local_model_assets", sentinel)
+    args = SimpleNamespace(plan=str(plan_path), index=None, pilot_index=None, checkpoint_root=None, output=str(out), run_id=None,
+                           shard=None, limit=None, retries=0, log_every=1, allow_final=False)
+    with pytest.raises(SystemExit, match="another plan identity"):
+        R.cmd_run(args)
+
+
+def test_edited_plan_identity_is_refused(written_plan):
+    plan = R.load_json(written_plan)
+    plan["tasks"]["synthetic_priority"]["prior"]["scores_hash"] = "sha256:edited"
+    R.dump_json(written_plan, plan)
+    with pytest.raises(SystemExit, match="Plan identity"):
+        R.load_plan(written_plan)
+
+
+def test_wrong_local_model_assets_are_refused_before_loading(written_plan, tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import t3.common as C
+    fake = tmp_path / "other_snapshot"
+    fake.mkdir()
+    for name in ASSETS["verified_weights"]:
+        (fake / name).write_bytes(b"a different but valid-looking snapshot")
+    for name in ASSETS["json_files"]:
+        (fake / name).write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("R1_MODEL_DIR", str(fake))
+    with pytest.raises(SystemExit, match="not the pinned model"):
+        R.local_model_assets()
+    # same weights but a different config/tokenizer file is also a different model
+    edited = dict(ASSETS, json_files=dict(ASSETS["json_files"], **{"config.json": "0" * 64}))
+    monkeypatch.setattr(R, "local_model_assets", lambda: edited)
+
+    def sentinel(*a, **k):
+        raise AssertionError("model or tokenizer loaded from unverified assets")
+    monkeypatch.setattr(R, "verify_inputs", lambda plan, jobs: {})
+    monkeypatch.setattr(R, "scored_inputs", lambda plan, jobs: {})
+    monkeypatch.setattr(R, "resolve_slots", lambda *a, **k: ({}, {"pending": []}))
+    monkeypatch.setattr(C, "load_model", sentinel)
+    monkeypatch.setattr(C, "load_tokenizer", sentinel)
+    args = SimpleNamespace(plan=str(written_plan), index=None, pilot_index=None, checkpoint_root=None, output=str(tmp_path / "o"),
+                           run_id=None, shard=None, limit=None, retries=0, log_every=1, allow_final=False)
+    for cmd in (R.cmd_run, R.cmd_preflight):
+        with pytest.raises(SystemExit, match="model assets differ"):
+            cmd(args)
+
+
+def test_checkpoints_trained_on_other_assets_and_rows_from_other_assets_are_refused(world):
+    plan, jobs, idx, payloads, _ = world
+    main = json.loads(Path(idx["main"]).read_text(encoding="utf-8"))
+    best = str(Path(main["checkpoints"][0]["checkpoint_path"]).resolve())
+    other = dict(ASSETS, json_files=dict(ASSETS["json_files"], **{"tokenizer.json": "1" * 64}))
+    good = copy.deepcopy(payloads[best])
+    payloads[best]["backend"]["verified_model_assets"] = other
+    with pytest.raises(SystemExit):
+        R.resolve_slots(plan, R.needed_slots(jobs), idx)
+    payloads[best] = good
+    slots, _ = R.resolve_slots(plan, R.needed_slots(jobs), idx)
+    rows, configs = complete_rows(plan, jobs, slots)
+    configs["run_config_x.json"]["model_assets"] = other
+    assert R.coverage(plan, jobs, rows, configs)["wrong_model_assets"] == len(rows)

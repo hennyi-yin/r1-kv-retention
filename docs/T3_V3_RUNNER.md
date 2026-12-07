@@ -88,6 +88,10 @@ python t3_v3_analysis.py --scored OUT/scored.jsonl --run-configs OUT --output OU
 
 Every entry point (`preflight`, `run`, `score`, `check`) first refuses a stale plan: if the T2 decision, the analysis spec, a task's decisions file or position prior changed after the plan was written (canonical JSON content, so line endings do not matter), it stops before reading inputs, labels or the model.
 
+Every plan carries a `plan_id`: a hash of the jobs together with everything that changes what a row means. That covers the input/label hashes, decisions, priors, analysis spec, slots, expected model assets and source closure, so two plans with the same job list but, for example, a different prior get different identities. Run configurations and rows record the `plan_id`. Resume refuses an output folder holding rows of another identity, `score` refuses such rows (`stale_plan_rows`), and `check` neither counts them nor accepts a run configuration of another identity.
+
+The expected model assets are the `verified_model_assets` of the audited T2 training backends, whose weights equal `configs/t1_native_v2/model_assets.json`. Before the tokenizer or model is loaded, `preflight` and `run` hash `R1_MODEL_DIR` the same way (`t1_native.assets`) and refuse any difference, including a snapshot with identical weights but different config or tokenizer files. Every checkpoint's training backend must record the same assets, and `check` fails rows whose run configuration records other assets (`wrong_model_assets`).
+
 A final plan refuses to be written unless:
 
 - the Task P and Task U freezes exist, and the M2 QA final manifests match;

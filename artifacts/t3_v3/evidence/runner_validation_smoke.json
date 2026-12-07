@@ -37,7 +37,9 @@
       "rl:control": 3,
       "rl:ablation": 3
     },
-    "status": "ready"
+    "status": "ready",
+    "plan_id": "sha256:311f2f66357f9ab1da36728ed6e23a0b8e4fdcd55b01f6d099100ec347df35ea",
+    "model_assets_match_training": true
   },
   "smoke_plan": {
     "cases_per_task": 2,
@@ -64,7 +66,8 @@
       "synthetic_priority|sink_recent": 10,
       "synthetic_priority|untrained": 30
     },
-    "matrix_hash": "sha256:82a38d8d2fc21b2ba68162cc512c3c49ad74f438d209b724dbabcd990f4ddff4"
+    "matrix_hash": "sha256:82a38d8d2fc21b2ba68162cc512c3c49ad74f438d209b724dbabcd990f4ddff4",
+    "plan_id": "sha256:8b9f8f8eb1c50ea172197dfe1931b507c41136b80bb2c2a42da2fc292b5a776e"
   },
   "run": {
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
@@ -89,7 +92,9 @@
     "resume": "first 30 jobs, then a resumed run completed the remaining 398 with identical provenance",
     "rows": 428,
     "error_rows": 0,
-    "mean_ms_per_episode": 724
+    "mean_ms_per_episode": 722,
+    "rows_carry_plan_id": true,
+    "model_assets_equal_training": true
   },
   "integrity": {
     "policy_calls_after_prefix_freeze": 0,
@@ -112,7 +117,22 @@
     }
   },
   "note": "Accuracy of stand-in rows is not reported: pilots fill main/ablation/control/initial slots only to exercise loading, execution, scoring and coverage. t3_v3_analysis rejects such a batch as duplicates (one checkpoint fills several slots), as intended.",
-  "runner_sha256": "311a094df269f517e45bc72567763200283ce86afe1d0cd9d562bc0000ff2462",
+  "runner_sha256": "8a9ac1fb2e833f81d289538ab9806d2fa186e72e981ae3d5aa196c2ec7b72889",
   "training_freeze_sources_unchanged": true,
-  "rerun_after_t2_acceptance": "Rerun on the runner with the shared stale-binding guard (T2 acceptance P1); job lists and matrix hashes are unchanged."
+  "acceptance_fixes": {
+    "t2_p1_stale_bindings": "every entry point refuses a plan whose T2 decision, analysis spec, task decisions, priors or model-asset contract changed",
+    "t1_p1_plan_identity": {
+      "reproduced": "Task P prior scores halved (scores_hash updated), new 2-case plan written: matrix_hash unchanged, plan_id changed",
+      "old_plan": "refused as stale",
+      "score_old_rows_under_new_plan": "428 stale_plan_rows, 0 scored, exit 1",
+      "check_old_rows_under_new_plan": "stale_plan_rows 428, missing 428, pass false",
+      "resume_old_folder_under_new_plan": "refused before model loading"
+    },
+    "t2_p2_model_assets": {
+      "expected": "verified_model_assets of the audited T2 training backends (all equal, weights = configs/t1_native_v2/model_assets.json)",
+      "reproduced": "R1_MODEL_DIR pointed at a snapshot with identical weights but an edited config.json",
+      "preflight": "refused",
+      "run": "refused before tokenizer/model loading"
+    }
+  }
 }
