@@ -1,0 +1,138 @@
+{
+  "scope": "Validation-only engineering smoke of scripts/t3_v3_run.py with the audited v3.1 pilots standing in for every slot (pilot_substitute=true). Not an experimental result; no final case generated or read.",
+  "full_validation_plan": {
+    "jobs": 6624,
+    "jobs_by_task_method": {
+      "squad_qa|closed_book": 48,
+      "squad_qa|full_cache": 48,
+      "squad_qa|k_norm": 240,
+      "squad_qa|random": 240,
+      "squad_qa|rl": 2160,
+      "squad_qa|sink_recent": 240,
+      "synthetic_code|full_cache": 24,
+      "synthetic_code|k_norm": 120,
+      "synthetic_code|position_prior": 120,
+      "synthetic_code|random": 120,
+      "synthetic_code|rl": 360,
+      "synthetic_code|sink_recent": 120,
+      "synthetic_priority|full_cache": 24,
+      "synthetic_priority|k_norm": 120,
+      "synthetic_priority|oracle": 120,
+      "synthetic_priority|position_prior": 120,
+      "synthetic_priority|random": 120,
+      "synthetic_priority|rl": 1800,
+      "synthetic_priority|sink_recent": 120,
+      "synthetic_priority|untrained": 360
+    },
+    "matrix_hash": "sha256:aaa860601a668a6be4e6be3f8ab03dc08a326be51bef9970e794ea8861c066af",
+    "cases_verified": 144,
+    "block_scores": {
+      "position_prior": 48,
+      "oracle": 24
+    },
+    "slots_resolved": 18,
+    "roles": {
+      "untrained:main": 3,
+      "rl:main": 9,
+      "rl:control": 3,
+      "rl:ablation": 3
+    },
+    "status": "ready",
+    "plan_id": "sha256:311f2f66357f9ab1da36728ed6e23a0b8e4fdcd55b01f6d099100ec347df35ea",
+    "model_assets_match_training": true
+  },
+  "smoke_plan": {
+    "cases_per_task": 2,
+    "jobs": 428,
+    "jobs_by_task_method": {
+      "squad_qa|closed_book": 2,
+      "squad_qa|full_cache": 2,
+      "squad_qa|k_norm": 10,
+      "squad_qa|random": 10,
+      "squad_qa|rl": 90,
+      "squad_qa|sink_recent": 10,
+      "synthetic_code|full_cache": 2,
+      "synthetic_code|k_norm": 10,
+      "synthetic_code|position_prior": 10,
+      "synthetic_code|random": 10,
+      "synthetic_code|rl": 30,
+      "synthetic_code|sink_recent": 10,
+      "synthetic_priority|full_cache": 2,
+      "synthetic_priority|k_norm": 10,
+      "synthetic_priority|oracle": 10,
+      "synthetic_priority|position_prior": 10,
+      "synthetic_priority|random": 10,
+      "synthetic_priority|rl": 150,
+      "synthetic_priority|sink_recent": 10,
+      "synthetic_priority|untrained": 30
+    },
+    "matrix_hash": "sha256:82a38d8d2fc21b2ba68162cc512c3c49ad74f438d209b724dbabcd990f4ddff4",
+    "plan_id": "sha256:8b9f8f8eb1c50ea172197dfe1931b507c41136b80bb2c2a42da2fc292b5a776e"
+  },
+  "run": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "precision": "bf16",
+    "model": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "local_dir": true,
+      "file_sha256": {
+        "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+        "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+        "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "resume": "first 30 jobs, then a resumed run completed the remaining 398 with identical provenance",
+    "rows": 428,
+    "error_rows": 0,
+    "mean_ms_per_episode": 722,
+    "rows_carry_plan_id": true,
+    "model_assets_equal_training": true
+  },
+  "integrity": {
+    "policy_calls_after_prefix_freeze": 0,
+    "policy_rows_with_policy_calls": "300/300",
+    "untrained_rows_use_initial_checkpoint": [
+      "v3-pilot-shock-s7917-initial"
+    ],
+    "oracle_only_privileged": true,
+    "random_seed_matches_plan": true,
+    "check": {
+      "missing": 0,
+      "duplicate": 0,
+      "policy_cells_missing_seeds": 0
+    },
+    "check_pass": true,
+    "full_cache_em": {
+      "synthetic_priority": "2/2",
+      "synthetic_code": "2/2",
+      "squad_qa": "2/2"
+    }
+  },
+  "note": "Accuracy of stand-in rows is not reported: pilots fill main/ablation/control/initial slots only to exercise loading, execution, scoring and coverage. t3_v3_analysis rejects such a batch as duplicates (one checkpoint fills several slots), as intended.",
+  "runner_sha256": "8a9ac1fb2e833f81d289538ab9806d2fa186e72e981ae3d5aa196c2ec7b72889",
+  "training_freeze_sources_unchanged": true,
+  "acceptance_fixes": {
+    "t2_p1_stale_bindings": "every entry point refuses a plan whose T2 decision, analysis spec, task decisions, priors or model-asset contract changed",
+    "t1_p1_plan_identity": {
+      "reproduced": "Task P prior scores halved (scores_hash updated), new 2-case plan written: matrix_hash unchanged, plan_id changed",
+      "old_plan": "refused as stale",
+      "score_old_rows_under_new_plan": "428 stale_plan_rows, 0 scored, exit 1",
+      "check_old_rows_under_new_plan": "stale_plan_rows 428, missing 428, pass false",
+      "resume_old_folder_under_new_plan": "refused before model loading"
+    },
+    "t2_p2_model_assets": {
+      "expected": "verified_model_assets of the audited T2 training backends (all equal, weights = configs/t1_native_v2/model_assets.json)",
+      "reproduced": "R1_MODEL_DIR pointed at a snapshot with identical weights but an edited config.json",
+      "preflight": "refused",
+      "run": "refused before tokenizer/model loading"
+    }
+  }
+}
