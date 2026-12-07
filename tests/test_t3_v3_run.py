@@ -208,3 +208,23 @@ def test_coverage_passes_complete_and_catches_each_gap(world):
     final = dict(plan, split="final")
     pilots = [dict(r, pilot_substitute=True) if r.get("checkpoint_slot") else r for r in rows]
     assert R.coverage(final, jobs, pilots, configs)["pilot_in_final"] > 0
+
+
+def test_runner_rows_feed_the_v3_analysis(world):
+    """Rows as the runner writes them (real slots) pass the analysis audit and fill the Holm family and Task U contrast."""
+    import t3_v3_analysis as A
+    _, _, idx, _, _ = world
+    full, fjobs = R.build_plan("validation", 3, ["synthetic_priority", "synthetic_code"])
+    slots, _ = R.resolve_slots(full, R.needed_slots(fjobs), idx)
+    rows, configs = complete_rows(full, fjobs, slots)
+    for i, r in enumerate(rows):
+        s = slots.get(r["checkpoint_slot"]) if r["checkpoint_slot"] else None
+        r |= {"split": "validation", "position_stratum": ["first", "middle", "last"][i % 3], "exact_match": i % 2}
+        if s:
+            r |= {"training_setting": s["training_setting"], "training_stage": s["training_stage"]}
+    assert not any(R.coverage(full, fjobs, rows, configs).values())
+    out = A.analyze(rows, configs, {**A.load_json(A.SPEC), "bootstrap_resamples": 50})
+    assert [c["name"].split(":")[0] for c in out["holm_family"]] == ["primary", "learning", "content features"]
+    assert len(out["task_u_equivalence"]) == 1 and not out["not_run"]
+    labels = {k.split("|")[1] for k in out["main_table"]}
+    assert {"untrained:main:shock", "rl:ablation:shock", "rl:control:fixed", "rl:main:episode_random"} <= labels
