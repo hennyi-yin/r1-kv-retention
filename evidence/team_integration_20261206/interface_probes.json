@@ -1,0 +1,15 @@
+{
+  "old_vs_v3_slot_overlap": 0,
+  "v3_taskp_jobs_per_case": 116,
+  "v3_tasku_jobs_per_case": 36,
+  "runtime_guards": {
+    "untrained": "Unknown method untrained",
+    "position_prior": "block_scores are required for, and only for, position_prior and oracle",
+    "oracle": "block_scores are required for, and only for, position_prior and oracle"
+  },
+  "analysis_audit_accepts_single_seed_row": {
+    "rows": 1,
+    "precision": "bf16",
+    "checks": "complete, unique, scored, BF16 runs and checkpoints"
+  }
+}

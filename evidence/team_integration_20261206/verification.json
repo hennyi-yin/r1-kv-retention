@@ -1,0 +1,59 @@
+{
+  "reviewed_main": "184f672787c3b868eea507ad07592b0ee24cf69b",
+  "reviewed_tree": "38daf4c329736ded9cd9dc58b6d421755e8028be",
+  "merges": [
+    {
+      "number": 10,
+      "head_sha": "a78861a1c329cbe5ee52eb9776f68b0f4469deb1",
+      "merge_sha": "4bbcfc8e811904a2400cdb1ed76bef7eb8764557",
+      "tree": "0fd7f93684729a59456d542e475ad7d37e4bda04",
+      "matches_pretested_tree": true
+    },
+    {
+      "number": 9,
+      "head_sha": "4ad82b99c6aa870cab6e151bdf9710fb4cb26aee",
+      "merge_sha": "4eeb4a4015b8d8a9c5f454e546f0c209a31b2c14",
+      "tree": "e663df6bee598984d18b7701cb8f5e65783a4b46",
+      "matches_pretested_tree": true
+    },
+    {
+      "number": 12,
+      "head_sha": "ce3e919b6c07c03f38d7792a97674739a7813cd9",
+      "merge_sha": "184f672787c3b868eea507ad07592b0ee24cf69b",
+      "tree": "38daf4c329736ded9cd9dc58b6d421755e8028be",
+      "matches_pretested_tree": true
+    }
+  ],
+  "tests": {
+    "passed": 182,
+    "skipped": 1,
+    "deselected": 2,
+    "seconds": 30.39,
+    "expected_warning": "duplicate ZIP fault injection"
+  },
+  "t1_evidence": {
+    "pass": true,
+    "inventory_files": 98,
+    "profile_measured": 42,
+    "independent_reference_matches": 14,
+    "training_candidates": 17
+  },
+  "training_freeze_replay": {
+    "pass": true,
+    "outer_hashes": 24,
+    "raw_hashes": 57,
+    "canonical_runs": 2,
+    "diagnostic_predictions": 360,
+    "formal_configs": 15,
+    "source_matches": true,
+    "runtime": "Windows PyTorch 2.11.0 CPU/AVX2 under Wine; isolated offline Linux/amd64 Docker"
+  },
+  "formal_training_or_final_started_by_review": false,
+  "freeze_sha256": "73ddc8bc69967fef3264d86ef8d937888007643a09b9ac392d02df98ccbc95b0",
+  "files": {
+    "interface_probes.json": "abc9b92131360e7bb69087fe02df970b059274bef58f28bc7772f0d39bd69f68",
+    "remote_merges.json": "af596a20f0278f12c41f723243f79f943e9091029dd71a19a9700246ae9b6a7b",
+    "code_inventory.json": "6ae4875e777fe1384655f05241cafdc3914101f81b65462c931237320d89bb26",
+    "pytest.xml": "64008d0088a161dd7ee8e3d9a523f61c1bb924d5c4e5366991535309cb73e66b"
+  }
+}

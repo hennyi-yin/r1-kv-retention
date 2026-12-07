@@ -1,0 +1,2146 @@
+{
+  "reviewed_commit": "184f672787c3b868eea507ad07592b0ee24cf69b",
+  "tracked_files": 657,
+  "groups": {
+    "archived_evidence": 45,
+    "notebook": 2,
+    "active_scripts": 73,
+    "shell_entry": 2,
+    "tests": 20
+  },
+  "syntax_errors": [],
+  "files": [
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/r1_common.py",
+      "bytes": 3124,
+      "sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+      "lines": 96,
+      "functions": [
+        "runtime_device",
+        "runtime_precision",
+        "runtime_dtype",
+        "synchronize",
+        "dump",
+        "append",
+        "sha",
+        "load",
+        "metadata"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/r1_feasibility.py",
+      "bytes": 13117,
+      "sha256": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+      "lines": 164,
+      "functions": [
+        "cache_bytes",
+        "forward",
+        "distribution_diff",
+        "engineering",
+        "make_episode",
+        "episode",
+        "main"
+      ],
+      "classes": [
+        "Retainer"
+      ],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1/__init__.py",
+      "bytes": 69,
+      "sha256": "7c95f58add29c0f1495c86fda18a41b79b7179d51adf1c6984b6ae9f72f18f41",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1/gates.py",
+      "bytes": 4553,
+      "sha256": "e9f5681d6ca105cb5c72e7cd9fb21f806daa14f00a3982e1ea8d4a4b7d3dda09",
+      "lines": 68,
+      "functions": [
+        "engineering"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1/policies.py",
+      "bytes": 494,
+      "sha256": "374765aad94bd30eb1896fa598ba6949be116c2b233f2bfed2bc044c2cc638da",
+      "lines": 10,
+      "functions": [
+        "load_checkpoint"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1/queue.py",
+      "bytes": 4102,
+      "sha256": "cd87be623f4ac7c7f1f04ab5985fa96993137c7742c3cd4a5a08bec743d91c01",
+      "lines": 92,
+      "functions": [
+        "write_atomic",
+        "file_hash",
+        "cell_id",
+        "execute"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1/runtime.py",
+      "bytes": 3341,
+      "sha256": "7313e83411947350476d95e727945d6565e6e5d0174592ac8a5fd4f612acea74",
+      "lines": 60,
+      "functions": [
+        "forward",
+        "load_model",
+        "validate_case",
+        "run"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1/schedules.py",
+      "bytes": 4907,
+      "sha256": "44dd3fc92d07f03eab6a9f89f80c4ba5401b156ec70f6853900766cdd2402190",
+      "lines": 96,
+      "functions": [
+        "digest",
+        "validate_plan",
+        "make_plan",
+        "standard_specs",
+        "standard_plans",
+        "budget_stats",
+        "check_pair"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t1_native.py",
+      "bytes": 15563,
+      "sha256": "dc436d96c4862fbcde809feabcacb7af17bbc1bf46399f11fbf547a601065bca",
+      "lines": 247,
+      "functions": [
+        "sources",
+        "assets",
+        "prepare",
+        "make_cells",
+        "validate_data",
+        "main"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/__init__.py",
+      "bytes": 82,
+      "sha256": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/audit.py",
+      "bytes": 3850,
+      "sha256": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+      "lines": 57,
+      "functions": [
+        "audit_matrix"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/backends.py",
+      "bytes": 6161,
+      "sha256": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+      "lines": 118,
+      "functions": [
+        "parameter_hash"
+      ],
+      "classes": [
+        "TensorDiagnostic",
+        "RealBackend"
+      ],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/eviction.py",
+      "bytes": 4587,
+      "sha256": "4e1cd0d7a89ed9936b480ef2da18cb9075e5bbf4b0df1c927adec7dbdd6b2e57",
+      "lines": 81,
+      "functions": [
+        "compact",
+        "evict"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/policy.py",
+      "bytes": 726,
+      "sha256": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+      "lines": 20,
+      "functions": [],
+      "classes": [
+        "Retainer"
+      ],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/protocol.py",
+      "bytes": 6970,
+      "sha256": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "lines": 153,
+      "functions": [
+        "digest",
+        "read_json",
+        "write_json",
+        "chunk_plan",
+        "schedule_stats",
+        "training_schedules",
+        "task_spec",
+        "matrix",
+        "validate_config"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2/trainer.py",
+      "bytes": 11250,
+      "sha256": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+      "lines": 184,
+      "functions": [
+        "append",
+        "source_manifest",
+        "save_checkpoint",
+        "load_checkpoint",
+        "evaluate",
+        "train"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/__init__.py",
+      "bytes": 82,
+      "sha256": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/backend.py",
+      "bytes": 3460,
+      "sha256": "3375402e5ad00554e51598b02482c721a5bc0f7374fb411a52c71a504997741a",
+      "lines": 68,
+      "functions": [
+        "gate"
+      ],
+      "classes": [
+        "Backend"
+      ],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/contract.py",
+      "bytes": 6886,
+      "sha256": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+      "lines": 134,
+      "functions": [
+        "plan",
+        "budgets",
+        "matrix",
+        "validate",
+        "stream",
+        "source_identity"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/handoff.py",
+      "bytes": 6671,
+      "sha256": "5f96eddb3f159faf4665c019a93fb3e9d473dda4cd16aff9f462bf58d63946cd",
+      "lines": 89,
+      "functions": [
+        "audit"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/runtime.py",
+      "bytes": 7052,
+      "sha256": "e0688dc76d5fde2c256bd3b0238e249c120e2ff5a4d0e5b1aa1cbfe2784012f5",
+      "lines": 132,
+      "functions": [
+        "kv_bytes",
+        "run"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/tasks.py",
+      "bytes": 6676,
+      "sha256": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+      "lines": 131,
+      "functions": [
+        "scorer_version",
+        "score",
+        "context_hash",
+        "render",
+        "synthetic",
+        "validate_pair"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t2v2/training.py",
+      "bytes": 14741,
+      "sha256": "09a2efc2718361ed902e15824da0d184b89ae9ea1b56e0ed42a6a7daff25262c",
+      "lines": 247,
+      "functions": [
+        "write",
+        "save",
+        "file_hash",
+        "load_policy",
+        "make_bank",
+        "evaluate",
+        "train"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/__init__.py",
+      "bytes": 81,
+      "sha256": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/analysis.py",
+      "bytes": 29898,
+      "sha256": "2774f8de08f8db5b345f9da91ba1feb1e4bee17b6eb4de15211546437dcd95c6",
+      "lines": 524,
+      "functions": [
+        "audit",
+        "completeness",
+        "_audit_rows",
+        "mean",
+        "percentile",
+        "paired_bootstrap",
+        "is_constrained",
+        "rl_label",
+        "seed_average",
+        "seed_variation",
+        "analyze",
+        "describe",
+        "pct",
+        "markdown_tables",
+        "plots"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/common.py",
+      "bytes": 5802,
+      "sha256": "d576c4461bf77ecdd9a5f8fe9e85aa9a6ac0481a3248d2b65a7cf846c71841ab",
+      "lines": 157,
+      "functions": [
+        "canonical_json",
+        "sha256_text",
+        "sha256_file",
+        "context_hash",
+        "obj_hash",
+        "_open",
+        "read_jsonl",
+        "write_jsonl",
+        "append_jsonl",
+        "dump_json",
+        "load_json",
+        "git_state",
+        "source_hashes",
+        "model_dir",
+        "load_tokenizer",
+        "tokenizer_identity",
+        "load_model",
+        "model_identity"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/data.py",
+      "bytes": 17435,
+      "sha256": "c871c1a4db49b3d22db60157f846e0f9970b25e7d5f32ca400f8f6eb354bd47e",
+      "lines": 349,
+      "functions": [
+        "render",
+        "fit_prefix",
+        "padding_text",
+        "token_span",
+        "decode_settings",
+        "in_protected_tail",
+        "synthetic_case",
+        "synthetic_split",
+        "historical_pilot_hashes",
+        "load_squad",
+        "article_split",
+        "_contains",
+        "squad_split",
+        "_squad_case",
+        "closed_book_case",
+        "validate_pair",
+        "manifest"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/freeze.py",
+      "bytes": 12448,
+      "sha256": "6dd191fa8267d8effc8981faa23ea284f8d8179444a768abf458c73b28335273",
+      "lines": 191,
+      "functions": [
+        "freeze",
+        "build_final",
+        "materialize",
+        "matrix_jobs",
+        "export_matrix"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/matrix_run.py",
+      "bytes": 12917,
+      "sha256": "48ffc090febc01548a471eccc4bf67046bc4cc10c94488f231a27f06f5b649c3",
+      "lines": 210,
+      "functions": [
+        "slot_name",
+        "resolve_checkpoints",
+        "load_inputs",
+        "run_matrix"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/policy.py",
+      "bytes": 2528,
+      "sha256": "dc0fb4c915b12026f488e1cdb573483779d4961901a4d801d6a714dc27fb3c09",
+      "lines": 56,
+      "functions": [
+        "load_checkpoint"
+      ],
+      "classes": [
+        "BlockScorer"
+      ],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/runtime.py",
+      "bytes": 15759,
+      "sha256": "2901ce317a02f951abbfe381972a1a3a171f7ab796e69d3097eb9b6a3ecf6300",
+      "lines": 287,
+      "functions": [
+        "case_random_seed",
+        "_sync",
+        "run_episode"
+      ],
+      "classes": [
+        "Episode"
+      ],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/schedules.py",
+      "bytes": 2220,
+      "sha256": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+      "lines": 48,
+      "functions": [
+        "capacities",
+        "nominal_budget",
+        "check_matched_pair"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3/scoring.py",
+      "bytes": 2746,
+      "sha256": "b8cfb548d7767d1654db7afd157b8fa5d03ba874825063703b0785245f21bde7",
+      "lines": 72,
+      "functions": [
+        "strict_code",
+        "pilot_code",
+        "code_format_ok",
+        "normalize_answer",
+        "qa_exact",
+        "qa_f1",
+        "score"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/source/scripts/t3_run.py",
+      "bytes": 20769,
+      "sha256": "ba4cf7e02bcdedd441a1ba8ba477ef1c328bca91bcaee2db907bbe77d18c9181",
+      "lines": 384,
+      "functions": [
+        "result_key",
+        "write_split",
+        "cmd_build",
+        "cmd_build_train",
+        "cmd_evaluate",
+        "cmd_score",
+        "cmd_check",
+        "cmd_replay",
+        "cmd_analyze",
+        "cmd_select_prompts",
+        "cmd_freeze",
+        "cmd_matrix",
+        "cmd_materialize",
+        "cmd_run_matrix",
+        "main"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/tools/t1_native.py",
+      "bytes": 15563,
+      "sha256": "dc436d96c4862fbcde809feabcacb7af17bbc1bf46399f11fbf547a601065bca",
+      "lines": 247,
+      "functions": [
+        "sources",
+        "assets",
+        "prepare",
+        "make_cells",
+        "validate_data",
+        "main"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/tools/t1_native_report.py",
+      "bytes": 25459,
+      "sha256": "babd21f6dab1759ec479274750c299a82cc76bfdcdeb19562ed90ec1ae19fad8",
+      "lines": 306,
+      "functions": [
+        "gzip_rows",
+        "audit",
+        "summarize",
+        "figures",
+        "report",
+        "build",
+        "verify"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_native_v2/tools/t1_native_resume.py",
+      "bytes": 1170,
+      "sha256": "7550093e36b530e2a6702f4be5da2437eda66220962be1df57b2b5d8008562f4",
+      "lines": 22,
+      "functions": [
+        "snapshot"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_v31_pilots_20261206/driver.py",
+      "bytes": 3030,
+      "sha256": "6bd957694b406fbe37b0f3f8600209549210ffc6ff96341bc73f1b7bf39b0033",
+      "lines": 58,
+      "functions": [
+        "save",
+        "run"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_v31_pilots_20261206/package_driver.py",
+      "bytes": 10068,
+      "sha256": "76daf91a56fee9c03c8f41b1394e23f3b1f0ed35257dcaa385949def574b8c95",
+      "lines": 117,
+      "functions": [],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_v31_pilots_20261206/trained_handoff_driver.py",
+      "bytes": 2187,
+      "sha256": "2735b249f0e4350e835fdcb516d1dc40d451df4e9a1d7faa5f27c916a64fe266",
+      "lines": 38,
+      "functions": [],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "artifacts/t1_v31_readiness/harness.py",
+      "bytes": 5572,
+      "sha256": "94bc213b0393fdf53b969feb6e7f5c0736beb897906ef4e97888fe084010dd74",
+      "lines": 102,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "evidence/t2_colab_20261115/analyze_learning_and_pairs.py",
+      "bytes": 4959,
+      "sha256": "f8a6c993ba3388335490ec427ef6528b1afbfd0464b59d1bef15c927b26ae655",
+      "lines": 89,
+      "functions": [
+        "records",
+        "analyze"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "evidence/t2_colab_20261115/recovery_executed.py",
+      "bytes": 4218,
+      "sha256": "07dd7c0843c6ec55f8d6a930f577da2c3e30cb186990b66e5841d6afa0874f5f",
+      "lines": 71,
+      "functions": [
+        "run_cli",
+        "backup_stage"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "evidence/t2_t3_20261201/run_validation_diagnostics.py",
+      "bytes": 2551,
+      "sha256": "2c63140e64749702540a5f4b1e15de1a6ece30d91438ee6897e0bae0785b0e65",
+      "lines": 54,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "evidence/t2v3_review_20261203/analyze_calibration.py",
+      "bytes": 2811,
+      "sha256": "28a1d7a016be0fe81479db2225d9c4ebae9b1557fd869af3eb2790f73169726b",
+      "lines": 49,
+      "functions": [
+        "rho"
+      ],
+      "classes": [],
+      "scope": "archived_evidence"
+    },
+    {
+      "path": "notebooks/T2_M2_Colab.ipynb",
+      "bytes": 22055,
+      "sha256": "a142cca0b1cdbb415686fc688d45597274ab7a0c6ad88506a39e773c67aafb05",
+      "scope": "notebook",
+      "cells": 14
+    },
+    {
+      "path": "notebooks/T2_T3_PrefixV2.ipynb",
+      "bytes": 72431,
+      "sha256": "c3e2e5a902f612523063c557fb991d26ccef5a2ff007352675fb25bc3ac385ee",
+      "scope": "notebook",
+      "cells": 15
+    },
+    {
+      "path": "scripts/analyze_t2v2.py",
+      "bytes": 5495,
+      "sha256": "0cef8ac65d0990ae6017e0821bb0d827b1680a1eca708787db558cbaff03513d",
+      "lines": 86,
+      "functions": [
+        "read_rows",
+        "describe"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/build_t2v2_colab.py",
+      "bytes": 7329,
+      "sha256": "ec7b0c655921e8e5e89304f5a6c2b2c3679a3adb692cd2a0c203e1b4f2229d50",
+      "lines": 152,
+      "functions": [
+        "build"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/r1_common.py",
+      "bytes": 3124,
+      "sha256": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+      "lines": 96,
+      "functions": [
+        "runtime_device",
+        "runtime_precision",
+        "runtime_dtype",
+        "synchronize",
+        "dump",
+        "append",
+        "sha",
+        "load",
+        "metadata"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/r1_feasibility.py",
+      "bytes": 13117,
+      "sha256": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+      "lines": 164,
+      "functions": [
+        "cache_bytes",
+        "forward",
+        "distribution_diff",
+        "engineering",
+        "make_episode",
+        "episode",
+        "main"
+      ],
+      "classes": [
+        "Retainer"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1/__init__.py",
+      "bytes": 69,
+      "sha256": "7c95f58add29c0f1495c86fda18a41b79b7179d51adf1c6984b6ae9f72f18f41",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1/gates.py",
+      "bytes": 4553,
+      "sha256": "e9f5681d6ca105cb5c72e7cd9fb21f806daa14f00a3982e1ea8d4a4b7d3dda09",
+      "lines": 68,
+      "functions": [
+        "engineering"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1/policies.py",
+      "bytes": 519,
+      "sha256": "112100e3ffc91c1640e7fbb32cc720b76f80259044fb805adaa7cb0023647729",
+      "lines": 10,
+      "functions": [
+        "load_checkpoint"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1/queue.py",
+      "bytes": 4102,
+      "sha256": "cd87be623f4ac7c7f1f04ab5985fa96993137c7742c3cd4a5a08bec743d91c01",
+      "lines": 92,
+      "functions": [
+        "write_atomic",
+        "file_hash",
+        "cell_id",
+        "execute"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1/runtime.py",
+      "bytes": 3363,
+      "sha256": "d82679f04783e23ba27da7b0c3fe7a0ac3dc7686b5981b3f7a02095657bc9740",
+      "lines": 60,
+      "functions": [
+        "forward",
+        "load_model",
+        "validate_case",
+        "run"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1/schedules.py",
+      "bytes": 4907,
+      "sha256": "44dd3fc92d07f03eab6a9f89f80c4ba5401b156ec70f6853900766cdd2402190",
+      "lines": 96,
+      "functions": [
+        "digest",
+        "validate_plan",
+        "make_plan",
+        "standard_specs",
+        "standard_plans",
+        "budget_stats",
+        "check_pair"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1_native.py",
+      "bytes": 15601,
+      "sha256": "49fc81a68bced8b9a709752340c85266dbb20e0e94d169bcadffc7df577067d9",
+      "lines": 247,
+      "functions": [
+        "sources",
+        "assets",
+        "prepare",
+        "make_cells",
+        "validate_data",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1_native_report.py",
+      "bytes": 25459,
+      "sha256": "babd21f6dab1759ec479274750c299a82cc76bfdcdeb19562ed90ec1ae19fad8",
+      "lines": 306,
+      "functions": [
+        "gzip_rows",
+        "audit",
+        "summarize",
+        "figures",
+        "report",
+        "build",
+        "verify"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1_native_resume.py",
+      "bytes": 1170,
+      "sha256": "7550093e36b530e2a6702f4be5da2437eda66220962be1df57b2b5d8008562f4",
+      "lines": 22,
+      "functions": [
+        "snapshot"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1_v31_readiness.py",
+      "bytes": 5572,
+      "sha256": "94bc213b0393fdf53b969feb6e7f5c0736beb897906ef4e97888fe084010dd74",
+      "lines": 102,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t1_v31_verify.py",
+      "bytes": 5398,
+      "sha256": "e5e1d2e7009ebc569ec607d4df1ee2fb19c7850fa33a1117bd2dd4ae222f99ce",
+      "lines": 94,
+      "functions": [
+        "verify"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/__init__.py",
+      "bytes": 82,
+      "sha256": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/audit.py",
+      "bytes": 3850,
+      "sha256": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+      "lines": 57,
+      "functions": [
+        "audit_matrix"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/backends.py",
+      "bytes": 6161,
+      "sha256": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+      "lines": 118,
+      "functions": [
+        "parameter_hash"
+      ],
+      "classes": [
+        "TensorDiagnostic",
+        "RealBackend"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/block_ops.py",
+      "bytes": 2962,
+      "sha256": "59af3452781e09496d1d3a52ed5a10b13a4727789d9ffff5bb8c4776a743fca2",
+      "lines": 65,
+      "functions": [
+        "block_layout",
+        "segment_mean",
+        "segment_max",
+        "block_rms",
+        "legacy_features"
+      ],
+      "classes": [
+        "BlockLayout"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/eviction.py",
+      "bytes": 7083,
+      "sha256": "8e18d2519ec4cd7e4564d338c00d543c9c8eb351dc3c3c31fe9d80fd58b8fd32",
+      "lines": 143,
+      "functions": [
+        "compact",
+        "evict"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/policy.py",
+      "bytes": 726,
+      "sha256": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+      "lines": 20,
+      "functions": [],
+      "classes": [
+        "Retainer"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/protocol.py",
+      "bytes": 6970,
+      "sha256": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "lines": 153,
+      "functions": [
+        "digest",
+        "read_json",
+        "write_json",
+        "chunk_plan",
+        "schedule_stats",
+        "training_schedules",
+        "task_spec",
+        "matrix",
+        "validate_config"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2/trainer.py",
+      "bytes": 11250,
+      "sha256": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+      "lines": 184,
+      "functions": [
+        "append",
+        "source_manifest",
+        "save_checkpoint",
+        "load_checkpoint",
+        "evaluate",
+        "train"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2_analyze_pilot.py",
+      "bytes": 10482,
+      "sha256": "b828c0dbe8067894a9ba9fb9fcb63d25dea119e6fa54466c84f221109313ecc0",
+      "lines": 174,
+      "functions": [
+        "read",
+        "sha",
+        "inspect",
+        "summarize"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2_run.py",
+      "bytes": 13142,
+      "sha256": "919618719483052ce56d7fbc9c917c9b812626d9788b137f34b5127ae4eae19d",
+      "lines": 255,
+      "functions": [
+        "preflight",
+        "prepare",
+        "positive_control",
+        "smoke",
+        "gate",
+        "pilot_evaluate",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2_t3_export.py",
+      "bytes": 5193,
+      "sha256": "af1ade5dbe6c648df89be3d5b75c8ca0f5bf7b52a4d488d0efa3edc07bcc366f",
+      "lines": 80,
+      "functions": [
+        "export"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2_v31_freeze.py",
+      "bytes": 16661,
+      "sha256": "86643b9b51bd2403ac8fd19a54780ac1efd26e9527fb14040000a8d6870f247d",
+      "lines": 301,
+      "functions": [
+        "sha",
+        "blob",
+        "load",
+        "write",
+        "close",
+        "unpack",
+        "baseline_evidence",
+        "check_decisions",
+        "replay",
+        "normalized_freeze",
+        "normalized_diagnosis",
+        "build",
+        "verify",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/__init__.py",
+      "bytes": 82,
+      "sha256": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/backend.py",
+      "bytes": 3460,
+      "sha256": "3375402e5ad00554e51598b02482c721a5bc0f7374fb411a52c71a504997741a",
+      "lines": 68,
+      "functions": [
+        "gate"
+      ],
+      "classes": [
+        "Backend"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/contract.py",
+      "bytes": 6886,
+      "sha256": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+      "lines": 134,
+      "functions": [
+        "plan",
+        "budgets",
+        "matrix",
+        "validate",
+        "stream",
+        "source_identity"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/handoff.py",
+      "bytes": 6671,
+      "sha256": "5f96eddb3f159faf4665c019a93fb3e9d473dda4cd16aff9f462bf58d63946cd",
+      "lines": 89,
+      "functions": [
+        "audit"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/runtime.py",
+      "bytes": 7408,
+      "sha256": "0038211ef32c1c00ebd8377420410beb20d406676d11db21e4fd4eca2b670ac4",
+      "lines": 137,
+      "functions": [
+        "kv_bytes",
+        "run"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/tasks.py",
+      "bytes": 6676,
+      "sha256": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+      "lines": 131,
+      "functions": [
+        "scorer_version",
+        "score",
+        "context_hash",
+        "render",
+        "synthetic",
+        "validate_pair"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2/training.py",
+      "bytes": 14741,
+      "sha256": "09a2efc2718361ed902e15824da0d184b89ae9ea1b56e0ed42a6a7daff25262c",
+      "lines": 247,
+      "functions": [
+        "write",
+        "save",
+        "file_hash",
+        "load_policy",
+        "make_bank",
+        "evaluate",
+        "train"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v2_run.py",
+      "bytes": 14138,
+      "sha256": "7231271b5ef5c2364f5227669235df70da8b577eb5416848352b7764826b3eec",
+      "lines": 223,
+      "functions": [
+        "prepare",
+        "diagnose",
+        "queue",
+        "evaluate_cases",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/__init__.py",
+      "bytes": 78,
+      "sha256": "f308c7d6663e7f070abee2720558bbe5817b2264d62cc1ad15a5482ca23cc67d",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/acceptance.py",
+      "bytes": 2997,
+      "sha256": "d5e5c15485bd8259552dd54b66bbd6fc6efd381c81f0f5c99de0d8e23061ea38",
+      "lines": 35,
+      "functions": [
+        "assess_pilot"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/audit.py",
+      "bytes": 7958,
+      "sha256": "39d24ba18c1a550dd4f9e280144d130b23cb036a9696018c2011a909edb18849",
+      "lines": 118,
+      "functions": [
+        "_rows",
+        "verify_run"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/contract.py",
+      "bytes": 5600,
+      "sha256": "28ab2e5983d1a1b60222da8890b5bf5ef855c2a6ab19ff6a6a92c3aa8e97c0cc",
+      "lines": 87,
+      "functions": [
+        "matrix",
+        "validate",
+        "group_stream",
+        "source_identity"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/cpu_backend.py",
+      "bytes": 1537,
+      "sha256": "a2a9568abd3b117c86c294474400c5090accb1a4ce6847f6d5d1e1f3aaeb1d5e",
+      "lines": 37,
+      "functions": [
+        "fixture_forward"
+      ],
+      "classes": [
+        "FixtureModel",
+        "FixtureCache",
+        "CPUFixture"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/data.py",
+      "bytes": 3437,
+      "sha256": "c22e1c71f5f2d1451ba59aff2cc6f1065c2bf37a238e34b0ab696c42ca303d50",
+      "lines": 66,
+      "functions": [
+        "data_provenance",
+        "published_split",
+        "make_bank"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/evaluation.py",
+      "bytes": 11526,
+      "sha256": "6bbdc09bdc53020f41031c719c35733675e2e2b02446b83c01c4aab64cd5cf90",
+      "lines": 178,
+      "functions": [
+        "correlation",
+        "_load_runs",
+        "_key",
+        "summarize_rows",
+        "diagnose",
+        "verify_diagnosis"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/execution.py",
+      "bytes": 747,
+      "sha256": "e4811c9f313dacc16015d79d4e11441e0f0748f8cc74f45d5df3d7c466c761ca",
+      "lines": 15,
+      "functions": [
+        "execution_settings"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/features.py",
+      "bytes": 2748,
+      "sha256": "a91366d3c0b6c7cd738619723ae51ce6d5bff9be3e2ecf0d5c7793468112328d",
+      "lines": 55,
+      "functions": [
+        "fixed_projection",
+        "raw_features",
+        "normalize_candidates"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/freeze.py",
+      "bytes": 3987,
+      "sha256": "920dd9564e08170779b17843e651cb3319de0927e8a3c1e6955e681e00be9686",
+      "lines": 59,
+      "functions": [
+        "create",
+        "verify"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/handoff.py",
+      "bytes": 3471,
+      "sha256": "137b4dfce6413845537c475527c6f1bcd677a52287a40e761799468936643754",
+      "lines": 51,
+      "functions": [
+        "audit"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/objective.py",
+      "bytes": 1327,
+      "sha256": "846fe2062ee19ef09f759f72630c2a76be797acd4193058339aa8b87d603b0af",
+      "lines": 25,
+      "functions": [
+        "group_advantages",
+        "group_objective"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/policy.py",
+      "bytes": 2020,
+      "sha256": "5c0e7e6890d3dd322668964d94db3d4db6c3844129417594e358ba9b663c1c91",
+      "lines": 46,
+      "functions": [],
+      "classes": [
+        "RetainerV3"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/rollout.py",
+      "bytes": 3653,
+      "sha256": "a74b36025b13366af46ae6a627bade2ad3f4faabd9419640cd3293c1acca85a5",
+      "lines": 54,
+      "functions": [
+        "validate_row"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/runtime.py",
+      "bytes": 1208,
+      "sha256": "10e0d7b746f9bdf2a2464bee3cc2f329538c6604d3b106abd2557c92da200233",
+      "lines": 25,
+      "functions": [
+        "run"
+      ],
+      "classes": [
+        "Backend"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/storage.py",
+      "bytes": 5616,
+      "sha256": "3f51584965f52d26f07188150ac56def6832cda68a37da7ef0e9124d2ea34b4d",
+      "lines": 131,
+      "functions": [
+        "run_lock",
+        "save_checkpoint",
+        "initialize",
+        "verify_journal",
+        "quarantine_uncommitted",
+        "commit_update",
+        "artifact_hashes",
+        "verify_artifacts"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/task_adapter.py",
+      "bytes": 6158,
+      "sha256": "e51e74d67baf7d0dc81c103573c917aa89f7d151f697e9e8ccba261f75ac1679",
+      "lines": 103,
+      "functions": [
+        "uniform",
+        "make_case",
+        "validate_reward_pair",
+        "proxy_reward",
+        "strict_em"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/tasks.py",
+      "bytes": 15787,
+      "sha256": "a4af4d818913a58520db947ade2bf93f5afdaaa63e2714173dae5210ae6e69c9",
+      "lines": 269,
+      "functions": [
+        "_pad",
+        "_digit_span",
+        "third_of",
+        "stratum_weights",
+        "prompt_version_of",
+        "synthetic_priority",
+        "score",
+        "askable_retained",
+        "_ints",
+        "_digits",
+        "validate_pair"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3/training.py",
+      "bytes": 20465,
+      "sha256": "9ac0ca3ce928b876423de16d690f92720041abb7255388614c2387f7351df525",
+      "lines": 317,
+      "functions": [
+        "projection_hash",
+        "new_policy",
+        "load_policy",
+        "evaluate",
+        "_provenance",
+        "_write_rows",
+        "train",
+        "_train_locked"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t2v3_run.py",
+      "bytes": 10289,
+      "sha256": "c9feeb116fae930801f4d33f77932641234302b269036dbb95eb56f3ef744367",
+      "lines": 163,
+      "functions": [
+        "prepare",
+        "real_backend",
+        "gate",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/__init__.py",
+      "bytes": 81,
+      "sha256": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+      "lines": 1,
+      "functions": [],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/analysis.py",
+      "bytes": 30077,
+      "sha256": "327e3ca432afc15ba93964585f95ceee478135515051f3f53d48367db8d23e32",
+      "lines": 524,
+      "functions": [
+        "audit",
+        "completeness",
+        "_audit_rows",
+        "mean",
+        "percentile",
+        "paired_bootstrap",
+        "is_constrained",
+        "rl_label",
+        "seed_average",
+        "seed_variation",
+        "analyze",
+        "describe",
+        "pct",
+        "markdown_tables",
+        "plots"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/baselines.py",
+      "bytes": 2274,
+      "sha256": "1d2e54f6c9b1608fba66f1861df287df491d4104dca532fc9bb427607e4a5465",
+      "lines": 46,
+      "functions": [
+        "fit_position_prior",
+        "oracle_scores",
+        "block_scores"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/common.py",
+      "bytes": 5912,
+      "sha256": "8a4b3e09feb9039c91c11b71f01f6e821e9e896b5d2a882d1627518ed186b390",
+      "lines": 159,
+      "functions": [
+        "canonical_json",
+        "sha256_text",
+        "sha256_file",
+        "context_hash",
+        "obj_hash",
+        "_open",
+        "read_jsonl",
+        "write_jsonl",
+        "append_jsonl",
+        "dump_json",
+        "load_json",
+        "git_state",
+        "source_hashes",
+        "model_dir",
+        "load_tokenizer",
+        "tokenizer_identity",
+        "load_model",
+        "model_identity"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/data.py",
+      "bytes": 17485,
+      "sha256": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
+      "lines": 349,
+      "functions": [
+        "render",
+        "fit_prefix",
+        "padding_text",
+        "token_span",
+        "decode_settings",
+        "in_protected_tail",
+        "synthetic_case",
+        "synthetic_split",
+        "historical_pilot_hashes",
+        "load_squad",
+        "article_split",
+        "_contains",
+        "squad_split",
+        "_squad_case",
+        "closed_book_case",
+        "validate_pair",
+        "manifest"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/freeze.py",
+      "bytes": 12448,
+      "sha256": "6dd191fa8267d8effc8981faa23ea284f8d8179444a768abf458c73b28335273",
+      "lines": 191,
+      "functions": [
+        "freeze",
+        "build_final",
+        "materialize",
+        "matrix_jobs",
+        "export_matrix"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/matrix_run.py",
+      "bytes": 13475,
+      "sha256": "4112305ee3eb9c18eb1b6aa19cff184268911edac6fe48648e554fdc047f89ab",
+      "lines": 217,
+      "functions": [
+        "slot_name",
+        "resolve_checkpoints",
+        "load_inputs",
+        "run_matrix"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/policy.py",
+      "bytes": 3124,
+      "sha256": "d6d78ec885ad8d680973a4b62a974dd93fd0beb34cdfe0f7aed03978276907fc",
+      "lines": 65,
+      "functions": [
+        "load_checkpoint"
+      ],
+      "classes": [
+        "BlockScorer"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/runtime.py",
+      "bytes": 15158,
+      "sha256": "842e03ec043939cd1cc3c43ac686b6ae000dd9c36a36ffcd499bc5b5253c75b9",
+      "lines": 254,
+      "functions": [
+        "case_random_seed",
+        "_sync",
+        "run_episode"
+      ],
+      "classes": [
+        "Episode"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/schedules.py",
+      "bytes": 2220,
+      "sha256": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+      "lines": 48,
+      "functions": [
+        "capacities",
+        "nominal_budget",
+        "check_matched_pair"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3/scoring.py",
+      "bytes": 2770,
+      "sha256": "034445ce4f0996964a5699a16fd11e0ffb1a5f0985868f4185d7ea8aa172cde7",
+      "lines": 72,
+      "functions": [
+        "strict_code",
+        "pilot_code",
+        "code_format_ok",
+        "normalize_answer",
+        "qa_exact",
+        "qa_f1",
+        "score"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_interop.py",
+      "bytes": 4133,
+      "sha256": "547f0086937fa01788162810e68049cbf413b13a631aee28a8dc1334569cccf0",
+      "lines": 78,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_interop_t1.py",
+      "bytes": 9816,
+      "sha256": "f0e9105904fe251e996917540f34bb21b770997c3219cc7d3ea07646170ecb99",
+      "lines": 165,
+      "functions": [
+        "t1_seed",
+        "compare",
+        "main",
+        "attribute"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_m2_stage1.sh",
+      "bytes": 742,
+      "sha256": "ab08677f0ab635b47f867474e1c4b5534523aad8098fcabf290e3bf6284d754e",
+      "scope": "shell_entry"
+    },
+    {
+      "path": "scripts/t3_m2_stage2.sh",
+      "bytes": 1281,
+      "sha256": "8edbac8b1fa2baaafae3715da24697c278ee554e218c15747daaac484042e368",
+      "scope": "shell_entry"
+    },
+    {
+      "path": "scripts/t3_run.py",
+      "bytes": 20769,
+      "sha256": "ba4cf7e02bcdedd441a1ba8ba477ef1c328bca91bcaee2db907bbe77d18c9181",
+      "lines": 384,
+      "functions": [
+        "result_key",
+        "write_split",
+        "cmd_build",
+        "cmd_build_train",
+        "cmd_evaluate",
+        "cmd_score",
+        "cmd_check",
+        "cmd_replay",
+        "cmd_analyze",
+        "cmd_select_prompts",
+        "cmd_freeze",
+        "cmd_matrix",
+        "cmd_materialize",
+        "cmd_run_matrix",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_taskp.py",
+      "bytes": 24178,
+      "sha256": "11a95b87337d1cacff0ea95fa244ee8ce936409ec94ba6096ec4ad398cda8d48",
+      "lines": 405,
+      "functions": [
+        "sources",
+        "generate",
+        "set_dir",
+        "strata",
+        "cmd_build",
+        "cmd_fit_prior",
+        "cmd_baselines",
+        "pearson",
+        "cmd_calibrate",
+        "final_hashes_elsewhere",
+        "build_final",
+        "cmd_freeze",
+        "cmd_materialize",
+        "matrix_jobs",
+        "cmd_matrix",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_tasku.py",
+      "bytes": 18749,
+      "sha256": "a0fa72916d16f7ddd7542bdf100a278190ee8c2581ed0b56dd596f98b88b4c2e",
+      "lines": 322,
+      "functions": [
+        "sources",
+        "question_weights",
+        "check_pair",
+        "generate",
+        "set_dir",
+        "strata",
+        "cmd_build",
+        "cmd_fit_prior",
+        "cmd_calibrate",
+        "other_hashes",
+        "build_final",
+        "cmd_freeze",
+        "cmd_materialize",
+        "cmd_matrix",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_v3_analysis.py",
+      "bytes": 15203,
+      "sha256": "3a3ea026187f8becc1619ceb4a695142107f21afbd881203f6dd075fd7e232ff",
+      "lines": 307,
+      "functions": [
+        "policy_identity",
+        "audit_rows",
+        "bootstrap",
+        "holm",
+        "equivalence",
+        "residency",
+        "resolve",
+        "analyze",
+        "_schedule_contrast",
+        "main"
+      ],
+      "classes": [
+        "Table"
+      ],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "scripts/t3_v3_squad_check.py",
+      "bytes": 5225,
+      "sha256": "bebd1271ceaf1f14285b7ea4d0d04fcf7fcd0b3067c5be23532c626163259e49",
+      "lines": 90,
+      "functions": [
+        "summarize",
+        "main"
+      ],
+      "classes": [],
+      "scope": "active_scripts"
+    },
+    {
+      "path": "tests/test_colab_notebook.py",
+      "bytes": 10992,
+      "sha256": "63365bf8766c5877b8cc6e08c0e04b7fccf8c42ae02016fb2cd236b010db74b6",
+      "lines": 226,
+      "functions": [
+        "cell",
+        "colab_mock",
+        "source_zip",
+        "test_repeated_upload_preserves_existing_workspace_and_verifies_source",
+        "test_upload_rejects_modified_or_escaping_package",
+        "test_repeated_setup_keeps_outputs_and_records_active_run",
+        "saved_run",
+        "test_evaluation_recovers_globals_without_retraining_and_reuses_complete_evaluations",
+        "test_download_recovers_globals_even_when_source_is_missing",
+        "test_evaluation_explains_missing_runtime_files_before_launching_jobs",
+        "test_completed_gate_is_reused_only_for_identical_source_and_precision",
+        "test_completed_training_is_not_repeated_and_source_changes_block_reuse"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t1_native.py",
+      "bytes": 5927,
+      "sha256": "34374842ed397ad0b995195e2e719554dec2c0cd97a9b6735f7bf00c25b9d7e2",
+      "lines": 114,
+      "functions": [
+        "native",
+        "test_native_checkpoint_boundary_precision_and_history",
+        "test_pilot_index_cannot_fill_main_matrix",
+        "test_main_index_validates_checkpoint_payload_and_unique_seeds",
+        "test_native_episode_precision_rejects_transfer",
+        "test_schedule_pair_and_external_events",
+        "test_profile_matrix_keeps_tasks_and_references_separate",
+        "test_atomic_queue_retries_only_failed_and_rejects_tamper",
+        "test_queue_exclusive_lock"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2_pilot_analysis.py",
+      "bytes": 4280,
+      "sha256": "5367e2d4ebdf8aca5cdd6acf2d0abeeebd64a6978c4592437573954a8f6b8ef4",
+      "lines": 77,
+      "functions": [
+        "fixture",
+        "test_pilot_keeps_case_and_seed_counts_separate",
+        "test_pilot_rejects_bad_joins_and_mismatched_provenance",
+        "test_pilot_rejects_unmatched_early_late_budget"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2_protocol.py",
+      "bytes": 7130,
+      "sha256": "c8f9aca8a49c611045d73ff8c0c00ebb958cf81ee862b783d7bd544d77f9d08b",
+      "lines": 148,
+      "functions": [
+        "test_token_weighted_pair_including_partial_chunks",
+        "test_nine_jobs_and_independent_seed_namespaces",
+        "test_nonfinite_optimizer_configuration_is_rejected",
+        "test_physical_compaction_protection_and_no_recovery",
+        "test_action_rng_isolated_and_target_not_in_features",
+        "test_checkpoint_and_backend_identity_are_enforced",
+        "test_permutation_equivariance",
+        "test_history_ablation_only_zeros_change_feature",
+        "test_audit_cannot_mark_missing_real_runs_complete",
+        "test_reinforce_has_correct_gradient_direction"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2_review.py",
+      "bytes": 5661,
+      "sha256": "5805a1f6f3b171f96499593476815d901e94b4704b2ba67b329f1355b24bdb1f",
+      "lines": 107,
+      "functions": [
+        "development_checkpoint",
+        "natural_record",
+        "export_fixture",
+        "test_natural_export_cannot_relabel_unknown_scores",
+        "test_export_rejects_conflicting_prompt_versions",
+        "test_utf8_export_preserves_score_and_versions",
+        "test_synthetic_export_rejects_wrong_scorer",
+        "test_external_unicode_QA_records_actual_task_provenance"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2_v31_freeze.py",
+      "bytes": 5601,
+      "sha256": "105cd554045113fab3313e9968b7a38027037cf2a47f23b148cb5300ca06673e",
+      "lines": 106,
+      "functions": [
+        "evidence",
+        "test_baselines_are_selected_independently_from_validation_predictions",
+        "test_scope_or_analysis_changes_cannot_reuse_the_approved_decision",
+        "test_task_u_equivalence_uses_its_own_baseline_in_the_actual_analyzer",
+        "archive",
+        "test_archive_is_checked_before_any_extraction",
+        "test_relocation_does_not_mask_gate_or_score_corruption",
+        "test_delivered_receipt_binds_exact_files_and_rejects_corruption"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v2_integration.py",
+      "bytes": 14298,
+      "sha256": "8b73ca0933e216c4d378d973e54cea7cd5471b14e2462a656b99b345a9736eab",
+      "lines": 281,
+      "functions": [
+        "test_t3_paired_budget_and_common_chunks",
+        "test_strict_ascii_reward",
+        "test_natural_alias_normalization_and_empty_answer",
+        "test_training_pool_replay_and_capacity_mix",
+        "cache",
+        "fake_forward",
+        "case",
+        "test_policy_stops_at_prefix_query_writes_can_exceed_cap_and_labels_are_hidden",
+        "test_max_norm_direction_and_diagnostic_min_direction_share_eligibility",
+        "test_future_question_cannot_change_prefix_actions",
+        "test_actual_occupancy_reproduces_T3_worked_schedule_before_query",
+        "test_pinned_local_tokenizer_replays_non_thinking_prompt_and_keeps_evidence",
+        "test_plain_and_code_cue_configs_cannot_be_merged_into_one_matrix",
+        "test_atomic_resume_replays_without_duplicates_and_matches_uninterrupted_weights",
+        "test_external_T3_cases_are_scored_without_labels_reaching_runner",
+        "test_T3_export_preserves_scores_and_rejects_duplicate_joins"
+      ],
+      "classes": [
+        "TinyFrozen",
+        "TinyTokenizer",
+        "FakeBackend"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v2_notebook.py",
+      "bytes": 1241,
+      "sha256": "a9623146b268764fc22bdbca531247784f541be93913509301c2c778649c0d71",
+      "lines": 30,
+      "functions": [
+        "test_embedded_source_is_exact_and_rejects_corruption"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v3_core.py",
+      "bytes": 12104,
+      "sha256": "307d4f92699887b214cd01f3838a9a0b07f195a204f433caa77e35e38b8036a5",
+      "lines": 228,
+      "functions": [
+        "single_thread",
+        "cache_for",
+        "reference_features",
+        "test_vectorized_features_match_independent_mask_reference_with_holes",
+        "test_candidate_only_normalization_singleton_constant_state_and_masks",
+        "test_projection_buffer_temperature_and_gradient_isolation",
+        "test_ablation_has_same_parameters_and_cannot_observe_content_even_direct_forward",
+        "test_cheap_baselines_skip_rms_and_content_and_gather_once",
+        "test_v2_greedy_actions_match_old_recompute_reference",
+        "test_group_baseline_exact_expected_gradient_is_unbiased",
+        "test_observable_content_positive_control_learns_with_group_baseline",
+        "test_proxy_counts_all_spans_and_ignores_future_target",
+        "test_matrices_grouped_schedules_and_ablations",
+        "test_cpu_evidence_cannot_approve_gpu_pilot",
+        "test_v3_sequential_sampling_log_probability_matches_per_delete_reference",
+        "test_published_candidate_configs_match_current_declared_matrix"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v3_integration.py",
+      "bytes": 11862,
+      "sha256": "1ae661cb5da8b79982e8cb54c245441dd6006adc566849ff73f9ad2a7d9aaf11",
+      "lines": 217,
+      "functions": [
+        "case",
+        "single_thread",
+        "fixture_bank",
+        "test_proxy_runner_never_forwards_query_and_future_query_cannot_change_features",
+        "test_atomic_group_resume_matches_whole_run_and_loads_in_T1_T3",
+        "test_validation_generates_answers_not_proxy_and_final_labels_stay_closed",
+        "test_missing_main_index_and_fixture_cannot_be_a_real_pilot",
+        "test_validation_diagnosis_deduplicates_baselines_and_cannot_freeze_mock_results",
+        "test_v3_dependencies_and_strict_Task_P_scoring_are_in_T3_provenance",
+        "test_freeze_requires_passing_real_pilots_and_exact_source_and_job"
+      ],
+      "classes": [
+        "Tokenizer"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v3_published_data.py",
+      "bytes": 3073,
+      "sha256": "35a22507cd7b8bec2493810bfc941a2013f332ba4cc01cd3696ec4bf6b76691f",
+      "lines": 65,
+      "functions": [
+        "tok",
+        "test_T2_bank_is_exactly_T3_published_data_and_reward_stays_equal_weight",
+        "test_corrupted_published_manifest_is_rejected",
+        "test_nan_auxiliary_weights_and_forged_gold_are_rejected_by_real_validator",
+        "test_source_identity_binds_current_T1_T3_dependencies"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v3_reliability.py",
+      "bytes": 12090,
+      "sha256": "d564cbcced76062b50911cd5b2a4664d01768cd378fae786a011922601bd1f9e",
+      "lines": 233,
+      "functions": [
+        "single_thread",
+        "fixture_bank",
+        "test_streamed_group_gradients_equal_full_batch_without_cross_case_baseline",
+        "test_rewards_detach_and_zero_variance_only_leaves_entropy_regularization",
+        "test_only_one_optimizer_step_per_update_and_completed_resume_is_immutable",
+        "test_resume_rejects_corruption_in_any_committed_update",
+        "test_uncommitted_checkpoint_is_quarantined_and_replayed_exactly",
+        "test_validation_failure_after_step_resumes_from_last_committed_update",
+        "test_active_lock_and_corrupted_complete_outputs_cannot_be_overwritten",
+        "test_bad_rollout_is_rejected_before_reward",
+        "test_invalid_training_row_never_commits_and_fixture_needs_explicit_scope",
+        "test_diagnostic_scores_are_recomputed_from_hash_bound_predictions",
+        "test_semantic_audit_rejects_rehashed_but_uncommitted_validation_score",
+        "test_resume_rejects_changed_numerical_execution_settings",
+        "test_training_rejects_frozen_model_left_in_train_mode",
+        "test_declared_precision_cannot_relabel_actual_frozen_model_dtype"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t2v3_tasks.py",
+      "bytes": 7007,
+      "sha256": "9993175aa6cdd22d48cf8c8e06a9526c0144c3fc9e22097b9d47a707cebd0c8d",
+      "lines": 135,
+      "functions": [
+        "tok",
+        "test_layout_is_one_line_per_16_token_block",
+        "test_labels_point_at_active_codes",
+        "test_proxy_reward_counts_fully_kept_active_codes",
+        "test_deterministic_ids_and_split_isolation",
+        "test_strata_cycle_and_alt_wording",
+        "test_strict_scorer",
+        "test_uniform_control_proxy_spans_cover_all_32_records",
+        "_broken",
+        "test_validator_rejects_wrong_gold_empty_query_and_non_greedy_decoding",
+        "test_stratum_weights_are_the_question_distribution"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_baselines.py",
+      "bytes": 3057,
+      "sha256": "cef514639303e98fb2a8b53ddfdecddc78a07c3b063e91e4d2eb1d832d55f4e1",
+      "lines": 65,
+      "functions": [
+        "filled_cache",
+        "dropped_blocks",
+        "test_scores_mode_evicts_lowest_eligible_blocks_oldest_first_on_ties",
+        "test_oracle_keeps_active_blocks",
+        "test_position_prior_uses_train_weights_only",
+        "test_runtime_requires_scores_exactly_for_scored_methods"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_data.py",
+      "bytes": 4060,
+      "sha256": "5b8974cd15e3a0f9b82dbdc2d2605ae7b5a6bfffb17d3f8319e4609881f451e3",
+      "lines": 86,
+      "functions": [
+        "tok",
+        "test_synthetic_prompt_replay_and_span",
+        "test_synthetic_strata_balanced_and_deterministic",
+        "test_prompt_variants_share_prefix",
+        "test_splits_disjoint",
+        "test_squad_article_disjoint_and_alias_isolation"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_matrix.py",
+      "bytes": 4038,
+      "sha256": "b5218f6b775a36e28fdee832d930fa710f5a7aa0ad3317e1f5562067ddcf4e6b",
+      "lines": 69,
+      "functions": [
+        "rl_row",
+        "test_matrix_jobs_layout_and_seeds",
+        "test_seed_average_keeps_settings_separate_and_averages_seeds",
+        "test_seed_variation_pairs_within_checkpoint",
+        "test_matrix_audit_reports_a_checkpoint_that_never_ran"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_scoring.py",
+      "bytes": 3236,
+      "sha256": "655629233848bb854306eb1d4bb1f106936fce5fb3c7f2967b7149e3208fea30",
+      "lines": 82,
+      "functions": [
+        "test_strict_code_protocol_examples",
+        "test_pilot_rule_differs_from_strict",
+        "test_qa_normalization_protocol_examples",
+        "test_qa_f1_secondary",
+        "test_score_dispatch_and_alias_validation",
+        "test_schedules_match_protocol_worked_example",
+        "test_protocol_aligned_block_occupancy_example",
+        "test_bootstrap_strata_and_clusters"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_taskp.py",
+      "bytes": 1790,
+      "sha256": "dd3a44d8d1afb3a11896f44b74288ee8b151ecb49fdab6362250e7c7894c22fa",
+      "lines": 39,
+      "functions": [
+        "test_decisions_match_the_v3_plan",
+        "test_job_matrix_layout",
+        "test_pearson"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_tasku.py",
+      "bytes": 3410,
+      "sha256": "09c68801c3cea965d35dae84650d135bf78d1fa234228dda01ac6af5be8cda56",
+      "lines": 74,
+      "functions": [
+        "tok",
+        "test_decisions_follow_v3_and_leave_task_p_untouched",
+        "test_question_weights_are_the_generator_distribution",
+        "test_pairs_replay_through_t2_and_reject_forgeries",
+        "test_published_sets_match_their_manifests",
+        "test_job_matrix_layout"
+      ],
+      "classes": [],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_t3_v3_analysis.py",
+      "bytes": 6094,
+      "sha256": "c91859b147b76a59b1b983da41830feab4d88e2d80067dac651b60a6e311bd8b",
+      "lines": 118,
+      "functions": [
+        "make_rows",
+        "spec_with_baseline",
+        "test_non_bf16_runs_or_checkpoints_reject_the_batch",
+        "test_bootstrap_matches_the_t3_m2_implementation",
+        "test_holm_step_down",
+        "test_equivalence_verdicts",
+        "test_tables_average_seeds_and_keep_references_apart",
+        "test_family_waits_for_the_validation_selected_baseline",
+        "test_missing_policies_are_listed_not_dropped"
+      ],
+      "classes": [],
+      "scope": "tests"
+    }
+  ],
+  "reviewed_tree": "38daf4c329736ded9cd9dc58b6d421755e8028be",
+  "scope_note": "All tracked code files read and inventoried; active v3 training/runtime/data/runner/scoring/analysis call chains reviewed in detail; no new CUDA training/final execution."
+}
