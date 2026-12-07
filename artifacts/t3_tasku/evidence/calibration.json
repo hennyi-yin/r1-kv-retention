@@ -53,16 +53,16 @@
     ]
   },
   "git": {
-    "commit": "61c2032192c02d9adcc62cedaf0f76bdf6d6fe82",
-    "dirty_tracked_sources": true
+    "commit": "184f672787c3b868eea507ad07592b0ee24cf69b",
+    "dirty_tracked_sources": false
   },
   "sources": {
     "scripts/t3_tasku.py": "a0fa72916d16f7ddd7542bdf100a278190ee8c2581ed0b56dd596f98b88b4c2e",
-    "scripts/t2v3/task_adapter.py": "9e7769f6a00baf8b1512606323c83d4e4381cf98150708bd8e445d502b291ba6",
+    "scripts/t2v3/task_adapter.py": "e51e74d67baf7d0dc81c103573c917aa89f7d151f697e9e8ccba261f75ac1679",
     "scripts/t2v2/tasks.py": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
     "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
     "scripts/t3/data.py": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
-    "scripts/t3/common.py": "18b99ce722bf96f12ef07cb833e5913e7df9464ec9db3d249018fd7c1ee650e1",
+    "scripts/t3/common.py": "8a4b3e09feb9039c91c11b71f01f6e821e9e896b5d2a882d1627518ed186b390",
     "scripts/t3/baselines.py": "1d2e54f6c9b1608fba66f1861df287df491d4104dca532fc9bb427607e4a5465",
     "scripts/t3/runtime.py": "842e03ec043939cd1cc3c43ac686b6ae000dd9c36a36ffcd499bc5b5253c75b9",
     "scripts/t2/eviction.py": "8e18d2519ec4cd7e4564d338c00d543c9c8eb351dc3c3c31fe9d80fd58b8fd32"
