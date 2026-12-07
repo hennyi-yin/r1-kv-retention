@@ -1,0 +1,40 @@
+{
+  "PR14_metadata_checks_pass": true,
+  "records": {
+    "taskp": {
+      "cases": 96,
+      "strata": {
+        "first": 32,
+        "last": 32,
+        "middle": 32
+      },
+      "source_hashes_match": true,
+      "calibration_hash_match": true,
+      "metadata_overlap_recomputed": 0,
+      "final_content_generated_or_read": false
+    },
+    "tasku": {
+      "cases": 96,
+      "strata": {
+        "first": 32,
+        "last": 32,
+        "middle": 32
+      },
+      "source_hashes_match": true,
+      "calibration_hash_match": true,
+      "metadata_overlap_recomputed": 0,
+      "final_content_generated_or_read": false
+    }
+  },
+  "P_U_final_context_overlap": 0,
+  "TaskU_calibration_scores_predictions_unchanged": true,
+  "training_source_hashes_match": 57,
+  "published_nonfinal_labels_checked": 1065,
+  "final_job_counts_from_metadata": {
+    "synthetic_priority": 11136,
+    "synthetic_code": 3456,
+    "squad_qa": 5952
+  },
+  "total_final_jobs": 20544,
+  "final_data_materialized": false
+}

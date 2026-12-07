@@ -1,0 +1,34 @@
+{
+  "PR13_head": "b427f0db3477864fc9c96904c10a3ea1a4a12fe6",
+  "PR14_head": "43bd1c2d3396cfd5af06bd7c0cfc935c160a949f",
+  "T2_recheck": "pass",
+  "P1_status": "closed",
+  "binding_guard_missing": false,
+  "tests": {
+    "passed": 212,
+    "skipped": 1,
+    "deselected": 2,
+    "seconds": 31.1
+  },
+  "training_source_hashes_unchanged": 57,
+  "T1_evidence_pass": true,
+  "target_GPU_smoke_executed_here": false,
+  "PR13_merge_authorization": "wait_for_T1_execution_machine_A4",
+  "PR14": {
+    "pr": 14,
+    "merged": true,
+    "head_sha": "43bd1c2d3396cfd5af06bd7c0cfc935c160a949f",
+    "merge_sha": "e45a212230619dbbbba5fa71abaab5972069ce5d",
+    "tree": "03f9da5dba6eff9a62a3cfa7956df5119e211021",
+    "matches_reviewed_tree": true,
+    "PR13_merged_by_this_action": false
+  },
+  "final_tokens_or_labels_materialized_here": false,
+  "files": {
+    "pr14_merge.json": "1dc9aa527bb850561d6d90de5683dabb99be5f1884e77a282a35eee2650b431c",
+    "validation_plan.json": "1d50470d9c12f32a8a05a2b31ad0ac9a2955a2378f9f00e3c4f69b1f892ff5f5",
+    "pytest.xml": "f3bb3c1b2ff9bfec1f4709f28b68077fd75f937be85fa84717f5405aa9a7b075",
+    "binding_probe_fixed.json": "55c7d695ac7057d6bedba8679ddfbf2717aef44843ee0cc715f206b734586b78",
+    "pr14_metadata_verification.json": "bcb7a1d98841a410a16bbda500fc9a0b375be0531aee23cd2a74ce828fdb0b64"
+  }
+}

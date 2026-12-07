@@ -1,0 +1,7 @@
+{
+  "fixture_scope": "no actual final data, no model, no GPU",
+  "changed_spec_preflight": "Stale plan: analysis spec / T2 decision location changed since the plan was written; write a new plan (a final plan needs a new, recorded freeze)",
+  "changed_spec_final_run": "blocked: Stale plan: analysis spec / T2 decision location changed since the plan was written; write a new plan (a final plan needs a new, recorded freeze)",
+  "binding_guard_missing": false,
+  "actual_plan_loader_exercised": true
+}
