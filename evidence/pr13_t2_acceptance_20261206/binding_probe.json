@@ -2,5 +2,6 @@
   "fixture_scope": "no actual final data, no model, no GPU",
   "changed_spec_preflight": "The T2 decision or analysis spec changed since the plan",
   "changed_spec_final_run": "CUDA model loader reached despite stale analysis spec",
-  "binding_guard_missing": true
+  "binding_guard_missing": true,
+  "actual_plan_loader_exercised": true
 }

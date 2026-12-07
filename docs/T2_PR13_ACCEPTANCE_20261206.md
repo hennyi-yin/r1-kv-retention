@@ -47,6 +47,13 @@
 复现：[binding_probe.py](../evidence/pr13_t2_acceptance_20261206/binding_probe.py)与[结果](../evidence/pr13_t2_acceptance_20261206/binding_probe.json)。
 从仓库根目录运行，先重建报告中的validation plan并设置离线环境；该脚本仅用于本次PR版本故障复现。
 
+```bash
+python scripts/t3_v3_run.py plan --split validation --cases 2 --output results/pr13_acceptance_20261206/plan.json
+python evidence/pr13_t2_acceptance_20261206/binding_probe.py
+```
+
+探针调用实际`load_plan`，仅对工程假输入和模型/分词器加载作stub；修正共享加载校验后应在加载哨兵前拒绝。
+
 建议T3将决定文件SHA、analysis spec的文件SHA/canonical hash校验提取为共享入口，在`load_plan`或各执行入口调用，
 使`preflight/run/score/check`统一拒绝过期绑定；增加“SPEC改变/决定改变时，在加载模型前拒绝”的回归测试。
 该修正只需改新runner和测试，不触及57个训练绑定文件；修正后新建validation plan并让T1使用新head验收。
