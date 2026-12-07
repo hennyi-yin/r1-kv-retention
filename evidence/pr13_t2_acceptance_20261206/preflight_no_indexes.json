@@ -1,0 +1,69 @@
+{
+  "plan": "results/pr13_acceptance_20261206/plan.json",
+  "split": "validation",
+  "matrix_hash": "sha256:82a38d8d2fc21b2ba68162cc512c3c49ad74f438d209b724dbabcd990f4ddff4",
+  "jobs": 428,
+  "jobs_by_task_method": {
+    "squad_qa|closed_book": 2,
+    "squad_qa|full_cache": 2,
+    "squad_qa|k_norm": 10,
+    "squad_qa|random": 10,
+    "squad_qa|rl": 90,
+    "squad_qa|sink_recent": 10,
+    "synthetic_code|full_cache": 2,
+    "synthetic_code|k_norm": 10,
+    "synthetic_code|position_prior": 10,
+    "synthetic_code|random": 10,
+    "synthetic_code|rl": 30,
+    "synthetic_code|sink_recent": 10,
+    "synthetic_priority|full_cache": 2,
+    "synthetic_priority|k_norm": 10,
+    "synthetic_priority|oracle": 10,
+    "synthetic_priority|position_prior": 10,
+    "synthetic_priority|random": 10,
+    "synthetic_priority|rl": 150,
+    "synthetic_priority|sink_recent": 10,
+    "synthetic_priority|untrained": 30
+  },
+  "sources_match_plan": true,
+  "t2_decision_matches": true,
+  "analysis_spec_matches": true,
+  "cases_verified": 144,
+  "block_scores": {
+    "position_prior": 4,
+    "oracle": 2
+  },
+  "checkpoints": {
+    "resolved": 0,
+    "pending": [
+      "ablation:shock:s15511:best",
+      "ablation:shock:s29009:best",
+      "ablation:shock:s7917:best",
+      "control:fixed:s15511:best",
+      "control:fixed:s29009:best",
+      "control:fixed:s7917:best",
+      "main:episode_random:s15511:best",
+      "main:episode_random:s29009:best",
+      "main:episode_random:s7917:best",
+      "main:fixed:s15511:best",
+      "main:fixed:s29009:best",
+      "main:fixed:s7917:best",
+      "main:shock:s15511:best",
+      "main:shock:s15511:initial",
+      "main:shock:s29009:best",
+      "main:shock:s29009:initial",
+      "main:shock:s7917:best",
+      "main:shock:s7917:initial"
+    ],
+    "pilot_substitutes": [],
+    "shared_initialization": "pending: main index not supplied"
+  },
+  "slots": {},
+  "roles": {
+    "rl:main": 9,
+    "untrained:main": 3,
+    "rl:ablation": 3,
+    "rl:control": 3
+  },
+  "status": "pending_checkpoints"
+}

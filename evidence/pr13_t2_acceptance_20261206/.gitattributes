@@ -1,0 +1,2 @@
+# Preserve byte-exact Windows CPU preflight and acceptance records.
+* -text whitespace=cr-at-eol
