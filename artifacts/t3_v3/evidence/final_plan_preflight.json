@@ -1,0 +1,84 @@
+{
+ "what": "Final T3 v3 evaluation plan (A6), written from merged main and preflighted before any checkpoint exists",
+ "plan": "artifacts/t3_v3/final_plan.json",
+ "plan_file_sha256": "sha256:8489cbd7ccf9c80dd04045658b51ad4a0ce94295edc1af5fec9ecc78af80ae03",
+ "jobs_file_sha256": "sha256:e3451ecc6e43a05c5898c2d9d0481a0b95026fd987efbe76367de46e0df607ff",
+ "written_from_commit": "5c4d31a07bdc5c492f5ffeb601bc8d9054bb0f5f",
+ "environment": "Windows 11, RTX 4060 Laptop; preflight loads no model weights onto the GPU",
+ "freeze_checks": {
+  "t2_v31_freeze_verify": "pass",
+  "t1_v31_verify": "pass",
+  "training_freeze_source_hashes": "57/57 unchanged"
+ },
+ "final_results_viewed": false,
+ "note": "Checkpoints are pending until T2 publishes the formal main/ablation/control indexes (B1). Rerun preflight with --index main=... --index ablation=... --index control=... then; the plan itself does not change.",
+ "preflight": {
+  "plan": "artifacts/t3_v3/final_plan.json",
+  "split": "final",
+  "matrix_hash": "sha256:3e403efdd41f4ecc53c5379c5f077c83bc79bf1f7d8e7567e7606ca8132e1ac5",
+  "jobs": 20544,
+  "jobs_by_task_method": {
+   "squad_qa|closed_book": 96,
+   "squad_qa|full_cache": 96,
+   "squad_qa|k_norm": 480,
+   "squad_qa|random": 480,
+   "squad_qa|rl": 4320,
+   "squad_qa|sink_recent": 480,
+   "synthetic_code|full_cache": 96,
+   "synthetic_code|k_norm": 480,
+   "synthetic_code|position_prior": 480,
+   "synthetic_code|random": 480,
+   "synthetic_code|rl": 1440,
+   "synthetic_code|sink_recent": 480,
+   "synthetic_priority|full_cache": 96,
+   "synthetic_priority|k_norm": 480,
+   "synthetic_priority|oracle": 480,
+   "synthetic_priority|position_prior": 480,
+   "synthetic_priority|random": 480,
+   "synthetic_priority|rl": 7200,
+   "synthetic_priority|sink_recent": 480,
+   "synthetic_priority|untrained": 1440
+  },
+  "sources_match_plan": true,
+  "bindings": "T2 decision, analysis spec, task decisions, priors and model-asset contract match the plan",
+  "plan_id": "sha256:df0337f7e0519fcc2b79fb4413e5b912a10b9d5053a5d2973111d6c8dc683115",
+  "model_assets_match_training": true,
+  "cases_verified": 384,
+  "block_scores": {
+   "position_prior": 192,
+   "oracle": 96
+  },
+  "checkpoints": {
+   "resolved": 0,
+   "pending": [
+    "ablation:shock:s15511:best",
+    "ablation:shock:s29009:best",
+    "ablation:shock:s7917:best",
+    "control:fixed:s15511:best",
+    "control:fixed:s29009:best",
+    "control:fixed:s7917:best",
+    "main:episode_random:s15511:best",
+    "main:episode_random:s29009:best",
+    "main:episode_random:s7917:best",
+    "main:fixed:s15511:best",
+    "main:fixed:s29009:best",
+    "main:fixed:s7917:best",
+    "main:shock:s15511:best",
+    "main:shock:s15511:initial",
+    "main:shock:s29009:best",
+    "main:shock:s29009:initial",
+    "main:shock:s7917:best",
+    "main:shock:s7917:initial"
+   ],
+   "pilot_substitutes": [],
+   "shared_initialization": "pending: main index not supplied"
+  },
+  "roles": {
+   "rl:main": 9,
+   "rl:control": 3,
+   "untrained:main": 3,
+   "rl:ablation": 3
+  },
+  "status": "pending_checkpoints"
+ }
+}
