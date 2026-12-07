@@ -1,0 +1,2 @@
+# Native Windows issuance uses CRLF; preserve hash-bound receipt bytes on checkout.
+* -text whitespace=cr-at-eol

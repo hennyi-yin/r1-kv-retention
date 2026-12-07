@@ -1,0 +1,21 @@
+{
+  "decision_id": "t2-equal-proxy-20261203",
+  "status": "retain_predeclared_reward",
+  "selected_reward_version": "all-askable-spans-full-survival-v1",
+  "weighting": "equal over all askable code spans",
+  "scope": [
+    "TaskP_all_8_ACTIVE_spans",
+    "TaskU_all_32_record_spans"
+  ],
+  "basis": "Keep the predeclared equal-weight surrogate. Descriptive correlations .2196604 vs .2208837 do not establish a reliable advantage for reweighting.",
+  "calibration_reference": "artifacts/t3_taskp/evidence/calibration.json",
+  "calibration_sha256": "ee88f0b85b6aab718b1f74c75ae1b97a5fa738e7507fe14c9d7f5634d58eb90b",
+  "weighted_reward_role": "auxiliary diagnostic only; not exact generator-conditional question probabilities",
+  "validation_selection_metric": "strict_generated_code_EM",
+  "selection_schedules": [
+    "fixed_448",
+    "id_shock"
+  ],
+  "precision_policy": "Use one declared precision and a fresh current-source numerical gate; this decision is not a gate pass.",
+  "final_split_open": false
+}

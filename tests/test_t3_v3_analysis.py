@@ -104,7 +104,7 @@ def test_tables_average_seeds_and_keep_references_apart():
 
 def test_family_waits_for_the_validation_selected_baseline():
     rows, configs = make_rows()
-    out = A.analyze(rows, configs, {**SPEC, "bootstrap_resamples": 200})
+    out = A.analyze(rows, configs, {**SPEC, "validation_selected_baseline": None, "bootstrap_resamples": 200})
     assert out["holm_family"] == [] and "not declared" in out["holm_note"]
 
 

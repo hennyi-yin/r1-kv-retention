@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-03",
+  "scope": "current-source review, not new GPU execution",
+  "remote_main_T1_base": "3f51d7c9ea8e54c7aad3a77070f7d8e894b23839",
+  "remote_T2_before_review": "dc31523a9ed57fcf4fe4ea0303e95bf3fb0ec4c7",
+  "remote_T3_taskP": "bcdc9b531dbaffe71a5482c38fcc90cd701b6be6",
+  "T3_merged_as_base": true,
+  "canonical_user_T2_ancestor": "02b0f0d6e5f81d6b2bbbc0760bed91e98c7f5c17",
+  "T3_calibration_sha256": "ee88f0b85b6aab718b1f74c75ae1b97a5fa738e7507fe14c9d7f5634d58eb90b",
+  "T3_reported_source_files_match_T3_commit": {
+    "scripts/t2v3/tasks.py": true,
+    "scripts/t2v3/task_adapter.py": true,
+    "scripts/t3_taskp.py": true,
+    "scripts/t3/data.py": true,
+    "scripts/t3/common.py": true
+  },
+  "T3_reported_dirty_worktree": true,
+  "T3_observed_summary": {
+    "full_cache_em": 1.0,
+    "full_cache_gate": 0.9,
+    "pass": true,
+    "full_cache_em_by_stratum": {
+      "first": 1.0,
+      "middle": 1.0,
+      "last": 1.0
+    },
+    "constrained_rows": 216,
+    "em_by_method_schedule": {
+      "k_norm|early_drop": {
+        "em": 0.4166666666666667,
+        "proxy_equal": 0.5572916666666666,
+        "proxy_stratum_weighted": 0.5554398148148149
+      },
+      "k_norm|fixed_448": {
+        "em": 0.4583333333333333,
+        "proxy_equal": 0.4114583333333333,
+        "proxy_stratum_weighted": 0.44363425925925926
+      },
+      "k_norm|late_drop": {
+        "em": 0.4166666666666667,
+        "proxy_equal": 0.3854166666666667,
+        "proxy_stratum_weighted": 0.3814814814814815
+      },
+      "random|early_drop": {
+        "em": 0.625,
+        "proxy_equal": 0.5729166666666666,
+        "proxy_stratum_weighted": 0.5400462962962963
+      },
+      "random|fixed_448": {
+        "em": 0.5833333333333334,
+        "proxy_equal": 0.4791666666666667,
+        "proxy_stratum_weighted": 0.4431712962962963
+      },
+      "random|late_drop": {
+        "em": 0.375,
+        "proxy_equal": 0.421875,
+        "proxy_stratum_weighted": 0.375
+      },
+      "sink_recent|early_drop": {
+        "em": 0.3333333333333333,
+        "proxy_equal": 0.546875,
+        "proxy_stratum_weighted": 0.4825231481481482
+      },
+      "sink_recent|fixed_448": {
+        "em": 0.3333333333333333,
+        "proxy_equal": 0.5104166666666666,
+        "proxy_stratum_weighted": 0.44837962962962963
+      },
+      "sink_recent|late_drop": {
+        "em": 0.3333333333333333,
+        "proxy_equal": 0.4427083333333333,
+        "proxy_stratum_weighted": 0.38645833333333335
+      }
+    },
+    "pearson_em_vs_proxy_equal": 0.21966040394307149,
+    "pearson_em_vs_proxy_stratum_weighted": 0.22088373379455156,
+    "pearson_em_vs_evidence_kept": 0.9906150165697324,
+    "em_given_evidence_kept": 0.9893617021276596,
+    "em_given_evidence_lost": 0.0,
+    "rows_em_equals_evidence_kept": 215
+  },
+  "new_GPU_training_runs_completed": 0,
+  "final_split_open": false
+}

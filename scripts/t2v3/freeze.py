@@ -6,6 +6,7 @@ from t2v2.training import file_hash,write
 from .acceptance import assess_pilot
 from .contract import VERSION,matrix,source_identity,validate
 from .handoff import audit
+from .storage import TRAINER_VERSION
 
 
 def create(config_dir,runs_dir,diagnosis_path,output):
@@ -21,6 +22,8 @@ def create(config_dir,runs_dir,diagnosis_path,output):
     if diagnosis.get('independent_validation_cases')!=24:raise ValueError('Twenty-four validation cases required')
     if any(assess_pilot(m)['decision']!='proceed_to_frozen_main' for m in metrics):
         raise ValueError('Pilot go/no-go has not passed; preserve negative results or debug before cutoff')
+    from .evaluation import verify_diagnosis
+    diagnosis=verify_diagnosis(diagnosis_path)
     index=audit(config_dir,runs_dir,'pilot')
     if not index['pass']:raise ValueError('Both real pilot checkpoint audits must pass')
     lookup={c['run_id']:c for c in index['checkpoints']}
@@ -37,7 +40,7 @@ def create(config_dir,runs_dir,diagnosis_path,output):
             config=validate(json.loads(path.read_text(encoding='utf-8')))
             if config!=expected_config:raise ValueError('Freeze requires declared equal-budget candidates, no silent expansion')
             jobs.append({'run_id':config['run_id'],'config_sha256':digest(config)})
-    result={'schema_version':VERSION,'status':'frozen_after_validation_pilots','final_split_open':False,
+    result={'schema_version':VERSION,'trainer_version':TRAINER_VERSION,'status':'frozen_after_validation_pilots','final_split_open':False,
         'source':source_identity(),'gate_sha256':diagnosis['backend']['gate_sha256'],
         'diagnosis_sha256':file_hash(diagnosis_path),'jobs':jobs,'pilot_index':index,
         'note':'Freezes training only. T1 profiling and T3 Task P/final manifests still require cross-package review.'}
@@ -48,7 +51,7 @@ def create(config_dir,runs_dir,diagnosis_path,output):
 
 def verify(path,config,gate_path):
     frozen=json.loads(Path(path).read_text(encoding='utf-8'))
-    if frozen.get('schema_version')!=VERSION or frozen.get('status')!='frozen_after_validation_pilots' or frozen.get('final_split_open') is not False:
+    if frozen.get('schema_version')!=VERSION or frozen.get('trainer_version')!=TRAINER_VERSION or frozen.get('status')!='frozen_after_validation_pilots' or frozen.get('final_split_open') is not False:
         raise ValueError('Reviewed v3 training freeze required')
     if frozen.get('source')!=source_identity() or frozen.get('gate_sha256')!=file_hash(gate_path):
         raise ValueError('Frozen source/gate differs')

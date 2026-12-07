@@ -1,0 +1,63 @@
+{
+  "decision_id": "t2-v31-go-and-scope-20261206",
+  "recorded_date": "2026-12-06",
+  "timezone": "America/New_York",
+  "owner": "T2",
+  "decision": "continue_v3_without_method_changes",
+  "basis": "Both real BF16 fixed/shock pilots pass the existing development acceptance; this is not a final research claim.",
+  "pilot_commit": "4ad82b99c6aa870cab6e151bdf9710fb4cb26aee",
+  "task_p_baseline_commit": "61c2032192c02d9adcc62cedaf0f76bdf6d6fe82",
+  "task_u_commit": "ce3e919b6c07c03f38d7792a97674739a7813cd9",
+  "method": {
+    "trainer_version": "group-loo-prefix-v3.1",
+    "reward_version": "all-askable-spans-full-survival-v1",
+    "precision": "bf16",
+    "validation_selection_schedules": ["fixed_448", "id_shock"],
+    "hyperparameters_changed": false,
+    "task_p_settings_changed": false
+  },
+  "primary_baseline": {
+    "task": "synthetic_priority",
+    "method": "random",
+    "rule": "Highest non-privileged non-learned Task P validation EM averaged over early_drop and late_drop; 24 cases, never final.",
+    "validation_mean_em": 0.5,
+    "pilot_id_baseline_em": 0.5416666666666666,
+    "primary_policy": "rl:main:shock",
+    "primary_schedules": ["early_drop", "late_drop"]
+  },
+  "task_u": {
+    "option": "a",
+    "task": "synthetic_code",
+    "learned_policy_slots": {"control": 3},
+    "policy_seeds": [7917, 15511, 29009],
+    "constrained_baselines": ["sink_recent", "k_norm", "random", "position_prior"],
+    "reference_methods": ["full_cache"],
+    "equivalence_a": "rl:control:fixed",
+    "equivalence_b": "sink_recent",
+    "baseline_rule": "Independently select the strongest Task U validation baseline by early/late mean EM.",
+    "equivalence_margin": 0.05,
+    "equivalence_schedules": ["early_drop", "late_drop"],
+    "claim_boundary": "Control-policy comparison only; no claim that Task P policies transfer without loss. Adding Task P policies requires a new decision before final access."
+  },
+  "final_runner": {
+    "extension_approved": true,
+    "implementation_owner": "T3",
+    "acceptance_owner": ["T1", "T2", "T3"],
+    "task_p_slots": {"rl": {"main": 9, "ablation": 3, "control": 3}, "untrained": {"main": 3}},
+    "task_u_slots": {"rl": {"control": 3}},
+    "schedules": ["fixed_256", "fixed_448", "fixed_512", "early_drop", "late_drop"],
+    "requirements": [
+      "Map each slot to checkpoint SHA, stage, regime, task and policy seed; do not infer them from array order alone.",
+      "Use the shared initialization once per policy seed, including the shock-initialization contrast.",
+      "Reject missing or duplicate case/method/slot/schedule cells and stale or wrong-precision checkpoints.",
+      "Keep oracle privileged, full-cache references separate, and retry infrastructure failures without dropping cases.",
+      "Pass a validation-only smoke of all slot types before formal training starts; bind the final job manifest before opening final."
+    ],
+    "acceptance_status": "pending_T3_extension_and_validation_smoke"
+  },
+  "formal_training_jobs": {"main": 9, "ablation": 3, "control": 3},
+  "formal_launch_prerequisites": ["integrated source/data/gate identities match the training freeze", "final runner slot extension passes validation-only smoke"],
+  "formal_jobs_launched_by_this_decision": 0,
+  "final_split_opened_by_this_decision": false,
+  "final_evaluation_authorized": false
+}

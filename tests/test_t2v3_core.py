@@ -183,7 +183,8 @@ def test_cpu_evidence_cannot_approve_gpu_pilot():
     metrics={"scope":"CPU_fixture","gpu_gate_pass":True,"full_cache_em":1.,"groups_with_reward_variation":1.,
         "finite_gradients":True,"frozen_llm":True,"query_policy_calls":0,"training_generated_tokens":0,
         "validation_gain_vs_initial":1.,"validation_gain_vs_baseline":1.,"proxy_validation_correlation_checked":True,
-        "proxy_em_correlation":.5}
+        "proxy_em_correlation":.5,"query_evictions":0,"case_coverage_verified":True,
+        "paired_validation_cases":24,"validation_schedules":["fixed_448","id_shock"]}
     assert assess_pilot(metrics)["decision"]=="pending"
     metrics["scope"]="real_gpu_validation"
     assert assess_pilot(metrics)["decision"]=="proceed_to_frozen_main"

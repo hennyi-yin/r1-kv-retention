@@ -1,5 +1,6 @@
 """T2 reward adapter around T3's Task P and the author's unchanged Task U."""
 import re
+import math
 from t2v2.tasks import synthetic, score
 from t3.common import context_hash
 from t3.data import decode_settings
@@ -36,12 +37,13 @@ def make_case(tok,task_id,split,index):
     raise ValueError("Unsupported training task")
 
 
-def validate_reward_pair(case,label):
-    if {"gold_aliases","evidence_token_span","askable_spans","block_kinds","position_stratum"}&set(case):
+def validate_reward_pair(case,label,*,allow_fixture=False,tokenizer=None):
+    if {"gold_aliases","evidence_token_span","askable_spans","askable_weights","block_kinds","position_stratum","asked_record"}&set(case):
         raise ValueError("Labels must never be part of runner inputs")
     if case["split"] not in ["train","validation"]:raise ValueError("Final is closed to v3 training/tuning")
     if label["context_hash"]!=context_hash(case["prefix_ids"]):raise ValueError("Context hash mismatch")
     fixture=case.get("prompt_version")==CPU_FIXTURE_VERSION
+    if fixture and not allow_fixture:raise ValueError("CPU fixture validation requires explicit CPU scope")
     decode=case.get("decode",{})
     if decode.get("strategy")!="greedy" or decode.get("max_new_tokens")!=MAX_NEW_TOKENS or not decode.get("stop_token_ids"):
         raise ValueError("Decoding must be greedy with 12 new tokens and stop tokens")
@@ -49,7 +51,10 @@ def validate_reward_pair(case,label):
     if not isinstance(query,list) or not query or any(type(i) is not int or i<0 for i in query):
         raise ValueError("Nonempty integer query required")
     if fixture:pass
-    elif case["task_id"]=="synthetic_priority":validate_priority(case,label)
+    elif case["task_id"]=="synthetic_priority":
+        validate_priority(case,label,tok=tokenizer)
+        if any(type(w) not in [int,float] or not math.isfinite(w) or w<0 for w in label['askable_weights']):
+            raise ValueError("Invalid auxiliary stratum weights")
     else:
         if decode!=decode_settings(MAX_NEW_TOKENS):raise ValueError("Task U decoding differs from the shared settings")
         gold=label.get("gold_aliases") or [""];a,b=label["evidence_token_span"]
@@ -57,6 +62,12 @@ def validate_reward_pair(case,label):
             raise ValueError("Task U gold code is not the four digits at the evidence span")
         from t2v2.tasks import validate_pair
         validate_pair(case,{**label,"context_hash":label["context_hash"].removeprefix("sha256:")})
+        if tokenizer is not None:
+            from t2v2.contract import SPLIT_START
+            seed=label.get('generator_seed')
+            if type(seed) is not int:raise ValueError('Task U seed required for replay')
+            if uniform(tokenizer,case['split'],seed-SPLIT_START[case['split']])!=(case,label):
+                raise ValueError('Task U pair does not replay from its seed')
     spans=label.get("askable_spans")
     if not spans or any(type(a) is not int or type(b) is not int or not 0<=a<b<=len(case["prefix_ids"]) for a,b in spans):
         raise ValueError("Valid nonempty askable spans required")
@@ -77,8 +88,13 @@ def validate_reward_pair(case,label):
 
 def proxy_reward(label,kept_positions):
     spans=label.get("askable_spans")
-    if not spans or any(type(a) is not int or type(b) is not int or not 0<=a<b for a,b in spans):
+    if (not isinstance(spans,list) or not spans or any(not isinstance(s,(list,tuple)) or len(s)!=2 for s in spans)
+            or any(type(a) is not int or type(b) is not int or not 0<=a<b<=1024 for a,b in spans)):
         raise ValueError("Proxy reward needs valid askable spans")
+    if len({tuple(s) for s in spans})!=len(spans):raise ValueError('Duplicate proxy span')
+    kept_positions=list(kept_positions)
+    if any(type(p) is not int or not 0<=p<1024 for p in kept_positions) or len(set(kept_positions))!=len(kept_positions):
+        raise ValueError('Invalid or duplicate kept prefix position')
     kept=set(kept_positions)
     return sum(all(p in kept for p in range(a,b)) for a,b in spans)/len(spans)
 
