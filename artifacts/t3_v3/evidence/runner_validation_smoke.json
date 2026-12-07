@@ -112,7 +112,7 @@
     }
   },
   "note": "Accuracy of stand-in rows is not reported: pilots fill main/ablation/control/initial slots only to exercise loading, execution, scoring and coverage. t3_v3_analysis rejects such a batch as duplicates (one checkpoint fills several slots), as intended.",
-  "runner_sha256": "e25a2e7fe828d9bc39c2d06e6d88656cbb967b9ee7b3faa4b24444dd34ff371f",
+  "runner_sha256": "311a094df269f517e45bc72567763200283ce86afe1d0cd9d562bc0000ff2462",
   "training_freeze_sources_unchanged": true,
   "rerun_after_t2_acceptance": "Rerun on the runner with the shared stale-binding guard (T2 acceptance P1); job lists and matrix hashes are unchanged."
 }
