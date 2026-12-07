@@ -1,0 +1,88 @@
+{
+  "scope": "T1 engineering only; no learned-policy accuracy claims",
+  "completion": {
+    "expected": 56,
+    "success": 56,
+    "failed": 0,
+    "pass": true
+  },
+  "measured": 42,
+  "warmup": 14,
+  "optimizer_steps": 0,
+  "policy_unchanged": true,
+  "frozen_llm": true,
+  "paired_native_checks": 6,
+  "final_split_open": false,
+  "methods": {
+    "full_cache": {
+      "episodes": 6,
+      "median_total_ms": 838.3859000005032,
+      "median_policy_ms": 0.0,
+      "median_compaction_ms": 0.0,
+      "max_resident_kv_bytes": 121454592,
+      "max_gpu_allocated_bytes": 3612837888,
+      "max_gpu_incremental_bytes": 161530368,
+      "max_gpu_reserved_bytes": 3705667584
+    },
+    "sink_recent": {
+      "episodes": 6,
+      "median_total_ms": 900.9379500002979,
+      "median_policy_ms": 14.137949997802934,
+      "median_compaction_ms": 7.109050000508432,
+      "max_resident_kv_bytes": 62734336,
+      "max_gpu_allocated_bytes": 3559611392,
+      "max_gpu_incremental_bytes": 108303872,
+      "max_gpu_reserved_bytes": 3642753024
+    },
+    "k_norm": {
+      "episodes": 6,
+      "median_total_ms": 868.4809999999743,
+      "median_policy_ms": 27.245199999924807,
+      "median_compaction_ms": 6.446150000101625,
+      "max_resident_kv_bytes": 62734336,
+      "max_gpu_allocated_bytes": 3559611392,
+      "max_gpu_incremental_bytes": 108303872,
+      "max_gpu_reserved_bytes": 3642753024
+    },
+    "random": {
+      "episodes": 6,
+      "median_total_ms": 995.1592500001425,
+      "median_policy_ms": 17.551199999616074,
+      "median_compaction_ms": 8.651000000099884,
+      "max_resident_kv_bytes": 62734336,
+      "max_gpu_allocated_bytes": 3559611392,
+      "max_gpu_incremental_bytes": 108303872,
+      "max_gpu_reserved_bytes": 3642753024
+    },
+    "position_prior": {
+      "episodes": 6,
+      "median_total_ms": 1041.6842999998153,
+      "median_policy_ms": 34.478750002563174,
+      "median_compaction_ms": 8.25004999887824,
+      "max_resident_kv_bytes": 63422464,
+      "max_gpu_allocated_bytes": 3559611392,
+      "max_gpu_incremental_bytes": 108303872,
+      "max_gpu_reserved_bytes": 3642753024
+    },
+    "oracle": {
+      "episodes": 6,
+      "median_total_ms": 962.8979499993875,
+      "median_policy_ms": 26.90379999967263,
+      "median_compaction_ms": 6.948949999696197,
+      "max_resident_kv_bytes": 62734336,
+      "max_gpu_allocated_bytes": 3559611392,
+      "max_gpu_incremental_bytes": 108303872,
+      "max_gpu_reserved_bytes": 3642753024
+    },
+    "rl": {
+      "episodes": 6,
+      "median_total_ms": 1228.1678500003181,
+      "median_policy_ms": 96.65174999827286,
+      "median_compaction_ms": 9.250900000552065,
+      "max_resident_kv_bytes": 63422464,
+      "max_gpu_allocated_bytes": 3559611392,
+      "max_gpu_incremental_bytes": 108303872,
+      "max_gpu_reserved_bytes": 3642753024
+    }
+  }
+}

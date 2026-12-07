@@ -1,0 +1,8 @@
+{
+  "prefix_only_validation_proxy_episodes": 6,
+  "median_prefix_only_ms": 712.9836499998419,
+  "main_training_rollouts_per_run": 1536,
+  "formal_jobs": 15,
+  "rollout_only_extrapolation_hours": 4.563095359998988,
+  "scope": "Illustrative inference-only scaling, NOT a training runtime estimate or upper/lower bound. Excludes stochastic graphs, backward, optimizer, validation, diagnosis, checkpoints and differing schedule/task mixtures."
+}

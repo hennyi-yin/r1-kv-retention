@@ -1,0 +1,364 @@
+{
+  "status": "candidate_handoff_not_training_freeze",
+  "pilots": 2,
+  "formal_jobs": 15,
+  "formal_jobs_executed_by_T1": 0,
+  "max_concurrent_jobs": 1,
+  "final_split_open": false,
+  "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+  "jobs": [
+    {
+      "run_id": "v3-pilot-fixed-s7917",
+      "stage": "pilot",
+      "config_sha256": "499342e7ad44fd622b933a386d29dddf6e8b87bdc51eda42551ea7e8057f5975",
+      "config_file_sha256": "201dc35c6ee057cd231ccf5695e477a9150effccb342351df79099eb26722671",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-pilot-fixed-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-pilot-fixed-s7917"
+      ]
+    },
+    {
+      "run_id": "v3-pilot-shock-s7917",
+      "stage": "pilot",
+      "config_sha256": "c799aae8c94482c18e982684cd06d305913c4409037d982b20bb296864283985",
+      "config_file_sha256": "b70fc1185eeec4806bf8701eb88b70d484aee0de39322d3dc4d152f26e3f99d7",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-pilot-shock-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-pilot-shock-s7917"
+      ]
+    },
+    {
+      "run_id": "v3-main-fixed-s7917",
+      "stage": "main",
+      "config_sha256": "36f7dd33f72ffa3128974c8d60c5176094a082b4ca6ffe652860a450c9fe6d6a",
+      "config_file_sha256": "980fa3516efebebcaa6eab19d709781686cd76396b882b66402fc92f9c2d6625",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-fixed-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-fixed-s7917",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-fixed-s15511",
+      "stage": "main",
+      "config_sha256": "b4341bdb24918bd57974a8cff476f9f40771078d5de55c812897f8c522c0d99c",
+      "config_file_sha256": "e6031bb534f60fe370828aa17cf7cb4b1e1de755063a8ac693d1670e9d1c0587",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-fixed-s15511.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-fixed-s15511",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-fixed-s29009",
+      "stage": "main",
+      "config_sha256": "99e8b9a658537823d61fd277a076a4b8ec9b1f3f79eff4b1333d75ecce617a2c",
+      "config_file_sha256": "d6c182c4d2e9fc75b2df2568121bcf6fe1a671a53aee82890ee913dc38a474b7",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-fixed-s29009.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-fixed-s29009",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-episode_random-s7917",
+      "stage": "main",
+      "config_sha256": "95a069c62af61df7fcbddba3090e67a4c9fd68dcdf1efd2a73968fd427959df0",
+      "config_file_sha256": "de0a040322a4676061cfa0b21a9408e6cd960244d0e4b84d688cddb77835b863",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-episode_random-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-episode_random-s7917",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-episode_random-s15511",
+      "stage": "main",
+      "config_sha256": "94d0840a5ae65ccddbbe2aa970d0b18b2b34989fe7bb686407dcf9e463a2bd1f",
+      "config_file_sha256": "d6565f617ce95fc799a9b9b6cc94e08543a5cb1083cdcb3d51b18de0ace907f7",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-episode_random-s15511.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-episode_random-s15511",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-episode_random-s29009",
+      "stage": "main",
+      "config_sha256": "23c37c546e922235336731c63afd8e323ee94341a5e2cf80ce43153c576653cf",
+      "config_file_sha256": "d1f71cb4e50b72ef4e93af7d562fe4f05765a6f8c633ee4f4464bf7e78f35fbe",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-episode_random-s29009.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-episode_random-s29009",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-shock-s7917",
+      "stage": "main",
+      "config_sha256": "f4cf8678920e50ebaf4640a9dcc73d0c21ba93eb4dfc6a3885808a4ec095afc2",
+      "config_file_sha256": "6d69e969e3d4b24e33dcd9c595818d63568761d513d8743a3446a2293f9cc290",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-shock-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-shock-s7917",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-shock-s15511",
+      "stage": "main",
+      "config_sha256": "96fbf8a0106dd796200434cb0e64fa53fc14a1076efd354ac7f1f1df54a0b823",
+      "config_file_sha256": "5f94a4f3278b9dbcba78bacae78f8caf671dbc66bbff66dd10be28c19a9bdd83",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-shock-s15511.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-shock-s15511",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-main-shock-s29009",
+      "stage": "main",
+      "config_sha256": "98a36682b9facb3da35e33f15cadd438c34a9a7d9207e4be3217fe7170dff37b",
+      "config_file_sha256": "0b9ce463c1c34bed096643570e1ddaa87a708dfcf6256968c340556a15ba0ffc",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-main-shock-s29009.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-main-shock-s29009",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-ablation-shock-s7917",
+      "stage": "ablation",
+      "config_sha256": "b3ae261b0f6b0f50dac18aa10ddcab84584d7ddc4c50375b7242aeb00c5d7d70",
+      "config_file_sha256": "f55e92f30e6cca293718a81f4ee6299994446d4cf0a7c4b2f8896db5b4836d0c",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-ablation-shock-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-ablation-shock-s7917",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-ablation-shock-s15511",
+      "stage": "ablation",
+      "config_sha256": "7cd511cb7356bb921fb06dff8f58468daebb5f91686860a3c769f1741d39a243",
+      "config_file_sha256": "cd849533b94583058f1edc57347b276f7eb6549a32b92b137121ba36eee315f9",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-ablation-shock-s15511.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-ablation-shock-s15511",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-ablation-shock-s29009",
+      "stage": "ablation",
+      "config_sha256": "1ced5ef720ccb36ce8072e98095fc548417bbba1d0c96d70663b889126e29ed1",
+      "config_file_sha256": "ea023c42051de45a3b9beafa37e78df5bdd1368e1d0cd6d7a2c447bb0ce2f7ed",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-ablation-shock-s29009.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-ablation-shock-s29009",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-control-fixed-s7917",
+      "stage": "control",
+      "config_sha256": "603f9d3afd4906adc7b18653e0f3c918e6401ce99b68ccdfff9403b393e788e3",
+      "config_file_sha256": "fccfa5d9fab9f5d996e6beeb7d85f7a66405fa63c128309b869c3ad5b47e98d6",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-control-fixed-s7917.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-control-fixed-s7917",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-control-fixed-s15511",
+      "stage": "control",
+      "config_sha256": "c96e0fea5063b2db8cd4e4cef62414f1eaa5bf6e015d67bdbf2e6e795c128a90",
+      "config_file_sha256": "fae91a7af3befdace4e5c8bd93c22984720904cf5664a7d746291cc251843e2a",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-control-fixed-s15511.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-control-fixed-s15511",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    },
+    {
+      "run_id": "v3-control-fixed-s29009",
+      "stage": "control",
+      "config_sha256": "53c971deb253a5157e8fc79624b0d3006ee6b67e002a1023176a48defa0366e2",
+      "config_file_sha256": "eaa9862c28cb2821d7ee871a69c1de8599d89f56d44e2f6865f19ee262bd9bd3",
+      "status": "not_started",
+      "argv": [
+        "scripts/t2v3_run.py",
+        "train",
+        "--config",
+        "configs/t2/v3_bf16/v3-control-fixed-s29009.json",
+        "--gate",
+        "results/t1_v31_gate_bf16/gate.json",
+        "--model-dir",
+        "<LOCAL_PINNED_MODEL_DIR>",
+        "--output",
+        "results/v3_runs/v3-control-fixed-s29009",
+        "--freeze",
+        "results/v3_training_freeze.json"
+      ]
+    }
+  ]
+}

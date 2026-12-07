@@ -1,0 +1,111 @@
+{
+  "scope": "real BF16 development pilots, one shared policy seed; no final research claim",
+  "real_pilots_completed": 2,
+  "train_episodes": 768,
+  "optimizer_steps": 24,
+  "independent_validation_cases": 24,
+  "diagnostic_rows": 360,
+  "formal_jobs_started": 0,
+  "final_split_open": false,
+  "all_pilots_meet_existing_acceptance": true,
+  "pilot_metrics": [
+    {
+      "run_id": "v3-pilot-fixed-s7917",
+      "scope": "real_gpu_validation",
+      "gpu_gate_pass": true,
+      "full_cache_em": 1.0,
+      "groups_with_reward_variation": 0.96875,
+      "finite_gradients": true,
+      "frozen_llm": true,
+      "query_policy_calls": 0,
+      "query_evictions": 0,
+      "training_generated_tokens": 0,
+      "validation_gain_vs_initial": 0.3958333333333333,
+      "validation_gain_vs_baseline": 0.14583333333333337,
+      "proxy_validation_correlation_checked": true,
+      "proxy_em_correlation": 0.35123631512392794,
+      "policy_only_proxy_em_correlation": 0.5298799288204065,
+      "paired_validation_cases": 24,
+      "case_coverage_verified": true,
+      "strongest_validation_baseline": "random",
+      "validation_schedules": [
+        "fixed_448",
+        "id_shock"
+      ],
+      "trainer_version": "group-loo-prefix-v3.1",
+      "assessment": {
+        "decision": "proceed_to_frozen_main",
+        "checks": {
+          "target_precision_gate": true,
+          "answerable_task": true,
+          "nondegenerate_groups": true,
+          "finite_gradients": true,
+          "frozen_llm": true,
+          "prefix_only": true,
+          "paired_case_coverage": true,
+          "selection_distribution_only": true,
+          "learning_signal": true,
+          "baseline_signal": true,
+          "proxy_calibrated": true
+        },
+        "research_claim_approved": false,
+        "note": "Development go/no-go only; final-test and training-seed uncertainty remain pending."
+      }
+    },
+    {
+      "run_id": "v3-pilot-shock-s7917",
+      "scope": "real_gpu_validation",
+      "gpu_gate_pass": true,
+      "full_cache_em": 1.0,
+      "groups_with_reward_variation": 0.9166666666666666,
+      "finite_gradients": true,
+      "frozen_llm": true,
+      "query_policy_calls": 0,
+      "query_evictions": 0,
+      "training_generated_tokens": 0,
+      "validation_gain_vs_initial": 0.37499999999999994,
+      "validation_gain_vs_baseline": 0.125,
+      "proxy_validation_correlation_checked": true,
+      "proxy_em_correlation": 0.32808373260588225,
+      "policy_only_proxy_em_correlation": 0.4190270368216694,
+      "paired_validation_cases": 24,
+      "case_coverage_verified": true,
+      "strongest_validation_baseline": "random",
+      "validation_schedules": [
+        "fixed_448",
+        "id_shock"
+      ],
+      "trainer_version": "group-loo-prefix-v3.1",
+      "assessment": {
+        "decision": "proceed_to_frozen_main",
+        "checks": {
+          "target_precision_gate": true,
+          "answerable_task": true,
+          "nondegenerate_groups": true,
+          "finite_gradients": true,
+          "frozen_llm": true,
+          "prefix_only": true,
+          "paired_case_coverage": true,
+          "selection_distribution_only": true,
+          "learning_signal": true,
+          "baseline_signal": true,
+          "proxy_calibrated": true
+        },
+        "research_claim_approved": false,
+        "note": "Development go/no-go only; final-test and training-seed uncertainty remain pending."
+      }
+    }
+  ],
+  "runtime_minutes": {
+    "v3-pilot-fixed-s7917": 8.377123057842255,
+    "v3-pilot-fixed-s7917-audit": 0.07664531469345093,
+    "v3-pilot-shock-s7917": 8.157771118481953,
+    "v3-pilot-shock-s7917-audit": 0.07538540363311767,
+    "paired-diagnosis": 6.207118423779805
+  },
+  "raw_inventory_files": 57,
+  "raw_runs_zip_sha256": "69fe765e9fc02843d911792fa511633126f01ccc5675dfb89827e6e1690c383f",
+  "restored_runs_independently_verified": 2,
+  "matched_initial_policy_tensors": true,
+  "trained_native_T3_pairs": 4
+}

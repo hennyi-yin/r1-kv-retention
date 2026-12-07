@@ -1,5 +1,9 @@
 # R1 Task Packages and Milestones
 
+**T1 execution update, Dec 6:** Both canonical BF16 v3.1 pilots have now completed (384 training rollouts and 12 updates each), passed run audits, and passed all existing acceptance checks in the independent 360-row/24-case diagnosis. Selected ID validation EM is 68.75% fixed and 66.67% shock, versus the strongest ID baseline random at 54.17%. See [actual pilot results and artifacts](T1_V31_PILOT_RESULTS.md). This clears the missing-pilot execution blocker. It does not complete T1.5: the 9 main, 3 ablation and 3 control jobs remain unstarted, and final evaluation stays closed.
+
+**T1 update, Dec 4 (v3.1 BF16):** The fresh target-precision GPU gate passes. Current-version engineering profiles, native-runtime checks, reproduction evidence and the 2-pilot/15-job handoff are documented in [T1 v3.1 handoff](T1_V31_HANDOFF.md) and [systems results](T1_V31_RESULTS.md). The controller in these measurements is explicitly untrained. T1.5 and the final trained-controller cost table remain open until T2 delivers accepted v3.1 checkpoints; no formal training job is completed by this T1 update. The v2 results below remain historical evidence for their stated version only.
+
 **Course deadline: Wednesday, December 16, 2026.** Internal milestones and weekly summaries are due on Tuesdays. Freeze the report and code on **Tuesday, December 8**; December 9–15 is reserved for final checks and submission fixes. The three task packages are open for team members to claim.
 
 ## Research objective
