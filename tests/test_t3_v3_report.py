@@ -164,11 +164,30 @@ def test_summary_from_another_spec_is_refused(setup):
         R.build(args(spec=str(other)))
 
 
-def test_missing_contrast_rows_fail_loudly(setup):
+def test_summary_must_come_from_the_given_rows(setup):
+    """Tables (from the summary) and failure examples (from the rows) must describe one batch."""
     args, rows, _, tmp = setup
+
+    def write(name, rs):
+        p = tmp / name
+        p.write_text("".join(json.dumps(r) + "\n" for r in rs), encoding="utf-8")
+        return [str(p)]
+    flipped = [dict(r, exact_match=1 - r["exact_match"]) if i == 40 else r for i, r in enumerate(rows)]
+    with pytest.raises(SystemExit, match="not computed from these scored rows"):
+        R.build(args(scored=write("flipped.jsonl", flipped)))
+    fewer = [r for r in rows if r["case_id"] != "synthetic_code-5"]
+    with pytest.raises(SystemExit, match="not computed from these scored rows"):
+        R.build(args(scored=write("fewer.jsonl", fewer)))
+    final = [dict(r, split="final") for r in flipped]  # a validation summary next to different final rows
+    with pytest.raises(SystemExit, match="not computed from these scored rows"):
+        R.build(args(scope="final", scored=write("final.jsonl", final)))
+    with pytest.raises(SystemExit, match="needs --scored"):
+        R.build(args(scope="final", scored=None))
+
+
+def test_missing_contrast_rows_fail_loudly(setup):
+    _, rows, spec, _ = setup
     broken = [r for r in rows if not (r["method_id"] == "random" and r["case_id"] == "synthetic_priority-1"
                                       and r["schedule_id"] == "late_drop")]
-    p = tmp / "broken.jsonl"
-    p.write_text("".join(json.dumps(r) + "\n" for r in broken), encoding="utf-8")
     with pytest.raises(SystemExit, match="lacks rows"):
-        R.build(args(scored=[str(p)]))
+        R.classify(broken, spec)

@@ -115,6 +115,22 @@ def check_scope(rows, scope):
     return {"splits": dict(splits), "pilot_substitute_rows": pilots}
 
 
+def check_summary_matches_rows(summary, rows):
+    """The summary must have been computed from exactly these rows: every cell's seed-averaged EM and case count
+    is recomputed from the rows (no bootstrap) and compared, so tables and failure examples share one batch."""
+    t = A.Table(rows)
+    expected = {}
+    for (task, label, schedule), cases in t.cell.items():
+        vals = t.values(task, label, schedule)
+        expected[f"{task}|{label}|{schedule}"] = (statistics.mean(vals.values()), len(vals))
+    got = {k: (e["em"], e["cases"]) for part in ("main_table", "references_not_ranked") for k, e in summary[part].items()}
+    differ = sorted(k for k in set(expected) | set(got)
+                    if k not in expected or k not in got or got[k][1] != expected[k][1] or abs(got[k][0] - expected[k][0]) > 1e-9)
+    if differ or summary["audit"]["rows"] != len(rows):
+        raise SystemExit(f"Summary was not computed from these scored rows ({len(differ)} cells differ, "
+                         f"{summary['audit']['rows']} vs {len(rows)} rows); rerun t3_v3_analysis on them")
+
+
 # ---------------------------------------------------------------- tables
 
 def split_key(key):
@@ -439,7 +455,11 @@ def build(args):
     summary = load_json(args.summary)
     check_summary(summary, spec)
     rows = [r for p in args.scored for r in read_jsonl(p)] if args.scored else []
+    if args.scope == "final" and not rows:
+        raise SystemExit("A final report needs --scored, so the summary can be checked against the rows")
     scope_info = check_scope(rows, args.scope) if rows else {}
+    if rows:
+        check_summary_matches_rows(summary, rows)
     note = ("Validation pipeline check, not results" if args.scope == "validation" else None)
     if scope_info.get("pilot_substitute_rows"):
         note = "Validation pipeline check with pilot stand-ins: not results"
