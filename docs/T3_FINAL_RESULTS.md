@@ -44,16 +44,16 @@ Exact match (%), seed-averaged within each case. `±` is the SD across the three
 
 ## 3. Declared tests
 
-Each test is a paired 95% bootstrap over cases (10,000 resamples, seed 20261124). Each case's difference is the mean of its early_drop and late_drop differences. Synthetic tasks resample within position strata. **p < 0.0001** means that no resample gave a difference ≤ 0; the bootstrap cannot resolve smaller p values, and the tables print these as 0.0000.
+Each test is a paired 95% bootstrap over cases (10,000 resamples, seed 20261124). Each case's difference is the mean of its early_drop and late_drop differences. Synthetic tasks resample within position strata. p is the declared two-sided empirical bootstrap estimate, 2 × min(tail counts) / 10,000, then Holm-adjusted. **An estimate of 0** means that 0 of 10,000 resamples fell in the opposite tail (difference ≤ 0). This is the finite Monte Carlo resolution (the smallest positive unadjusted estimate is 0.0002): it is neither an exact zero nor an upper bound on p. The generated tables and figure print it as 0.0000 or 0.000.
 
 | Family | Contrast | a − b, pp [95% CI] | p (Holm) | Outcome |
 |---|---|---:|---:|---|
-| Holm (primary) | `rl:main:shock` − `random`, Task P | +48.6 [+41.0, +55.9] | < 0.0001 | **reject H0**: the trained shock policy beats the validation-selected baseline |
-| Holm (learning) | `rl:main:shock` − `untrained:main:shock`, Task P | +38.4 [+33.7, +42.9] | < 0.0001 | **reject H0**: training, not the architecture or initialization, produces the gain |
+| Holm (primary) | `rl:main:shock` − `random`, Task P | +48.6 [+41.0, +55.9] | estimate 0 (0/10,000 opposite-tail) | **reject H0**: the trained shock policy beats the validation-selected baseline |
+| Holm (learning) | `rl:main:shock` − `untrained:main:shock`, Task P | +38.4 [+33.7, +42.9] | estimate 0 (0/10,000 opposite-tail) | **reject H0**: training, not the architecture or initialization, produces the gain |
 | Holm (content features) | `rl:main:shock` − `rl:ablation:shock`, Task P | −3.0 [−9.0, +3.3] | 0.325 | **not rejected**: no evidence that the projection (content) features help |
 | Secondary | `rl:main:fixed` − `random` | +48.6 [+41.5, +55.6] | descriptive | |
 | Secondary | `rl:main:episode_random` − `random` | +50.9 [+43.1, +58.3] | descriptive | |
-| Task U equivalence (±5 pp) | `rl:control:fixed` − `sink_recent` | −9.2 [−15.5, −3.3] | — | **different (worse)**: the interval lies below 0 and outside the margin, so similarity is not supported |
+| Task U equivalence (±5 pp) | `rl:control:fixed` − `sink_recent` | −9.2 [−15.5, −3.3] | — | **worse; equivalence not established**: the interval lies below 0 but is not wholly within ±5 pp. It crosses −5 pp, so a deficit larger than 5 pp is not established either. The generated verdict `different` means only that the interval excludes 0 |
 
 ![Declared contrasts](../artifacts/t3_v3/final/report/contrasts.png)
 
@@ -87,10 +87,10 @@ Source: [`failure_analysis.md`](../artifacts/t3_v3/final/failure_analysis.md). T
   - The gain comes from training (+38 pp over the identical untrained initialization).
   - All three training regimes reach similar accuracy.
 - **Not supported:**
-  - A benefit of the projection (content) features. The content-ablated policy is at least as accurate.
+  - A benefit of the projection (content) features. No difference from the content-ablated policy was detected (−3.0 pp [−9.0, +3.3]).
   - The ablation only masks the projection features: it is not a content-free control, and the policies may rely on positional or structural cues. A negative result here does not show that content is irrelevant.
 - **Task U:**
-  - The Task-U-trained control policy is worse than `sink_recent` (−9.2 pp), so the pre-registered "similar" claim fails.
+  - The Task-U-trained control policy is worse than `sink_recent` (−9.2 pp), and the pre-registered "similar" claim is not established.
   - This is reported as a negative result.
 - **Transfer:**
   - On SQuAD the Task P policies fall below every heuristic and, at the tightest schedule (fixed_256), to about the closed-book level.
