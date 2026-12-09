@@ -1,0 +1,8 @@
+........................................................................ [100%]
+============================== warnings summary ===============================
+tests/test_t2_v31_freeze.py::test_archive_is_checked_before_any_extraction[duplicate]
+  C:\Users\25696\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\zipfile\__init__.py:1625: UserWarning: Duplicate name: 'run/manifest.json'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+72 passed, 1 warning in 31.39s
