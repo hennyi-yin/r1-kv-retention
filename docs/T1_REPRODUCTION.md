@@ -50,3 +50,9 @@ The archived gate is bound to the original RTX 5070, Python 3.12.14, torch 2.11.
 The tiny reference has six episodes, including warmups, and was freshly re-run during packaging: positions, generated token IDs and answers match the original six episodes. Timings are measured anew and are not expected to be identical. The full profile uses validation only; it does not score final accuracy. For incomplete cost attempts, use a fresh output so kernel warmups are performed again. GPU exclusivity was not guaranteed for the delivered timing sample.
 
 T3's statistical analysis is intentionally not run by these tools. Its input is the scored file plus all 12 `run_config_*.json` files; T2's input is the raw per-run learning and validation records. Their predeclared analysis choices remain unchanged.
+
+## Published-release restore acceptance
+
+After publication, the release tag `t1-v31-delivery-20261209` was fetched and checked out in an isolated local clone with no existing experiment results. The clone used the execution machine's existing repository-local Git credential helper; private-repository access requires a working authenticated helper on the receiving machine.
+
+The documented `fetch --extract` command downloaded all nine raw-data assets from GitHub and verified their compressed hashes and every restored entry. The subsequent `verify --archives <download-directory> --full` command passed: 43 delivery files, 2,079 archived entries, all 15 canonical training audits, all checkpoint hashes, final coverage and cost-cell integrity. No model execution or statistical analysis was performed during restoration. This acceptance record was added after publication; the release tag and its assets remain unchanged.
