@@ -1,0 +1,127 @@
+{
+  "pass": true,
+  "runs": {
+    "v3-main-episode_random-s15511": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-episode_random-s29009": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-episode_random-s7917": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-fixed-s15511": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-fixed-s29009": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-fixed-s7917": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-shock-s15511": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-shock-s29009": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-main-shock-s7917": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-ablation-shock-s15511": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-ablation-shock-s29009": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-ablation-shock-s7917": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-control-fixed-s15511": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-control-fixed-s29009": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    },
+    "v3-control-fixed-s7917": {
+      "pass": true,
+      "optimizer_steps": 48,
+      "train_episodes": 1536,
+      "backend_weights_unchanged": true,
+      "backend_frozen_no_grads": true,
+      "finite_gradients": true
+    }
+  },
+  "training_rollouts": 23040,
+  "optimizer_updates": 720
+}

@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "predictions": 20544,
+  "scored_sha256": "a679ed69e79d38f91ac51791cc7c36a95f244f30d3fc1d829e5b13f513ae7db9",
+  "fresh_rescore_identical": true,
+  "coverage": {
+    "plan": "artifacts/t3_v3/final_plan.json",
+    "matrix_hash": "sha256:3e403efdd41f4ecc53c5379c5f077c83bc79bf1f7d8e7567e7606ca8132e1ac5",
+    "jobs": 20544,
+    "rows": 20544,
+    "failures": {
+      "missing": 0,
+      "duplicate": 0,
+      "policy_cells_missing_seeds": 0
+    },
+    "pass": true
+  }
+}

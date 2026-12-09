@@ -1,0 +1,22 @@
+{
+  "scope": "T1 trained system cost; published validation only; no EM scoring",
+  "tiny": false,
+  "completion": {
+    "expected": 1070,
+    "success": 1070,
+    "failed": 0,
+    "pass": true
+  },
+  "measured": 856,
+  "warmups": 214,
+  "actual_checkpoint_slots": 18,
+  "optimizer_steps": 0,
+  "policies_unchanged": true,
+  "LLM_weights_unchanged": true,
+  "precision": "bf16",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "external_GPU_exclusivity_guaranteed": false,
+  "table_rows": 114,
+  "table_sha256": "4fdc28815d42c565d8e2b279f6595e42829a944e266d039013ef54f111175126",
+  "final_inputs_used": false
+}

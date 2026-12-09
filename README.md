@@ -1,5 +1,9 @@
 # R1 — RL for KV Retention under Time-Varying Memory Budgets
 
+**T1 delivery, Dec 9:** all **15 formal runs**, **20,544 final predictions** and **1,070 trained-system-cost episodes** are complete and audited. Fresh re-scoring is byte-identical; full coverage passes. See the [T1 completion and systems report](docs/T1_FINAL_DELIVERY.md), [reproduction commands](docs/T1_REPRODUCTION.md), [manifest](artifacts/t1_delivery_20261209/manifest.json) and [raw release assets](https://github.com/hennyi-yin/r1-kv-retention/releases/tag/t1-v31-delivery-20261209). T2/T3 scientific analyses and the final paper remain separate work.
+
+The dated implementation notes below are historical snapshots; their pending GPU counts do not describe the completed T1 execution above.
+
 **T2 trainer review (Dec 3):** merged T3's strict Task P/data handoff and retained the author's grouped
 leave-one-out proxy objective. Training now backpropagates one group at a time, steps once per batch,
 verifies a hashed update journal on resume, and recomputes diagnostic gates from saved predictions.
@@ -25,13 +29,13 @@ The [December 1 acceptance report](docs/T2_T3_MILESTONE_20261201.md) records the
 MPS short runs, prompt-format diagnosis, integration verification and outstanding
 main-training work.
 
-This course project studies how a lightweight reinforcement learning policy retains KV cache entries when a request's memory budget falls and later recovers. A frozen Qwen3-1.7B processes input in chunks. The policy selects which 16-token block to evict, and learns from final retrieval correctness using REINFORCE.
+This course project studies how a lightweight reinforcement learning policy retains KV cache entries when a request's memory budget falls and later recovers. A frozen Qwen3-1.7B processes input in chunks. The policy selects which 16-token block to evict. The current v3.1 trainer learns from the predeclared prefix-survival proxy using grouped leave-one-out REINFORCE; generated answer EM is used for validation and evaluation.
 
 The main comparison is between training under fixed budgets, budgets randomized between episodes, and budget shocks within episodes. Evaluate the policies on the same inputs and capacity trajectories alongside heuristic eviction policies.
 
-## Current native T1 delivery
+## Historical native T1 v2 delivery
 
-The active T1 systems study now uses the team's `t2-t3-prefix-v2` implementation, review fixes, and latest T3 validation data/runtime. The earlier T1 study based on withdrawn PR #1 checkpoints is superseded; its checkpoints, measurements and completion counts are not used here.
+The December 2 T1 systems study used the team's `t2-t3-prefix-v2` implementation, review fixes, and then-current T3 validation data/runtime. The earlier T1 study based on withdrawn PR #1 checkpoints is superseded; its checkpoints, measurements and completion counts are not used here. Current v3.1 evidence is linked at the top of this README.
 
 - [Native T1 report, costs and remaining work](docs/T1_NATIVE_REPORT.md)
 - [Protocol and reproduction commands](docs/T1_NATIVE_PROTOCOL.md)
