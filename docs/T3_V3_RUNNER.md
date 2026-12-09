@@ -62,7 +62,31 @@ python t3_v3_run.py check --plan PLAN --scored OUT/scored.jsonl --run-configs OU
 
 # 5. Statistics (unchanged analysis spec)
 python t3_v3_analysis.py --scored OUT/scored.jsonl --run-configs OUT --output OUT/analysis.json
+
+# 6. Tables, figures and failure-example templates (scope must match the rows)
+python t3_v3_report.py --scope validation|final --summary OUT/analysis.json --scored OUT/scored.jsonl \
+    --labels <labels.jsonl.gz of each task> --output OUT/report
 ```
+
+`t3_v3_report.py` writes:
+
+- `tables.md`, one table per task;
+- `em_by_schedule_<task>.png`, with baselines and policies in separate panels and per-seed dots;
+- `contrasts.png`, with the Holm family, the secondary contrasts and the Task U ±5 pp band;
+- `failure_examples.{jsonl,md}`;
+- `report.json`, with input and output hashes.
+
+It adds no test and selects nothing: every contrast, baseline and schedule comes from the analysis spec, and it refuses a summary computed under another spec.
+
+**Failure examples:** every (declared contrast, case, schedule) is classified and counted. A policy is correct on a cell when at least half of its seeds are. The examples are a deterministic hash sample per contrast, category and stratum (or article for SQuAD), each with an empty `error_type` / `notes` template.
+
+**Scope:**
+
+- `--scope validation` stamps every output as a pipeline check.
+- `--scope final` refuses validation rows and pilot stand-ins.
+- A validation report refuses final rows.
+
+The script sits outside the final plan's source closure, so changing it never invalidates the plan.
 
 - `--checkpoint-root DIR` remaps index paths written on another machine to `DIR/<run_id>/<file>.pt`.
   The hashes are still checked.
