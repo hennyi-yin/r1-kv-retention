@@ -185,6 +185,21 @@ def test_summary_must_come_from_the_given_rows(setup):
         R.build(args(scope="final", scored=None))
 
 
+def test_inputs_with_the_same_file_name_are_all_recorded(setup):
+    """Per-task labels (and per-shard results) share file names; every input's hash must still be recorded."""
+    args, _, _, tmp = setup
+    paths = []
+    for task in ("synthetic_priority", "synthetic_code"):
+        (tmp / task).mkdir()
+        target = tmp / task / "labels.jsonl.gz"
+        with gzip.open(target, "wt", encoding="utf-8") as f:
+            for c in range(6):
+                f.write(json.dumps({"case_id": f"{task}-{c}", "prompt_version": f"{task}-pv", "gold_aliases": ["gold"]}) + "\n")
+        paths.append(str(target))
+    report = R.build(args(labels=paths, output=str(tmp / "two")))
+    assert len(report["labels_sha256"]) == 2 and len(set(report["labels_sha256"].values())) == 2
+
+
 def test_missing_contrast_rows_fail_loudly(setup):
     _, rows, spec, _ = setup
     broken = [r for r in rows if not (r["method_id"] == "random" and r["case_id"] == "synthetic_priority-1"

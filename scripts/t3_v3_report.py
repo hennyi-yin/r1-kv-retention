@@ -31,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import t3_v3_analysis as A  # noqa: E402
-from t3.common import dump_json, load_json, obj_hash, read_jsonl  # noqa: E402
+from t3.common import ROOT, dump_json, load_json, obj_hash, read_jsonl  # noqa: E402
 
 SCHEMA = "t3-v3-report-v1"
 TASK_NAMES = {"synthetic_priority": "Task P", "synthetic_code": "Task U", "squad_qa": "SQuAD"}
@@ -60,6 +60,15 @@ INK, INK2, GRID, AXIS, REF = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#9c9c9
 
 def sha256_file(path):
     return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def shown_path(p):
+    """Repo-relative when inside the repository (no local folder names in reports), else the path as given."""
+    p = Path(p).resolve()
+    try:
+        return p.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
 
 
 def pct(x):
@@ -498,8 +507,9 @@ def build(args):
         counts["_sampled"] = len(picked)
     report = {"schema": SCHEMA, "scope": args.scope, "scope_note": note, "spec_hash": summary["spec_hash"],
               "summary_sha256": sha256_file(args.summary),
-              "scored_sha256": {Path(p).name: sha256_file(p) for p in (args.scored or [])},
-              "labels_sha256": {Path(p).name: sha256_file(p) for p in (args.labels or [])},
+              # keyed by path, not file name: per-task labels and per-shard results share file names
+              "scored_sha256": {shown_path(p): sha256_file(p) for p in (args.scored or [])},
+              "labels_sha256": {shown_path(p): sha256_file(p) for p in (args.labels or [])},
               "rows": scope_info, "failure_counts": counts, "outputs": written}
     dump_json(out / "report.json", report)
     return report
