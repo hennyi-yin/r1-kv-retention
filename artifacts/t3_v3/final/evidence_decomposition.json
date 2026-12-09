@@ -1,0 +1,200 @@
+[
+  {
+    "task": "squad_qa",
+    "method": "k_norm",
+    "episodes": 192,
+    "evidence_retained_share": 0.546875,
+    "em_given_retained": 0.8476190476190476,
+    "em_given_evicted": 0.13793103448275862,
+    "em": 0.5260416666666666
+  },
+  {
+    "task": "squad_qa",
+    "method": "random",
+    "episodes": 192,
+    "evidence_retained_share": 0.4166666666666667,
+    "em_given_retained": 0.7625,
+    "em_given_evicted": 0.08928571428571429,
+    "em": 0.3697916666666667
+  },
+  {
+    "task": "squad_qa",
+    "method": "rl:main:episode_random",
+    "episodes": 576,
+    "evidence_retained_share": 0.3385416666666667,
+    "em_given_retained": 0.717948717948718,
+    "em_given_evicted": 0.11023622047244094,
+    "em": 0.3159722222222222
+  },
+  {
+    "task": "squad_qa",
+    "method": "rl:main:fixed",
+    "episodes": 576,
+    "evidence_retained_share": 0.3107638888888889,
+    "em_given_retained": 0.7374301675977654,
+    "em_given_evicted": 0.12846347607052896,
+    "em": 0.3177083333333333
+  },
+  {
+    "task": "squad_qa",
+    "method": "rl:main:shock",
+    "episodes": 576,
+    "evidence_retained_share": 0.3194444444444444,
+    "em_given_retained": 0.7391304347826086,
+    "em_given_evicted": 0.11224489795918367,
+    "em": 0.3125
+  },
+  {
+    "task": "squad_qa",
+    "method": "sink_recent",
+    "episodes": 192,
+    "evidence_retained_share": 0.4322916666666667,
+    "em_given_retained": 0.7349397590361446,
+    "em_given_evicted": 0.08256880733944955,
+    "em": 0.3645833333333333
+  },
+  {
+    "task": "synthetic_code",
+    "method": "k_norm",
+    "episodes": 192,
+    "evidence_retained_share": 0.4635416666666667,
+    "em_given_retained": 0.898876404494382,
+    "em_given_evicted": 0.0,
+    "em": 0.4166666666666667
+  },
+  {
+    "task": "synthetic_code",
+    "method": "position_prior",
+    "episodes": 192,
+    "evidence_retained_share": 0.7239583333333334,
+    "em_given_retained": 0.6906474820143885,
+    "em_given_evicted": 0.0,
+    "em": 0.5
+  },
+  {
+    "task": "synthetic_code",
+    "method": "random",
+    "episodes": 192,
+    "evidence_retained_share": 0.609375,
+    "em_given_retained": 0.8290598290598291,
+    "em_given_evicted": 0.0,
+    "em": 0.5052083333333334
+  },
+  {
+    "task": "synthetic_code",
+    "method": "rl:control:fixed",
+    "episodes": 576,
+    "evidence_retained_share": 0.6805555555555556,
+    "em_given_retained": 0.8061224489795918,
+    "em_given_evicted": 0.0,
+    "em": 0.5486111111111112
+  },
+  {
+    "task": "synthetic_code",
+    "method": "sink_recent",
+    "episodes": 192,
+    "evidence_retained_share": 0.6927083333333334,
+    "em_given_retained": 0.924812030075188,
+    "em_given_evicted": 0.0,
+    "em": 0.640625
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "k_norm",
+    "episodes": 192,
+    "evidence_retained_share": 0.3489583333333333,
+    "em_given_retained": 1.0,
+    "em_given_evicted": 0.0,
+    "em": 0.3489583333333333
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "oracle",
+    "episodes": 192,
+    "evidence_retained_share": 1.0,
+    "em_given_retained": 0.9947916666666666,
+    "em_given_evicted": null,
+    "em": 0.9947916666666666
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "position_prior",
+    "episodes": 192,
+    "evidence_retained_share": 0.4270833333333333,
+    "em_given_retained": 1.0,
+    "em_given_evicted": 0.0,
+    "em": 0.4270833333333333
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "random",
+    "episodes": 192,
+    "evidence_retained_share": 0.34375,
+    "em_given_retained": 1.0,
+    "em_given_evicted": 0.0,
+    "em": 0.34375
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "rl:ablation:shock",
+    "episodes": 576,
+    "evidence_retained_share": 0.859375,
+    "em_given_retained": 1.0,
+    "em_given_evicted": 0.0,
+    "em": 0.859375
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "rl:control:fixed",
+    "episodes": 576,
+    "evidence_retained_share": 0.2604166666666667,
+    "em_given_retained": 0.9933333333333333,
+    "em_given_evicted": 0.0,
+    "em": 0.2586805555555556
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "rl:main:episode_random",
+    "episodes": 576,
+    "evidence_retained_share": 0.8611111111111112,
+    "em_given_retained": 0.9899193548387096,
+    "em_given_evicted": 0.0,
+    "em": 0.8524305555555556
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "rl:main:fixed",
+    "episodes": 576,
+    "evidence_retained_share": 0.8402777777777778,
+    "em_given_retained": 0.987603305785124,
+    "em_given_evicted": 0.0,
+    "em": 0.8298611111111112
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "rl:main:shock",
+    "episodes": 576,
+    "evidence_retained_share": 0.8333333333333334,
+    "em_given_retained": 0.9958333333333333,
+    "em_given_evicted": 0.0,
+    "em": 0.8298611111111112
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "sink_recent",
+    "episodes": 192,
+    "evidence_retained_share": 0.40625,
+    "em_given_retained": 1.0,
+    "em_given_evicted": 0.0,
+    "em": 0.40625
+  },
+  {
+    "task": "synthetic_priority",
+    "method": "untrained:main:shock",
+    "episodes": 576,
+    "evidence_retained_share": 0.453125,
+    "em_given_retained": 0.9846743295019157,
+    "em_given_evicted": 0.0,
+    "em": 0.4461805555555556
+  }
+]

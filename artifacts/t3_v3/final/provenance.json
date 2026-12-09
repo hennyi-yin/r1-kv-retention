@@ -1,0 +1,68 @@
+{
+ "what": "T3 B3 re-audit and B4a analysis of the final evaluation, from merged main",
+ "code_commit": "efdf909acd140e14d3b4f4e812bcd74853ed6985",
+ "plan": {
+  "path": "artifacts/t3_v3/final_plan.json",
+  "plan_id": "sha256:df0337f7e0519fcc2b79fb4413e5b912a10b9d5053a5d2973111d6c8dc683115",
+  "matrix_hash": "sha256:3e403efdd41f4ecc53c5379c5f077c83bc79bf1f7d8e7567e7606ca8132e1ac5"
+ },
+ "analysis_spec_sha256_canonical": "sha256:47a168f6ca3dfb30be340161244b0ac5d4ce8d90421d641d98193ec442931883",
+ "t1_delivery": {
+  "pull_request": 17,
+  "release": "t1-v31-delivery-20261209",
+  "final-raw.zip": "sha256:4bb6e87fe962104f481ecdf476ea660a6c78c7d024a4759aaee37171b8a779fb",
+  "final-scored.zip": "sha256:6fe86606fd62568752ac9ed0bf998b116a01ff739640143e6a12168429510e00"
+ },
+ "b3_reaudit": {
+  "rescored_from": "final-raw.zip shard_01..12/results.jsonl with t3_v3_run.py score",
+  "rescored_sha256": "sha256:a679ed69e79d38f91ac51791cc7c36a95f244f30d3fc1d829e5b13f513ae7db9",
+  "t1_scored_sha256": "sha256:a679ed69e79d38f91ac51791cc7c36a95f244f30d3fc1d829e5b13f513ae7db9",
+  "byte_identical": true,
+  "check": {
+   "plan": "artifacts/t3_v3/final_plan.json",
+   "matrix_hash": "sha256:3e403efdd41f4ecc53c5379c5f077c83bc79bf1f7d8e7567e7606ca8132e1ac5",
+   "jobs": 20544,
+   "rows": 20544,
+   "failures": {
+    "missing": 0,
+    "duplicate": 0,
+    "policy_cells_missing_seeds": 0
+   },
+   "pass": true
+  }
+ },
+ "run_configs_sha256": {
+  "run_config_t1-final-v31_shard1of12.json": "sha256:4c356b60a0bdd2eade4354402d58b673e308ea56cf0fd5a40083f35f1f6c3d4f",
+  "run_config_t1-final-v31_shard2of12.json": "sha256:33fdfc28bc8ea17ebb799dc995e42dbb60c013cae0ea10280b2f4f43363e9fd7",
+  "run_config_t1-final-v31_shard3of12.json": "sha256:7741976244ad44f449ca6b8e3b82a7a50792e0db73ea2bd8d04bf1ef0250475d",
+  "run_config_t1-final-v31_shard4of12.json": "sha256:48847634414ca73434d46670c8057a4895c147c5afdfd5f9237a70d4ea865a55",
+  "run_config_t1-final-v31_shard5of12.json": "sha256:8a2d287357cc7fef1ffce137f124e242b834b43bf744581b2d4b60f995c26bce",
+  "run_config_t1-final-v31_shard6of12.json": "sha256:d3d97d15347b5c701b56f9c3aa11491fcd5d90b06d39998f5628b5594fcbfc72",
+  "run_config_t1-final-v31_shard7of12.json": "sha256:722eca64e61b1f457cb2ce766542433976032a9134e0a30de10e4437ca6f17fb",
+  "run_config_t1-final-v31_shard8of12.json": "sha256:95955022377b5d4074f0e2647df9ee84ab9d8698687f0c940a1ab7df3ea95152",
+  "run_config_t1-final-v31_shard9of12.json": "sha256:8f5812220acd34e77a62f1cbccfc30106cd0ea08c2185ac7bc070bb4ee345a5a",
+  "run_config_t1-final-v31_shard10of12.json": "sha256:6538439128c3c5ed90dbf5de0e9aed5ad23cd4342ae0135f097fef8277ee7c58",
+  "run_config_t1-final-v31_shard11of12.json": "sha256:4fcde641383c5500febe9398a43063f1b6850fd32fff7ce2a01a4bfddeb8b43b",
+  "run_config_t1-final-v31_shard12of12.json": "sha256:168e65b315d2b0dc98e281f4d1247544c31deb1d20e63ca1a9dc528acfa5becb"
+ },
+ "labels_sha256": {
+  "data/t3_final/synp-v3-qwen3-nonthinking-code-cue/labels.jsonl.gz": "sha256:918bf8f2b5bed8a039d9d23d32a426e5a8204c6edf6df6479ae4e206d99f5b8b",
+  "data/t3_final/qwen3-nonthinking-prefix-v2-code-cue/labels.jsonl.gz": "sha256:58c3e5190c3a4111ff6b5e0847e9fdd3e25d4440bf3ef20ca942832ef9dc29af",
+  "data/t3_final/qa-v1-qwen3-nonthinking-answercue/labels.jsonl.gz": "sha256:fc3b7465db83293d315743cbcc08b5917c61a9265fa4492bc23816a06498f937"
+ },
+ "outputs_sha256": {
+  "artifacts/t3_v3/final/analysis.json": "sha256:e9d90c069ee5891f8eea85bb443b431bd31aab1fbc833c582e5c3448955cad7e",
+  "artifacts/t3_v3/final/drivers/failure_analysis.py": "sha256:30364d88bbaa3ba6e8397c06225916c48989d95bd837d21df2cb96cfcbd49633",
+  "artifacts/t3_v3/final/evidence_decomposition.json": "sha256:bd3423a09ed34006e5ddf348ee74e23249ce0c0e25de8bfda5dd9d4170dceb05",
+  "artifacts/t3_v3/final/failure_analysis.md": "sha256:839d7004b6fc8f23413cb85b41ad5e6f575efdae7875bf3a7b8205f248cfd80c",
+  "artifacts/t3_v3/final/failure_annotations.jsonl": "sha256:1c006dbe607f95403fea2ea5dfe1312dcd536f4d3fb72f79889c222c5b4768ba",
+  "artifacts/t3_v3/final/report/contrasts.png": "sha256:b24aaf43802c96b5213a07835c37c2b0eb17e0314d3e9177879e98639d7c33ab",
+  "artifacts/t3_v3/final/report/em_by_schedule_squad_qa.png": "sha256:cc52ed7c9faacde0d16a82a45451d67af49152cace0b63bb43513ba0ece391bf",
+  "artifacts/t3_v3/final/report/em_by_schedule_synthetic_code.png": "sha256:385565175f49076c647cc6e3c15ac42ba3fdbaace6d90a92bba16b8145a763aa",
+  "artifacts/t3_v3/final/report/em_by_schedule_synthetic_priority.png": "sha256:0078bfaf853e26b147ddf201878d7da686af3a974320c9424adb30d870679042",
+  "artifacts/t3_v3/final/report/failure_examples.jsonl": "sha256:c7a2824aa6e6d0ad2e6d71d13b49f33c928087e939b03818b9fde890d80d0e46",
+  "artifacts/t3_v3/final/report/failure_examples.md": "sha256:1add699cedf0ca723222fb73e88b68dd3fe23e24c9b8a3efb8126ddabe250646",
+  "artifacts/t3_v3/final/report/report.json": "sha256:fd3b36c2b5d8bd7204f7bbed3691e6d5ccea42d3ce4f8c6dc8532f9e0f26270d",
+  "artifacts/t3_v3/final/report/tables.md": "sha256:6a93087b373272eb937a22a3a10a8655a2e29d0d7d04d1e0bb5c96657358618c"
+ }
+}
