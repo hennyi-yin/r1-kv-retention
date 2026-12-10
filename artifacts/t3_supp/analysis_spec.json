@@ -1,0 +1,43 @@
+{
+  "spec_id": "t3-supp-analysis-v1",
+  "status": "proposed",
+  "status_rule": "T2 sets status to frozen, with training.new_seeds filled in, before any policy is run on the final cases. A final plan requires it.",
+  "training": {
+    "arms": {
+      "shock": {"stage": "main", "regime": "shock"},
+      "fixed": {"stage": "main", "regime": "fixed"},
+      "episode_random": {"stage": "main", "regime": "episode_random"},
+      "shock_masked": {"stage": "ablation", "regime": "shock"}
+    },
+    "original_seeds": [7917, 15511, 29009],
+    "new_seeds": null,
+    "new_seed_count": 5,
+    "pairing": "All four arms of one seed share the initialization, the action seed and the training data; every other training setting equals the original v3 contract."
+  },
+  "evaluation": {
+    "baselines": ["sink_recent", "random"],
+    "references": ["full_cache"],
+    "precision": "bf16",
+    "checkpoint": "best, selected on ID validation as in the original experiment"
+  },
+  "estimand": "Per seed and case: mean exact match over the six trajectories with equal weight. A contrast is the mean paired difference over seeds and cases.",
+  "holm_family": [
+    {"name": "shock vs fixed", "a": "shock", "b": "fixed"},
+    {"name": "shock vs episode_random", "a": "shock", "b": "episode_random"},
+    {"name": "projection features", "a": "shock", "b": "shock_masked"}
+  ],
+  "alpha": 0.05,
+  "test": {
+    "name": "crossed seed-by-case t test",
+    "variance": "max(MS_seed, MS_seed + MS_case - MS_residual) / (seeds x cases). MS_case is taken within position strata.",
+    "df": "Satterthwaite, but never below seeds - 1; seeds - 1 when the variance is MS_seed",
+    "sides": 2,
+    "why": "Treats both training seeds and cases as sampled, so a claim is not limited to these seeds. The original case-only bootstrap is limited to them: it understates uncertainty when seeds vary."
+  },
+  "claims": {
+    "shock": "Only if both shock contrasts are rejected with a positive estimate: shock training is better than both controls on the declared Task P shock trajectories.",
+    "projection": "Only if rejected with a positive estimate: the projection features add value.",
+    "otherwise": "Not established. This is never reported as equivalence."
+  },
+  "descriptive": ["per-trajectory contrasts", "per-seed contrasts", "contrasts on the new seeds only"]
+}
