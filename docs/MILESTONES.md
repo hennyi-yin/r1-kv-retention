@@ -38,6 +38,12 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 ### T2 · RL training and ablation
 
+**Dec 10 supplementary design:** [decision and evidence](T2_SUPP_DESIGN_20261210.md) fix three new
+paired comparisons, 8 seeds (12 reused checkpoints + 20 new training jobs), and 192 new final cases.
+A real BF16/MPS representation probe is complete; its positive decodability result is distinct from
+policy EM. Power sensitivity explicitly does not guarantee detection of a 5 pp gain. New training,
+target-machine acceptance and supplementary final remain pending; original T2.4/T2.5 completion is unchanged.
+
 **Dec 9 v3.1 acceptance:** [independent B5 review](T2_B5_REVIEW_20261209.md) verifies all 9 main,
 3 projection-feature ablations and 3 Task U controls, all 45 checkpoints and 18 evaluation slots.
 [T2 training analysis](T2_FINAL_TRAINING_ANALYSIS.md) supplies all learning/ID-validation curves,

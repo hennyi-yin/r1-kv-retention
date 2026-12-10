@@ -1,0 +1,14 @@
+{
+  "static_gate_binding_pass": true,
+  "cuda_gate_executed_here": false,
+  "configuration_membership_pass": true,
+  "supplementary_final_authorized": false,
+  "bindings": {
+    "artifacts/t2_supp_20261210/training_matrix.json": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+    "artifacts/t2_supp_20261210/analysis_spec.json": "96824cb4e7269a84bb9a6c9e94eab02ee28a595ef3b4e53cfcb8a7af9d79c11d",
+    "artifacts/t3_supp/spec.json": "1414a634ee107494207704c6d901db4b30ef77242416706d1c3c50e33d77117b",
+    "tools/t2_supp_train.py": "0cd3cffa20231fb317879ae47ff94e12452e69d521f642e2d43ad9a3100e91a6",
+    "tools/t2_supp_design.py": "d05f98cec7a26ec8328b7b67b5b274126d0cf70da80176574c1780a48c910be2",
+    "tools/t2_supp_stats.py": "e4b95eb5b50ce348f52a903707de2fdefbb9997cb6f949735907507a31f934e0"
+  }
+}
