@@ -29,7 +29,7 @@
   "alpha": 0.05,
   "test": {
     "name": "crossed seed-by-case t test",
-    "variance": "max(MS_seed, MS_seed + MS_case - MS_residual) / (seeds x cases). MS_case is taken within position strata.",
+    "variance": "max(MS_seed, MS_seed + MS_case - MS_residual) / (seeds x cases). MS_case and MS_residual are taken within position strata.",
     "df": "Satterthwaite, but never below seeds - 1; seeds - 1 when the variance is MS_seed",
     "sides": 2,
     "why": "Treats both training seeds and cases as sampled, so a claim is not limited to these seeds. The original case-only bootstrap is limited to them: it understates uncertainty when seeds vary."

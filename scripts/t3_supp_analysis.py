@@ -73,13 +73,16 @@ def crossed_test(d, strata, alpha=0.05):
     g = mean(d[s][c] for s in seeds for c in cases)
     by_seed = {s: mean(d[s][c] for c in cases) for s in seeds}
     by_case = {c: mean(d[s][c] for s in seeds) for c in cases}
-    by_stratum = {k: mean(by_case[c] for c in cases if strata[c] == k) for k in set(strata.values())}
+    groups = {k: [c for c in cases if strata[c] == k] for k in set(strata.values())}
+    by_stratum = {k: mean(by_case[c] for c in cs) for k, cs in groups.items()}
+    cell_mean = {(s, k): mean(d[s][c] for c in cs) for s in seeds for k, cs in groups.items()}
     ms_seed = C * sum((v - g) ** 2 for v in by_seed.values()) / (S - 1)
     ms_case = S * sum((by_case[c] - by_stratum[strata[c]]) ** 2 for c in cases) / (C - K)
-    ms_res = sum((d[s][c] - by_seed[s] - by_case[c] + g) ** 2 for s in seeds for c in cases) / ((S - 1) * (C - 1))
+    ms_res = sum((d[s][c] - cell_mean[s, strata[c]] - by_case[c] + by_stratum[strata[c]]) ** 2
+                 for s in seeds for c in cases) / ((S - 1) * (C - K))
     total = ms_seed + ms_case - ms_res
     if total >= ms_seed and total > 0:
-        df = total ** 2 / (ms_seed ** 2 / (S - 1) + ms_case ** 2 / (C - K) + ms_res ** 2 / ((S - 1) * (C - 1)))
+        df = total ** 2 / (ms_seed ** 2 / (S - 1) + ms_case ** 2 / (C - K) + ms_res ** 2 / ((S - 1) * (C - K)))
         df = max(df, S - 1)  # subtracting MS_residual can push the approximation below what the seeds alone give
     else:
         total, df = ms_seed, S - 1
@@ -161,6 +164,7 @@ def analyze(plan, jobs, rows, configs, aspec):
                     "em": mean(values.values()), "per_seed": {str(s): v for s, v in values.items()},
                     "seed_sd": statistics.stdev(values.values()) if len(values) > 1 else None}
     return {"schema": "t3-supp-analysis-v1", "purpose": plan["purpose"], "confirmatory": plan["purpose"] == "final",
+            "sources_match_plan": E.sources() == plan["sources"],
             "plan_id": plan["plan_id"], "analysis_spec": plan["analysis_spec"], "rows": len(rows),
             "cases": len(strata), "seeds": seeds, "new_seeds": new, "trajectories": trajectories, "holm_family": family,
             "claims": {"shock_better_than_both_controls": better(["fixed", "episode_random"]),
@@ -206,6 +210,8 @@ def tables(a):
     out = ["# Supplementary Task P experiment", ""]
     if stamp(a):
         out += [f"**{stamp(a)}**", ""]
+    if not a["sources_match_plan"]:
+        out += ["**The code changed after the plan was written; the report must say how.**", ""]
     out += [f"{a['cases']} cases, {len(a['seeds'])} paired training seeds, six trajectories with equal weight.", "",
             "## Primary contrasts (Holm-corrected)", "",
             "| Contrast (a − b) | pp [95% CI] | p | p (Holm) | Verdict | New seeds only, pp [95% CI] |",

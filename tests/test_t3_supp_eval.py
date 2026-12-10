@@ -60,9 +60,10 @@ def test_plan_is_the_full_crossing(plan_jobs):
 
 
 def test_final_plan_waits_for_the_frozen_spec_and_new_seeds():
-    for change in ({}, {"status": "frozen"}):
+    full = {**ASPEC["training"], "new_seeds": [1, 2, 3, 4, 5]}
+    for status, training in (("proposed", full), ("frozen", {**full, "new_seeds": None})):
         with pytest.raises(SystemExit):
-            E.final_seeds({**ASPEC, **change})
+            E.final_seeds({**ASPEC, "status": status, "training": training})
     for new in ([1, 2, 3, 4], [1, 2, 3, 4, 4], [1, 2, 3, 4, 7917], [1, 2, 3, 4, "5"]):
         with pytest.raises(SystemExit):
             E.final_seeds({**ASPEC, "status": "frozen", "training": {**ASPEC["training"], "new_seeds": new}})
@@ -177,6 +178,15 @@ def test_false_positive_rate_is_controlled(sd_seed, sd_case):
     strata = {c: c % 3 for c in range(48)}
     hits = sum(A.crossed_test(simulate(rng, 8, 48, sd_seed, sd_case), strata)["p"] < 0.05 for _ in range(300))
     assert hits / 300 < 0.09
+
+
+def test_a_seed_by_stratum_effect_is_not_counted_as_noise():
+    """Seeds that differ by position must not inflate the residual that is subtracted."""
+    strata = {c: c % 3 for c in range(30)}
+    rng = random.Random(5)
+    shift = {(s, k): rng.gauss(0, 0.1) for s in range(8) for k in range(3)}
+    r = A.crossed_test({s: {c: shift[s, strata[c]] for c in strata} for s in range(8)}, strata)
+    assert r["mean_squares"]["residual"] == pytest.approx(0, abs=1e-12) and r["df"] == pytest.approx(7)
 
 
 def test_degrees_of_freedom_never_fall_below_the_seeds():
