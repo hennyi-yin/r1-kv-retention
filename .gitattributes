@@ -20,6 +20,7 @@ evidence/t2_b5_20261209/** -text whitespace=cr-at-eol
 # Preserve supplementary execution receipts and real probe arrays exactly.
 evidence/t2_supp_20261210/** -text whitespace=cr-at-eol
 artifacts/t2_supp_20261210/*.npz -text
+evidence/t2_supp_index_20261210/** -text whitespace=cr-at-eol
 
 # Preserve independently audited native T1 record/checkpoint/source bytes.
 artifacts/t1_native_v2/** -text whitespace=cr-at-eol

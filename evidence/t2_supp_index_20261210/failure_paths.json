@@ -1,0 +1,12 @@
+{
+  "scope": "Failure-path diagnostics only; no new training or GPU gate executed",
+  "missing_new_runs": {
+    "expected": 20,
+    "pass": false,
+    "complete": {
+      "main": 0,
+      "ablation": 0
+    }
+  },
+  "original_run_rejected_as_new_seed": "Run differs from declared configuration"
+}
