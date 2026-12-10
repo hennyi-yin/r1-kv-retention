@@ -1,0 +1,71 @@
+{
+  "schema": "t3-v3-report-v1",
+  "scope": "final",
+  "scope_note": null,
+  "spec_hash": "sha256:47a168f6ca3dfb30be340161244b0ac5d4ce8d90421d641d98193ec442931883",
+  "summary_sha256": "sha256:e9d90c069ee5891f8eea85bb443b431bd31aab1fbc833c582e5c3448955cad7e",
+  "scored_sha256": {
+    "D:/ELEEN6885_t3_scratch/b3/scored.jsonl": "sha256:a679ed69e79d38f91ac51791cc7c36a95f244f30d3fc1d829e5b13f513ae7db9"
+  },
+  "labels_sha256": {
+    "data/t3_final/synp-v3-qwen3-nonthinking-code-cue/labels.jsonl.gz": "sha256:918bf8f2b5bed8a039d9d23d32a426e5a8204c6edf6df6479ae4e206d99f5b8b",
+    "data/t3_final/qwen3-nonthinking-prefix-v2-code-cue/labels.jsonl.gz": "sha256:58c3e5190c3a4111ff6b5e0847e9fdd3e25d4440bf3ef20ca942832ef9dc29af",
+    "data/t3_final/qa-v1-qwen3-nonthinking-answercue/labels.jsonl.gz": "sha256:fc3b7465db83293d315743cbcc08b5917c61a9265fa4492bc23816a06498f937"
+  },
+  "rows": {
+    "splits": {
+      "final": 20544
+    },
+    "pilot_substitute_rows": 0
+  },
+  "failure_counts": {
+    "primary: Task P shock policy vs validation-selected baseline": {
+      "a_only_correct": 102,
+      "b_only_correct": 12,
+      "both_wrong_full_cache_right": 24,
+      "both_correct": 54
+    },
+    "learning: shock policy vs its untrained initialization": {
+      "both_correct": 81,
+      "both_wrong_full_cache_right": 33,
+      "a_only_correct": 75,
+      "b_only_correct": 3
+    },
+    "content features: shock policy vs content-ablated shock policy": {
+      "both_correct": 133,
+      "b_only_correct": 31,
+      "both_wrong_full_cache_right": 5,
+      "a_only_correct": 23
+    },
+    "fixed-regime policy vs baseline": {
+      "a_only_correct": 108,
+      "both_correct": 61,
+      "both_wrong_full_cache_right": 17,
+      "b_only_correct": 5,
+      "both_wrong_full_cache_wrong": 1
+    },
+    "episode_random policy vs baseline": {
+      "a_only_correct": 108,
+      "both_correct": 59,
+      "both_wrong_full_cache_right": 17,
+      "b_only_correct": 7,
+      "both_wrong_full_cache_wrong": 1
+    },
+    "Task U: Task U control policy vs Task U validation-selected sink_recent": {
+      "a_only_correct": 14,
+      "both_wrong_full_cache_right": 55,
+      "both_correct": 93,
+      "b_only_correct": 30
+    },
+    "_sampled": 89
+  },
+  "outputs": {
+    "tables.md": "sha256:6a93087b373272eb937a22a3a10a8655a2e29d0d7d04d1e0bb5c96657358618c",
+    "em_by_schedule_squad_qa.png": "sha256:cc52ed7c9faacde0d16a82a45451d67af49152cace0b63bb43513ba0ece391bf",
+    "em_by_schedule_synthetic_code.png": "sha256:385565175f49076c647cc6e3c15ac42ba3fdbaace6d90a92bba16b8145a763aa",
+    "em_by_schedule_synthetic_priority.png": "sha256:0078bfaf853e26b147ddf201878d7da686af3a974320c9424adb30d870679042",
+    "contrasts.png": "sha256:b24aaf43802c96b5213a07835c37c2b0eb17e0314d3e9177879e98639d7c33ab",
+    "failure_examples.jsonl": "sha256:c7a2824aa6e6d0ad2e6d71d13b49f33c928087e939b03818b9fde890d80d0e46",
+    "failure_examples.md": "sha256:1add699cedf0ca723222fb73e88b68dd3fe23e24c9b8a3efb8126ddabe250646"
+  }
+}

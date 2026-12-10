@@ -1,0 +1,68 @@
+{
+  "spec_id": "t2-supp-primary-spec-v1",
+  "experiment": "t2-supp-v1-20261210",
+  "original_experiment": "unchanged; this is a post-original-final registered independent extension",
+  "groups": [
+    "fixed",
+    "episode_random",
+    "shock",
+    "projection_masked"
+  ],
+  "seeds": [
+    7917,
+    15511,
+    29009,
+    90518592,
+    260995943,
+    2028297465,
+    1833216338,
+    980189404
+  ],
+  "cases": 192,
+  "trajectories": [
+    "twin_s4",
+    "twin_s6",
+    "twin_s8",
+    "stair_s6",
+    "stair_s7",
+    "stair_s9"
+  ],
+  "trajectory_weights": "equal 1/6, fixed conditions",
+  "primary_contrasts": [
+    {
+      "name": "shock_vs_fixed",
+      "a": "shock",
+      "b": "fixed"
+    },
+    {
+      "name": "shock_vs_episode_random",
+      "a": "shock",
+      "b": "episode_random"
+    },
+    {
+      "name": "projection_increment",
+      "a": "shock",
+      "b": "projection_masked"
+    }
+  ],
+  "estimand": "mean EM difference: average six trajectories within case, cases within seed, then eight paired seeds",
+  "primary_inference": "exhaustive 2^8 paired seed sign-flip, two-sided, A/B exchangeability under each null",
+  "primary_scope": "training-seed uncertainty conditional on the frozen finite test case suite",
+  "family": "all three contrasts, Holm FWER alpha=0.05; no dropping a failed contrast",
+  "minimum_two_sided_p": 0.0078125,
+  "alpha": 0.05,
+  "additional_interval": "10,000 paired crossed seed/case bootstrap; cases stratified by first/middle/last",
+  "interval_limit": "approximate with only 8 seeds; no exact coverage claim",
+  "claims": {
+    "shock_superiority": "Both first two Holm tests reject with positive effects",
+    "projection_increment": "Third Holm test rejects with positive effect",
+    "case_distribution_claim": "Also require crossed seed/case interval lower bound above zero; scope to these task/trajectory rules"
+  },
+  "secondary": "Per-trajectory EM, retention, occupancy, probes and timings descriptive, no rescue tests",
+  "checkpoint_selection": "Original 24-case ID validation, fixed_448/id_shock, every 8 updates; earliest trained maximum",
+  "development_use": "engineering, probe, runtime and planning only; never train/select checkpoints or trajectories",
+  "power_scope": "planning sensitivity, not observed power or guarantee of positive results",
+  "statistics_driver_sha256": "e4b95eb5b50ce348f52a903707de2fdefbb9997cb6f949735907507a31f934e0",
+  "training_matrix_sha256": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+  "rng_seed": 20261210
+}

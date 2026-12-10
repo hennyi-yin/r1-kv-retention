@@ -1,0 +1,131 @@
+{
+  "null_calibration_pass": true,
+  "records": [
+    {
+      "cases": 192,
+      "seeds": 8,
+      "paired_between_seed_sd": 0.03,
+      "within_seed_case_interaction_sd": 0.2,
+      "scenario": "all_5pp",
+      "true_effects": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "test_power_per_contrast": [
+        0.8837,
+        0.8812,
+        0.8882
+      ],
+      "shock_both_supported_probability": 0.8348,
+      "all_three_supported_probability": 0.8126,
+      "any_two_sided_rejection": 0.9513,
+      "mc_se_max": 0.005
+    },
+    {
+      "cases": 192,
+      "seeds": 8,
+      "paired_between_seed_sd": 0.05,
+      "within_seed_case_interaction_sd": 0.2,
+      "scenario": "all_5pp",
+      "true_effects": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "test_power_per_contrast": [
+        0.4661,
+        0.4665,
+        0.4676
+      ],
+      "shock_both_supported_probability": 0.3491,
+      "all_three_supported_probability": 0.3038,
+      "any_two_sided_rejection": 0.6549,
+      "mc_se_max": 0.005
+    },
+    {
+      "cases": 192,
+      "seeds": 8,
+      "paired_between_seed_sd": 0.1,
+      "within_seed_case_interaction_sd": 0.2,
+      "scenario": "all_5pp",
+      "true_effects": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "test_power_per_contrast": [
+        0.1081,
+        0.1148,
+        0.1079
+      ],
+      "shock_both_supported_probability": 0.0487,
+      "all_three_supported_probability": 0.0342,
+      "any_two_sided_rejection": 0.2204,
+      "mc_se_max": 0.005
+    },
+    {
+      "cases": 384,
+      "seeds": 8,
+      "paired_between_seed_sd": 0.03,
+      "within_seed_case_interaction_sd": 0.2,
+      "scenario": "all_5pp",
+      "true_effects": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "test_power_per_contrast": [
+        0.9224,
+        0.9215,
+        0.9186
+      ],
+      "shock_both_supported_probability": 0.8872,
+      "all_three_supported_probability": 0.8684,
+      "any_two_sided_rejection": 0.9698,
+      "mc_se_max": 0.005
+    },
+    {
+      "cases": 384,
+      "seeds": 8,
+      "paired_between_seed_sd": 0.05,
+      "within_seed_case_interaction_sd": 0.2,
+      "scenario": "all_5pp",
+      "true_effects": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "test_power_per_contrast": [
+        0.4806,
+        0.48,
+        0.4832
+      ],
+      "shock_both_supported_probability": 0.3617,
+      "all_three_supported_probability": 0.3187,
+      "any_two_sided_rejection": 0.6686,
+      "mc_se_max": 0.005
+    },
+    {
+      "cases": 384,
+      "seeds": 8,
+      "paired_between_seed_sd": 0.1,
+      "within_seed_case_interaction_sd": 0.2,
+      "scenario": "all_5pp",
+      "true_effects": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "test_power_per_contrast": [
+        0.1123,
+        0.1125,
+        0.1107
+      ],
+      "shock_both_supported_probability": 0.0492,
+      "all_three_supported_probability": 0.0328,
+      "any_two_sided_rejection": 0.2254,
+      "mc_se_max": 0.005
+    }
+  ]
+}

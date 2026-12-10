@@ -1,0 +1,57 @@
+{
+  "metrics": {
+    "structure": {
+      "auc": 0.49023738938911315,
+      "balanced_accuracy": 0.48499315537172777,
+      "log_loss": 0.693257160763304
+    },
+    "legacy_rms_structure": {
+      "auc": 0.9262978635908888,
+      "balanced_accuracy": 0.8592385581318883,
+      "log_loss": 0.3440698104178532
+    },
+    "projection_only": {
+      "auc": 0.8506269768429869,
+      "balanced_accuracy": 0.7594739497153483,
+      "log_loss": 0.4814515482730206
+    },
+    "full": {
+      "auc": 0.9789003110012752,
+      "balanced_accuracy": 0.9277722437396584,
+      "log_loss": 0.18922762441094362
+    },
+    "projection_permuted": {
+      "auc": 0.9257218367209002,
+      "balanced_accuracy": 0.860008263525536,
+      "log_loss": 0.3445233675914224
+    },
+    "train_labels_permuted": {
+      "auc": 0.767478278971845,
+      "balanced_accuracy": 0.7002319936198959,
+      "log_loss": 0.6834510508605339
+    }
+  },
+  "paired_differences": {
+    "auc": {
+      "full_minus_legacy": 0.05260244741038652,
+      "ci95_context_bootstrap": [
+        0.04406988411255588,
+        0.06144527021205494
+      ]
+    },
+    "balanced_accuracy": {
+      "full_minus_legacy": 0.06853368560776996,
+      "ci95_context_bootstrap": [
+        0.054057899981019265,
+        0.0833451868928661
+      ]
+    },
+    "log_loss": {
+      "full_minus_legacy": -0.15484218600690955,
+      "ci95_context_bootstrap": [
+        -0.17207839679028977,
+        -0.13761936583227852
+      ]
+    }
+  }
+}

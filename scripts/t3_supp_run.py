@@ -1,8 +1,8 @@
 """T3 evaluation runner for the supplementary Task P experiment (docs/T3_SUPP_PROTOCOL.md).
 
-    plan       Job list: four training arms x paired seeds x six trajectories, plus baselines and full cache.
-               --split development uses the 96 committed cases; --split final needs the data freeze and a frozen
-               analysis spec, and is written once.
+    plan       Job list from T2's training matrix: four groups x paired seeds x six trajectories, plus four
+               heuristics and full cache. --split development uses the 96 committed cases; --split final needs the
+               data freeze and is written once.
     preflight  Check inputs, model files and checkpoints without loading the LLM.
     run        Execute on CUDA BF16 (resumable, shardable). Never prints predictions or scores.
     score      Join rows with labels.
@@ -27,19 +27,23 @@ from t3.common import (MODEL_REVISION, ROOT, append_jsonl, dump_json, git_state,
 from t3.runtime import case_random_seed  # noqa: E402
 
 SCHEMA = "t3-supp-eval-plan-v1"
-ANALYSIS_SPEC = S.ART / "analysis_spec.json"
+T2_ART = ROOT / "artifacts" / "t2_supp_20261210"
+ANALYSIS_SPEC, MATRIX = T2_ART / "analysis_spec.json", T2_ART / "training_matrix.json"
+STATS = ROOT / "tools" / "t2_supp_stats.py"
+PRIOR = ROOT / "artifacts" / "t3_taskp" / "position_prior.json"
+HEURISTICS = ["sink_recent", "k_norm", "random", "position_prior"]  # the original Task P heuristics
 FINAL_PLAN = S.ART / "final_plan.json"
 TASK = "synthetic_priority"
 PRECISION = "bf16"
-IDENTITY = ["schema", "split", "purpose", "subset", "seeds", "arms", "trajectories", "tasks", "slots", "rules_hash",
-            "analysis_spec", "precision", "model_revision", "expected_model_assets", "matrix_hash", "sources"]
-PER_RUN = {"run_id", "regime", "policy_seed", "action_seed"}  # the only training settings that may differ between runs
+IDENTITY = ["schema", "split", "purpose", "subset", "seeds", "trajectories", "tasks", "slots", "rules_hash",
+            "analysis_spec", "training_matrix", "precision", "model_revision", "expected_model_assets", "matrix_hash", "sources"]
 
 
 def sources():
     files = R.sources()
     for name in ("t3_supp.py", "t3_supp_run.py", "t3_supp_analysis.py"):
         files[f"scripts/{name}"] = sha256_file(ROOT / "scripts" / name)
+    files["tools/t2_supp_stats.py"] = sha256_file(STATS)
     return dict(sorted(files.items()))
 
 
@@ -49,17 +53,12 @@ def plan_identity(plan):
 
 # ---------------------------------------------------------------- plan
 
-def final_seeds(aspec):
-    """The declared paired seeds; refuses a final plan until T2 has frozen them."""
-    t = aspec["training"]
-    if aspec["status"] != "frozen":
-        raise SystemExit("The analysis spec is not frozen; no final plan yet")
-    new = t["new_seeds"] or []
-    seeds = t["original_seeds"] + new
-    if (len(new) != t["new_seed_count"] or any(type(s) is not int or s < 0 for s in seeds)
-            or len(set(seeds)) != len(seeds)):
-        raise SystemExit(f"training.new_seeds must be {t['new_seed_count']} distinct new seeds")
-    return seeds
+def declared():
+    """T2's frozen analysis spec and training matrix, refused unless their recorded hashes hold."""
+    aspec, matrix = load_json(ANALYSIS_SPEC), load_json(MATRIX)
+    if (aspec["training_matrix_sha256"], aspec["statistics_driver_sha256"]) != (sha256_file(MATRIX), sha256_file(STATS)):
+        raise SystemExit("T2's training matrix or statistics differ from the analysis spec")
+    return aspec, matrix
 
 
 def input_set(purpose):
@@ -75,21 +74,28 @@ def input_set(purpose):
 
 
 def build_plan(purpose, seeds=None, cases=None):
-    spec, aspec = S.active_spec(), load_json(ANALYSIS_SPEC)
+    spec, (aspec, matrix) = S.active_spec(), declared()
     caps, _ = S.check_trajectories(spec)
-    if purpose == "final":
-        if seeds or cases:
-            raise SystemExit("A final plan covers every declared seed and case")
-        seeds = final_seeds(aspec)
-    else:
-        seeds = seeds or aspec["training"]["original_seeds"]
-    arms, pv = aspec["training"]["arms"], spec["data"]["prompt_version"]
-    slots = {R.slot_id(a["stage"], a["regime"], seed, "best"):
-             {"method_id": "rl", "arm": arm, "stage": a["stage"], "regime": a["regime"], "policy_seed": seed}
-             for arm, a in arms.items() for seed in seeds}
-    if len(slots) != len(arms) * len(seeds):
-        raise SystemExit("Arms or seeds are not distinct")
+    if list(caps) != aspec["trajectories"] or matrix["rules_hash"] != S.rules_hash(spec):
+        raise SystemExit("T2's spec was written for other trajectories or data rules")
+    if purpose == "final" and (seeds or cases):
+        raise SystemExit("A final plan covers every declared seed and case")
+    seeds = seeds or (aspec["seeds"] if purpose == "final" else matrix["original_seeds"])
+    if set(seeds) - set(aspec["seeds"]) or len(set(seeds)) != len(seeds):
+        raise SystemExit("Seeds must be distinct and declared in T2's spec")
+    pv = spec["data"]["prompt_version"]
+    slots = {}
+    for j in matrix["jobs"]:
+        if j["seed"] in seeds:
+            slots[R.slot_id(j["stage"], j["config"]["regime"], j["seed"], "best")] = {
+                "method_id": "rl", "group": j["group"], "stage": j["stage"], "regime": j["config"]["regime"],
+                "policy_seed": j["seed"], "run_id": j["run_id"], "config_sha256": j["config_sha256"],
+                "checkpoint_sha256": j.get("reused_checkpoint", {}).get("checkpoint_sha256")}
+    if len(slots) != len(aspec["groups"]) * len(seeds):
+        raise SystemExit("The training matrix does not hold every group for every seed")
     entry = input_set(purpose)
+    if purpose == "final" and entry["cases"] != aspec["cases"]:
+        raise SystemExit("The frozen final does not hold the declared number of cases")
     ids = R.pick([c["case_id"] for c in R.read_set(entry)], cases)
     jobs = []
     for cid in ids:
@@ -97,17 +103,18 @@ def build_plan(purpose, seeds=None, cases=None):
             jobs.append({"task_id": TASK, "case_id": cid, "prompt_version": pv, "method_id": method,
                          "schedule_id": trajectory, "slot": slot,
                          "random_case_seed": case_random_seed(cid) if method == "random" else None})
-        for m in aspec["evaluation"]["references"]:
-            job(m)
+        job("full_cache")
         for t in caps:
-            for m in aspec["evaluation"]["baselines"]:
+            for m in HEURISTICS:
                 job(m, t)
             for sid in slots:
                 job("rl", t, sid)
     plan = {"schema": SCHEMA, "split": "final" if purpose == "final" else "validation", "purpose": purpose,
-            "subset": cases, "seeds": seeds, "arms": arms, "trajectories": caps,
-            "tasks": {TASK: {"sets": {pv: entry}, "case_ids": ids}}, "slots": slots,
-            "rules_hash": S.rules_hash(spec), "analysis_spec": R.binding(ANALYSIS_SPEC), "precision": PRECISION,
+            "subset": cases, "seeds": seeds, "trajectories": caps,
+            "tasks": {TASK: {"sets": {pv: entry}, "case_ids": ids, "prior": {
+                "path": R.rel(PRIOR), "scores_hash": load_json(PRIOR)["scores_hash"]}}}, "slots": slots,
+            "rules_hash": S.rules_hash(spec), "analysis_spec": R.binding(ANALYSIS_SPEC),
+            "training_matrix": R.binding(MATRIX), "precision": PRECISION,
             "model_revision": MODEL_REVISION, "expected_model_assets": R.expected_model_assets(), "jobs": len(jobs),
             "jobs_by_method": dict(Counter(j["method_id"] for j in jobs)), "matrix_hash": obj_hash(jobs),
             "git": git_state(), "sources": sources()}
@@ -143,8 +150,10 @@ def load_plan(path):
     stale = []
     if S.rules_hash(spec) != plan["rules_hash"]:
         stale.append("trajectory/data rules")
-    if obj_hash(load_json(ANALYSIS_SPEC)) != plan["analysis_spec"]["canonical"]:
-        stale.append("analysis spec")
+    for path, name in ((ANALYSIS_SPEC, "analysis_spec"), (MATRIX, "training_matrix")):
+        if obj_hash(load_json(path)) != plan[name]["canonical"]:
+            stale.append(name)
+    declared()
     if input_set(plan["purpose"]) != plan["tasks"][TASK]["sets"][spec["data"]["prompt_version"]]:
         stale.append("input set")
     if R.expected_model_assets()["assets"] != plan["expected_model_assets"]["assets"]:
@@ -180,41 +189,34 @@ def read_indexes(items):
     return found
 
 
-def checkpoint_problems(slot, entry, payload, plan):
-    from t2v3.contract import VERSION, matrix
-    config, backend = payload["config"], payload["backend"]
-    reference = matrix(slot["stage"])[0]
+def checkpoint_problems(slot, entry, sha, payload, plan):
+    from t2.protocol import digest
+    backend = payload["backend"]
     problems = []
-    if payload.get("schema_version") != VERSION:
-        problems.append("schema")
-    if (backend.get("mock_NOT_LLM") or backend.get("backend") != "qwen_cuda"
+    if payload["config_sha256"] != slot["config_sha256"] or digest(payload["config"]) != slot["config_sha256"]:
+        problems.append("training configuration differs from T2's matrix")
+    if (entry["run_id"], entry["config_sha256"]) != (slot["run_id"], slot["config_sha256"]) or backend != entry["backend"]:
+        problems.append("index entry differs from T2's matrix or the checkpoint")
+    if slot["checkpoint_sha256"] not in (None, sha):
+        problems.append("not the original checkpoint declared for reuse")
+    if (backend.get("mock_NOT_LLM") or backend.get("backend") != "qwen_cuda" or backend.get("precision") != PRECISION
             or backend.get("model_revision") != MODEL_REVISION):
-        problems.append("CPU/mock or unpinned backend")
-    if backend.get("precision") != PRECISION:
-        problems.append("precision")
-    if payload.get("config_sha256") != entry["config_sha256"] or backend != entry["backend"]:
-        problems.append("payload differs from its index entry")
+        problems.append("CPU/mock, wrong precision or unpinned backend")
     if backend.get("verified_model_assets") != plan["expected_model_assets"]["assets"]:
         problems.append("trained against different model assets")
-    if ((config["run_id"], config["regime"], config["policy_seed"])
-            != (entry["run_id"], slot["regime"], slot["policy_seed"])):
-        problems.append("run/setting/seed")
     if payload["completed_updates"] != entry["selection_update"]:
         problems.append("not the selected update")
-    changed = sorted(k for k in set(reference) | set(config) if k not in PER_RUN and config.get(k) != reference.get(k))
-    if changed:
-        problems.append("training settings differ from the v3 contract: " + ", ".join(changed))
     return problems
 
 
 def check_pairing(by_seed):
-    """Within a seed, every arm must start from the same weights and action seed."""
+    """Within a seed, all groups must start from the same weights (T2's matrix already fixes the action seed)."""
     import torch
     for seed, runs in by_seed.items():
-        first, action, ref = runs[0]
-        for sid, a, w in runs[1:]:
-            if a != action or set(w) != set(ref) or any(not torch.equal(w[k], ref[k]) for k in ref):
-                raise SystemExit(f"Seed {seed}: {sid} is not paired with {first} (initialization or action seed)")
+        first, ref = runs[0]
+        for sid, w in runs[1:]:
+            if set(w) != set(ref) or any(not torch.equal(w[k], ref[k]) for k in ref):
+                raise SystemExit(f"Seed {seed}: {sid} and {first} have different initial weights")
 
 
 def resolve_slots(plan, needed, index_items, root=None):
@@ -230,18 +232,18 @@ def resolve_slots(plan, needed, index_items, root=None):
         if sha256_file(path) != sha:
             raise SystemExit(f"{sid}: checkpoint hash differs from its index ({path})")
         payload = R._load_payload(path)
-        problems = checkpoint_problems(s, entry, payload, plan)
+        problems = checkpoint_problems(s, entry, sha, payload, plan)
         if problems:
             raise SystemExit(f"{sid} ({entry['run_id']}): " + "; ".join(problems))
         first, first_sha = R._locate(entry, "initial", root)
         if sha256_file(first) != first_sha:
             raise SystemExit(f"{sid}: initial checkpoint hash differs from its index")
         config = payload["config"]
-        by_seed[s["policy_seed"]].append((sid, config["action_seed"], R._initial_weights(first)))
+        by_seed[s["policy_seed"]].append((sid, R._initial_weights(first)))
         resolved[sid] = {"path": path, "checkpoint_id": f"{config['run_id']}-{path.stem}", "checkpoint_sha256": sha,
                          "run_id": config["run_id"], "training_stage": config["stage"],
                          "training_setting": config["regime"], "policy_seed": config["policy_seed"],
-                         "precision": config["precision"], "arm": s["arm"],
+                         "precision": config["precision"], "group": s["group"],
                          "training_data": [payload["case_bank_sha256"], payload["projection_sha256"]],
                          "training_source": obj_hash(payload["source"]),
                          "index": {"path": R.rel(ipath), "sha256": sha256_file(ipath)}}
@@ -268,6 +270,7 @@ def cmd_preflight(args):
         raise SystemExit("Sources changed since the final plan was written")
     check_assets(plan)
     cases = R.verify_inputs(plan, jobs)
+    R.scored_inputs(plan, jobs)
     _, report = resolve_slots(plan, R.needed_slots(jobs), args.index, args.checkpoint_root)
     out = {"plan_id": plan["plan_id"], "purpose": plan["purpose"], "jobs": len(jobs), "cases": len(cases),
            "sources_match_plan": same, "checkpoints": report,
@@ -292,6 +295,7 @@ def cmd_run(args):
         raise SystemExit("Final rows must come from the committed sources bound in the plan")
     jobs = R.select(jobs, args.shard, None)
     cases = R.verify_inputs(plan, jobs)
+    scores = R.scored_inputs(plan, jobs)
     slots, report = resolve_slots(plan, R.needed_slots(jobs), args.index, args.checkpoint_root)
     if report["pending"]:
         raise SystemExit(f"No checkpoint for {report['pending']}")
@@ -344,13 +348,14 @@ def cmd_run(args):
                 "checkpoint_id": None}
         if s:
             base |= {k: s[k] for k in ("checkpoint_id", "checkpoint_sha256", "training_stage", "training_setting",
-                                       "policy_seed", "arm")} | {"training_precision": s["precision"]}
+                                       "policy_seed", "group")} | {"training_precision": s["precision"]}
         for attempt in range(args.retries + 1):
             try:
                 with torch.no_grad():
                     row = run_episode(model, tok, cases[(j["case_id"], j["prompt_version"])],
                                       j["schedule_id"] or "unconstrained", j["method_id"], policies.get(j["slot"]),
-                                      forward_fn=forward, capacity_plan=capacity.get(j["schedule_id"]))
+                                      forward_fn=forward, capacity_plan=capacity.get(j["schedule_id"]),
+                                      block_scores=scores.get((TASK, j["case_id"], j["method_id"])))
                 if j["method_id"] == "random" and row["random_case_seed"] != j["random_case_seed"]:
                     raise RuntimeError("runtime seed differs from the plan seed")
                 if row["policy_calls_after_prefix"] or row["evictions_after_prefix"]:

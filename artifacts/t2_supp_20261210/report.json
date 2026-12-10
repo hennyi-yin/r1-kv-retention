@@ -1,0 +1,16 @@
+{
+  "scope": "probe observations and planning sensitivity; no supplementary final opened",
+  "inputs_sha256": {
+    "probe.json": "6cf4b091771a20c7ddddc7381216410fb8096cb085feab343a7ceb8ccbeb8866",
+    "power.json": "39faf38f07c747f39fe738eee5f57bed8580edf739d756842e107a80044bf723",
+    "budget.json": "16250e08fa35dd6a1a897098d323ff1685ae43eddbf170034da33bb9b12916ae",
+    "training_matrix.json": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09"
+  },
+  "outputs_sha256": {
+    "probe_auc.png": "d9415e69cfa2128a421efb30fd47a82fbc0cab33f7aa625fe8b0c93bcb09bbcd",
+    "power_sensitivity.png": "c87f6e1e164ed7b209777bbad3480af8385ed8100039c1653df0718eb0f0c971",
+    "training_matrix.csv": "af231c19e5430cc281a37bf870dafee9552f5791cf48734b30b7b8c700c8d960",
+    "tables.md": "630f2cc812340671416b50fcc9c5101687cf4aa5bfa7720f91288ac197669781"
+  },
+  "driver_sha256": "07ddfe10ef23c5e30ca5a6ed3a42383581776eab352d7a0adfe26a7a8d9cc3b2"
+}

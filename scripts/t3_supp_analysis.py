@@ -1,124 +1,36 @@
-"""T3 analysis of the supplementary Task P experiment (artifacts/t3_supp/analysis_spec.json).
+"""T3 analysis of the supplementary Task P experiment, following T2's artifacts/t2_supp_20261210/analysis_spec.json.
 
-Three Holm-corrected paired contrasts, tested with training seeds and cases both treated as sampled, plus descriptive
-tables and figures. The whole batch is rejected unless coverage is complete.
+Three Holm-corrected paired contrasts with T2's own statistics code, plus descriptive tables and figures. The whole
+batch is rejected unless coverage is complete.
 
     python scripts/t3_supp_analysis.py --plan plan.json --scored scored.jsonl --run-configs <dir> --output <dir>
 """
 import argparse
 import json
-import math
 import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np
+
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "tools")]
+import t2_supp_stats as T2  # noqa: E402
 import t3_supp_run as E  # noqa: E402
-from t3.common import dump_json, load_json  # noqa: E402
+from t3.common import dump_json  # noqa: E402
 
 mean = statistics.fmean
-
-
-# ---------------------------------------------------------------- statistics (standard library only)
-
-def _beta_fraction(a, b, x):
-    """Continued fraction of the incomplete beta function (modified Lentz)."""
-    tiny = 1e-300
-    c, d = 1.0, 1 - (a + b) * x / (a + 1)
-    d = 1 / (d if abs(d) > tiny else tiny)
-    h = d
-    for m in range(1, 1000):
-        for n in (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)),
-                  -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))):
-            d = 1 + n * d
-            d = 1 / (d if abs(d) > tiny else tiny)
-            c = 1 + n / c
-            c = c if abs(c) > tiny else tiny
-            h *= d * c
-        if abs(d * c - 1) < 1e-14:
-            return h
-    raise ArithmeticError("incomplete beta did not converge")
-
-
-def t_two_sided(t, df):
-    """Two-sided p value of Student's t."""
-    if t == 0:
-        return 1.0
-    a, b, x = df / 2, 0.5, df / (df + t * t)
-    front = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log1p(-x))
-    if x < (a + 1) / (a + b + 2):
-        p = front * _beta_fraction(a, b, x) / a
-    else:
-        p = 1 - front * _beta_fraction(b, a, 1 - x) / b
-    return min(1.0, max(0.0, p))
-
-
-def t_critical(alpha, df):
-    lo, hi = 0.0, 1.0
-    while t_two_sided(hi, df) > alpha:
-        hi *= 2
-    for _ in range(100):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if t_two_sided(mid, df) > alpha else (lo, mid)
-    return (lo + hi) / 2
-
-
-def crossed_test(d, strata, alpha=0.05):
-    """Paired differences ``d[seed][case]``: mean, interval and p value with both factors sampled (see the spec)."""
-    seeds, cases = sorted(d), sorted(strata)
-    S, C, K = len(seeds), len(cases), len(set(strata.values()))
-    if S < 2 or C <= K or any(set(d[s]) != set(cases) for s in seeds):
-        raise SystemExit("A contrast needs at least two seeds, and every case for every seed")
-    g = mean(d[s][c] for s in seeds for c in cases)
-    by_seed = {s: mean(d[s][c] for c in cases) for s in seeds}
-    by_case = {c: mean(d[s][c] for s in seeds) for c in cases}
-    groups = {k: [c for c in cases if strata[c] == k] for k in set(strata.values())}
-    by_stratum = {k: mean(by_case[c] for c in cs) for k, cs in groups.items()}
-    cell_mean = {(s, k): mean(d[s][c] for c in cs) for s in seeds for k, cs in groups.items()}
-    ms_seed = C * sum((v - g) ** 2 for v in by_seed.values()) / (S - 1)
-    ms_case = S * sum((by_case[c] - by_stratum[strata[c]]) ** 2 for c in cases) / (C - K)
-    ms_res = sum((d[s][c] - cell_mean[s, strata[c]] - by_case[c] + by_stratum[strata[c]]) ** 2
-                 for s in seeds for c in cases) / ((S - 1) * (C - K))
-    total = ms_seed + ms_case - ms_res
-    if total >= ms_seed and total > 0:
-        df = total ** 2 / (ms_seed ** 2 / (S - 1) + ms_case ** 2 / (C - K) + ms_res ** 2 / ((S - 1) * (C - K)))
-        df = max(df, S - 1)  # subtracting MS_residual can push the approximation below what the seeds alone give
-    else:
-        total, df = ms_seed, S - 1
-    se = math.sqrt(total / (S * C))
-    half = t_critical(alpha, df) * se
-    p = t_two_sided(g / se, df) if se > 0 else float(abs(g) < 1e-12)
-    return {"estimate": g, "ci95": [g - half, g + half], "p": p, "se": se, "df": df, "seeds": S, "cases": C,
-            "mean_squares": {"seed": ms_seed, "case": ms_case, "residual": ms_res},
-            "per_seed": {str(s): v for s, v in by_seed.items()}}
-
-
-def holm(results, alpha):
-    order = sorted(range(len(results)), key=lambda i: results[i]["p"])
-    running, stop = 0.0, False
-    for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(results) - rank) * results[i]["p"]))
-        stop = stop or running > alpha
-        results[i].update(p_holm=running, reject=not stop)
-    return results
-
-
-def verdict(r):
-    if not r["reject"]:
-        return "not established"
-    return "a better than b" if r["estimate"] > 0 else "a worse than b"
 
 
 # ---------------------------------------------------------------- analysis
 
 def collect(plan, rows):
-    """em[arm or method][seed][case][trajectory], the case strata, and evidence retention per arm or method."""
+    """em[group or method][seed][case][trajectory], the case strata, and evidence retention per group or method."""
     em = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
     strata, retained = {}, defaultdict(list)
     for r in rows:
         slot = plan["slots"][r["checkpoint_slot"]] if r["checkpoint_slot"] else None
-        name, seed = (slot["arm"], slot["policy_seed"]) if slot else (r["method_id"], None)
+        name, seed = (slot["group"], slot["policy_seed"]) if slot else (r["method_id"], None)
         em[name][seed][r["case_id"]][r["schedule_id"]] = float(r["exact_match"])
         strata[r["case_id"]] = r["position_stratum"]
         if r["schedule_id"] is not None:
@@ -126,33 +38,43 @@ def collect(plan, rows):
     return em, strata, retained
 
 
-def differences(em, a, b, seeds, trajectories):
-    return {s: {c: mean(em[a][s][c][t] - em[b][s][c][t] for t in trajectories) for c in em[a][s]} for s in seeds}
+def contrasts(em, spec, seeds, strata, trajectories):
+    """T2's declared test and interval (tools/t2_supp_stats.py) on mean EM over ``trajectories``."""
+    cases = sorted(strata)
+    d = np.array([[[mean(em[c["a"]][s][case][t] - em[c["b"]][s][case][t] for t in trajectories)
+                    for c in spec["primary_contrasts"]] for case in cases] for s in seeds])
+    estimate, p, adjusted = T2.signflip(d.mean(axis=1))
+    intervals = T2.crossed_intervals(d, [strata[c] for c in cases])
+    return [{**c, "estimate": float(estimate[j]), "p": float(p[j]), "p_holm": float(adjusted[j]),
+             "ci95": intervals[j].tolist(), "per_seed": {str(s): float(v) for s, v in zip(seeds, d[:, :, j].mean(axis=1))}}
+            for j, c in enumerate(spec["primary_contrasts"])]
 
 
-def analyze(plan, jobs, rows, configs, aspec):
+def verdict(r, alpha):
+    """Claim rules of the spec: the Holm test decides; the interval only widens the scope to new cases."""
+    if r["p_holm"] >= alpha:
+        return "not established"
+    if r["estimate"] < 0:
+        return "a worse than b"
+    return "a better than b" + (", also for new cases" if r["ci95"][0] > 0 else ", on these cases only")
+
+
+def analyze(plan, jobs, rows, configs, aspec, matrix):
     fails = {k: v for k, v in E.coverage(plan, jobs, rows, configs).items() if v}
     if fails:
         raise SystemExit(f"Batch rejected: {fails}")
     em, strata, retained = collect(plan, rows)
     trajectories, seeds, alpha = list(plan["trajectories"]), plan["seeds"], aspec["alpha"]
-    new = [s for s in seeds if s not in aspec["training"]["original_seeds"]]
-    family = []
-    for c in aspec["holm_family"]:
-        def test(which_seeds, which_trajectories):
-            return crossed_test(differences(em, c["a"], c["b"], which_seeds, which_trajectories), strata, alpha)
-        r = {**c, **test(seeds, trajectories)}
-        r["per_trajectory"] = {t: {k: v for k, v in test(seeds, [t]).items() if k in ("estimate", "ci95")}
-                               for t in trajectories}
-        if len(new) >= 2:
-            r["new_seeds_only"] = {k: v for k, v in test(new, trajectories).items() if k in ("estimate", "ci95", "seeds")}
-        family.append(r)
-    for r in holm(family, alpha):
-        r["verdict"] = verdict(r)
-
-    def better(controls):
-        hits = [r for r in family if r["a"] == "shock" and r["b"] in controls]
-        return len(hits) == len(controls) and all(r["verdict"] == "a better than b" for r in hits)
+    new = [s for s in seeds if s not in matrix["original_seeds"]]
+    family = contrasts(em, aspec, seeds, strata, trajectories)
+    by_trajectory = {t: contrasts(em, aspec, seeds, strata, [t]) for t in trajectories}
+    for k, r in enumerate(family):
+        r["verdict"] = verdict(r, alpha)
+        r["supported"] = r["estimate"] > 0 and r["p_holm"] < alpha
+        r["supported_for_new_cases"] = r["supported"] and r["ci95"][0] > 0
+        r["per_trajectory"] = {t: {f: rs[k][f] for f in ("estimate", "ci95")} for t, rs in by_trajectory.items()}
+    shock = [r for r in family if r["name"] in ("shock_vs_fixed", "shock_vs_episode_random")]
+    projection = [r for r in family if r["name"] == "projection_increment"]
 
     table = {}
     for name, by_seed in em.items():
@@ -167,10 +89,11 @@ def analyze(plan, jobs, rows, configs, aspec):
             "sources_match_plan": E.sources() == plan["sources"],
             "plan_id": plan["plan_id"], "analysis_spec": plan["analysis_spec"], "rows": len(rows),
             "cases": len(strata), "seeds": seeds, "new_seeds": new, "trajectories": trajectories, "holm_family": family,
-            "claims": {"shock_better_than_both_controls": better(["fixed", "episode_random"]),
-                       "projection_features_add_value": better(["shock_masked"])},
+            "claims": {key: {"supported": all(r["supported"] for r in rs),
+                             "supported_for_new_cases": all(r["supported_for_new_cases"] for r in rs)}
+                       for key, rs in (("shock_superiority", shock), ("projection_increment", projection))},
             "em": table, "evidence_retained": {n: mean(v) for n, v in retained.items()},
-            "note": "Per-trajectory, per-seed and new-seed results are descriptive. 'Not established' does not mean "
+            "note": "Per-trajectory and per-seed results are descriptive. 'Not established' does not mean "
                     "equivalent."}
 
 
@@ -178,7 +101,7 @@ def analyze(plan, jobs, rows, configs, aspec):
 
 STYLE = {"shock": ("#257de0", "o", "shock"), "fixed": ("#00b894", "D", "fixed"),
          "episode_random": ("#f2a600", "^", "episode_random"),
-         "shock_masked": ("#ee7fac", "v", "shock, projection masked"), "random": ("#666666", "s", "random (baseline)")}
+         "projection_masked": ("#ee7fac", "v", "shock, projection masked"), "random": ("#666666", "s", "random (baseline)")}
 INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
 
 
@@ -188,10 +111,6 @@ def pp(x):
 
 def ci(r):
     return f"{pp(r['estimate'])} [{pp(r['ci95'][0])}, {pp(r['ci95'][1])}]"
-
-
-def p_text(p):
-    return "< 0.0001" if p < 1e-4 else f"{p:.4f}"
 
 
 def stamp(a):
@@ -214,15 +133,20 @@ def tables(a):
         out += ["**The code changed after the plan was written; the report must say how.**", ""]
     out += [f"{a['cases']} cases, {len(a['seeds'])} paired training seeds, six trajectories with equal weight.", "",
             "## Primary contrasts (Holm-corrected)", "",
-            "| Contrast (a − b) | pp [95% CI] | p | p (Holm) | Verdict | New seeds only, pp [95% CI] |",
-            "|---|---:|---:|---:|---|---:|"]
+            "| Contrast (a − b) | pp [95% CI] | p | p (Holm) | Verdict |", "|---|---:|---:|---:|---|"]
     for r in family:
-        new = ci(r["new_seeds_only"]) if "new_seeds_only" in r else "—"
-        out.append(f"| `{r['a']}` − `{r['b']}` | {ci(r)} | {p_text(r['p'])} | {p_text(r['p_holm'])} | {r['verdict']} | {new} |")
-    word = {True: "supported", False: "not established"}
-    out += ["", f"- **Shock better than both controls:** {word[a['claims']['shock_better_than_both_controls']]}",
-            f"- **Projection features add value:** {word[a['claims']['projection_features_add_value']]}",
-            "- Intervals are not corrected for multiplicity. \"Not established\" does not mean equivalent.", "",
+        out.append(f"| `{r['a']}` − `{r['b']}` | {ci(r)} | {r['p']:.4f} | {r['p_holm']:.4f} | {r['verdict']} |")
+
+    def word(claim):
+        if not claim["supported"]:
+            return "not established"
+        return "supported" + (", also for new cases" if claim["supported_for_new_cases"] else ", on these cases only")
+    out += ["", f"- **Shock better than both controls:** {word(a['claims']['shock_superiority'])}",
+            f"- **Projection features add value:** {word(a['claims']['projection_increment'])}",
+            f"- **p:** exact paired sign-flip over the training seeds, on this fixed set of cases. With {len(a['seeds'])} "
+            f"seeds the smallest possible p is {2 / 2 ** len(a['seeds']):.4f}.",
+            "- **95% CI:** bootstrap over seeds and cases; approximate, and not corrected for multiplicity.",
+            "- \"Not established\" does not mean equivalent.", "",
             "## Exact match by trajectory (%)", "", "± is the SD across training seeds.", "",
             f"| Method | {head} | Mean | Evidence retained |", "|---|" + "---:|" * (len(ts) + 2)]
     for name in [*STYLE, *sorted(set(a["em"]) - set(STYLE))]:
@@ -297,10 +221,10 @@ def figures(a, folder):
                     mew=1.2, zorder=2)
         ax.plot([100 * x for x in r["ci95"]], [y, y], color=color, lw=2.5, solid_capstyle="round", zorder=2)
         ax.plot(100 * r["estimate"], y, marker, color=color, ms=10, mec="white", mew=1.2, zorder=3)
-        ax.text(1.01, y, f"p (Holm) {p_text(r['p_holm'])}\n{r['verdict']}", transform=ax.get_yaxis_transform(),
+        ax.text(1.01, y, f"p (Holm) {r['p_holm']:.4f}\n{r['verdict'].replace(', ', chr(10))}", transform=ax.get_yaxis_transform(),
                 va="center", fontsize=9, color=MUTED)
     ax.axvline(0, color="#9c9c9c", lw=1.2, zorder=1)
-    short = {"fixed": "shock − fixed", "episode_random": "shock − episode_random", "shock_masked": "shock − projection masked"}
+    short = {"fixed": "shock − fixed", "episode_random": "shock − episode_random", "projection_masked": "shock − projection masked"}
     ax.set_yticks(range(len(family)), [short[r["b"]] for r in family], color=INK)
     ax.set_ylim(len(family) - 0.5, -0.5)
     ax.grid(axis="x", color=GRID)
@@ -321,7 +245,7 @@ def main():
     args = ap.parse_args()
     plan, jobs = E.load_plan(args.plan)
     rows, configs = E.load_rows(args.scored, args.run_configs)
-    result = analyze(plan, jobs, rows, configs, load_json(E.ANALYSIS_SPEC))
+    result = analyze(plan, jobs, rows, configs, *E.declared())
     folder = Path(args.output)
     dump_json(folder / "analysis.json", result)
     (folder / "tables.md").write_text(tables(result), encoding="utf-8", newline="\n")

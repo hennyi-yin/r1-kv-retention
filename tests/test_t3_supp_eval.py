@@ -15,8 +15,8 @@ import t3_supp_run as E  # noqa: E402
 import t3_v3_run as R  # noqa: E402
 from t3.common import load_json, read_jsonl  # noqa: E402
 
-ASPEC = load_json(E.ANALYSIS_SPEC)
-SEEDS = ASPEC["training"]["original_seeds"] + [1, 2]
+ASPEC, MATRIX = E.declared()
+SEEDS = ASPEC["seeds"]
 
 
 @pytest.fixture(scope="module")
@@ -25,7 +25,7 @@ def plan_jobs():
 
 
 def make_rows(plan, jobs, rate):
-    """Scored rows for every job; ``rate(arm or method)`` is the probability of a correct answer."""
+    """Scored rows for every job; ``rate(group or method)`` is the probability of a correct answer."""
     strata = {l["case_id"]: l["position_stratum"]
               for l in read_jsonl(S.ART / "data" / "development" / "labels.jsonl.gz")}
     rng = random.Random(0)
@@ -38,7 +38,7 @@ def make_rows(plan, jobs, rate):
         caps = plan["trajectories"].get(j["schedule_id"])
         row = {k: j[k] for k in ("task_id", "case_id", "prompt_version", "method_id", "schedule_id")}
         row |= {"status": "ok", "plan_id": plan["plan_id"], "run_config_id": "c.json", "checkpoint_slot": j["slot"],
-                "exact_match": int(rng.random() < rate(s["arm"] if s else j["method_id"])), "evidence_retained": True,
+                "exact_match": int(rng.random() < rate(s["group"] if s else j["method_id"])), "evidence_retained": True,
                 "position_stratum": strata[j["case_id"]],
                 "prefix_trace": [{"capacity": c, "resident_tokens_after_append": r}
                                  for c, r in zip(caps, S.residency(caps))] if caps else []}
@@ -53,22 +53,35 @@ def make_rows(plan, jobs, rate):
 
 def test_plan_is_the_full_crossing(plan_jobs):
     plan, jobs = plan_jobs
-    assert plan["jobs_by_method"] == {"full_cache": 9, "sink_recent": 54, "random": 54, "rl": 9 * 6 * 4 * 5}
+    assert plan["jobs_by_method"] == {"full_cache": 9, "sink_recent": 54, "k_norm": 54, "random": 54,
+                                      "position_prior": 54, "rl": 9 * 6 * 4 * 8}
     assert len({R.job_key(j) for j in jobs}) == len(jobs)
-    assert {s["arm"] for s in plan["slots"].values()} == set(ASPEC["training"]["arms"])
+    assert {s["group"] for s in plan["slots"].values()} == set(ASPEC["groups"])
     assert list(plan["trajectories"]) == S.trajectory_ids(load_json(S.SPEC))
 
 
-def test_final_plan_waits_for_the_frozen_spec_and_new_seeds():
-    full = {**ASPEC["training"], "new_seeds": [1, 2, 3, 4, 5]}
-    for status, training in (("proposed", full), ("frozen", {**full, "new_seeds": None})):
-        with pytest.raises(SystemExit):
-            E.final_seeds({**ASPEC, "status": status, "training": training})
-    for new in ([1, 2, 3, 4], [1, 2, 3, 4, 4], [1, 2, 3, 4, 7917], [1, 2, 3, 4, "5"]):
-        with pytest.raises(SystemExit):
-            E.final_seeds({**ASPEC, "status": "frozen", "training": {**ASPEC["training"], "new_seeds": new}})
-    ok = {**ASPEC, "status": "frozen", "training": {**ASPEC["training"], "new_seeds": [1, 2, 3, 4, 5]}}
-    assert E.final_seeds(ok) == [7917, 15511, 29009, 1, 2, 3, 4, 5]
+def test_scope_matches_the_budget_and_spec():
+    assert 192 * (1 + 6 * (len(E.HEURISTICS) + len(ASPEC["groups"]) * len(SEEDS))) == 41664
+    assert len(SEEDS) == 8 and SEEDS == MATRIX["original_seeds"] + MATRIX["new_seeds"]
+
+
+@pytest.mark.parametrize("seeds", [[1], [7917, 7917]])
+def test_undeclared_or_repeated_seeds_are_refused(seeds):
+    with pytest.raises(SystemExit):
+        E.build_plan("development", seeds)
+
+
+def test_final_plan_cannot_be_a_subset():
+    with pytest.raises(SystemExit):
+        E.build_plan("final", SEEDS[:3])
+
+
+def test_changed_statistics_are_refused(monkeypatch, tmp_path):
+    other = tmp_path / "stats.py"
+    other.write_text("changed")
+    monkeypatch.setattr(E, "STATS", other)
+    with pytest.raises(SystemExit, match="statistics"):
+        E.declared()
 
 
 def test_edited_plan_is_refused(plan_jobs, tmp_path):
@@ -106,118 +119,73 @@ def test_original_and_new_indexes_are_joined(tmp_path):
             E.read_indexes([index(tmp_path, "d.json", [5], **bad)])
 
 
-def test_checkpoint_training_settings_must_match_the_contract(plan_jobs):
-    from t2v3.contract import matrix
+def test_checkpoints_must_match_the_matrix(plan_jobs):
+    from t2.protocol import digest
     plan, _ = plan_jobs
-    config = {**matrix("main")[-1], "run_id": "new-run", "policy_seed": 1, "action_seed": 70001}
+    seed = MATRIX["new_seeds"][0]
+    slot = plan["slots"][f"main:shock:s{seed}:best"]
+    config = next(j["config"] for j in MATRIX["jobs"] if j["run_id"] == slot["run_id"])
     backend = {"backend": "qwen_cuda", "model_revision": E.MODEL_REVISION, "precision": "bf16",
                "verified_model_assets": plan["expected_model_assets"]["assets"]}
-    payload = {"schema_version": config["schema_version"], "config": config, "config_sha256": "x", "backend": backend,
-               "completed_updates": 40}
-    entry = {"run_id": "new-run", "config_sha256": "x", "backend": backend, "selection_update": 40}
-    slot = {"stage": "main", "regime": "shock", "policy_seed": 1}
-    assert E.checkpoint_problems(slot, entry, payload, plan) == []
-    for k, v in (("updates", 64), ("content_features", False), ("data_seed", 5)):
-        assert E.checkpoint_problems(slot, entry, {**payload, "config": {**config, k: v}}, plan)
-    assert E.checkpoint_problems({**slot, "policy_seed": 2}, entry, payload, plan)
-    assert E.checkpoint_problems(slot, entry, {**payload, "completed_updates": 48}, plan)
-    assert E.checkpoint_problems({**slot, "stage": "ablation"}, entry, payload, plan)  # features not masked
+    payload = {"config": config, "config_sha256": slot["config_sha256"], "backend": backend, "completed_updates": 40}
+    entry = {"run_id": slot["run_id"], "config_sha256": slot["config_sha256"], "backend": backend, "selection_update": 40}
+    assert digest(config) == slot["config_sha256"]
+    assert E.checkpoint_problems(slot, entry, "sha", payload, plan) == []
+    for k, v in (("updates", 64), ("content_features", False), ("data_seed", 5), ("policy_seed", 7917)):
+        assert E.checkpoint_problems(slot, entry, "sha", {**payload, "config": {**config, k: v}}, plan)
+    assert E.checkpoint_problems(slot, entry, "sha", {**payload, "completed_updates": 48}, plan)
+    for k, v in (("precision", "fp16"), ("mock_NOT_LLM", True), ("verified_model_assets", {})):
+        other = {**backend, k: v}
+        assert E.checkpoint_problems(slot, {**entry, "backend": other}, "sha", {**payload, "backend": other}, plan)
+    for other in ("main:fixed", "ablation:shock"):
+        assert E.checkpoint_problems(plan["slots"][f"{other}:s{seed}:best"], entry, "sha", payload, plan)
 
 
-def test_unpaired_arms_are_refused():
+def test_reused_checkpoints_must_be_the_declared_files(plan_jobs):
+    plan, _ = plan_jobs
+    for sid, s in plan["slots"].items():
+        assert bool(s["checkpoint_sha256"]) == (s["policy_seed"] in MATRIX["original_seeds"]), sid
+
+
+def test_unpaired_groups_are_refused():
     torch = pytest.importorskip("torch")
-    w = {"a": torch.zeros(2)}
-    E.check_pairing({1: [("x", 5, w), ("y", 5, {"a": torch.zeros(2)})]})
-    for other in (("y", 6, w), ("y", 5, {"a": torch.ones(2)})):
-        with pytest.raises(SystemExit, match="not paired"):
-            E.check_pairing({1: [("x", 5, w), other]})
-
-
-# ---------------------------------------------------------------- statistics
-
-@pytest.mark.parametrize("t, df, p", [(2.364624, 7, 0.05), (12.7062, 1, 0.05), (1.959964, 1e6, 0.05),
-                                      (3.0, 10, 0.013344), (-3.0, 10, 0.013344), (0, 5, 1.0)])
-def test_t_distribution(t, df, p):
-    assert A.t_two_sided(t, df) == pytest.approx(p, abs=2e-6)
-
-
-def test_t_critical_inverts_the_p_value():
-    for df in (2, 7, 35.5):
-        assert A.t_two_sided(A.t_critical(0.05, df), df) == pytest.approx(0.05, abs=1e-9)
-
-
-def simulate(rng, seeds, cases, sd_seed, sd_case, effect=0.0):
-    a = [rng.gauss(0, sd_seed) for _ in range(seeds)]
-    b = [rng.gauss(0, sd_case) for _ in range(cases)]
-    return {s: {c: effect + a[s] + b[c] + rng.gauss(0, 0.2) for c in range(cases)} for s in range(seeds)}
-
-
-def test_identical_seeds_do_not_shrink_the_interval():
-    """Copying one seed adds no information: the interval must stay the one from the cases alone."""
-    rng = random.Random(1)
-    one = {c: rng.gauss(0.1, 0.3) for c in range(60)}
-    strata = {c: 0 for c in one}
-    r = A.crossed_test({s: one for s in range(8)}, strata)
-    sd = A.statistics.stdev(one.values())
-    assert r["se"] == pytest.approx(sd / 60 ** 0.5)
-    assert r["df"] == pytest.approx(59)
-
-
-def test_seed_only_variation_is_a_t_test_over_seeds():
-    """When only seeds differ, more cases must not add confidence."""
-    effects = [0.1, -0.02, 0.05, 0.0, 0.08, -0.04, 0.03, 0.06]
-    se = A.statistics.stdev(effects) / 8 ** 0.5
-    for cases in (30, 300):
-        r = A.crossed_test({s: {c: e for c in range(cases)} for s, e in enumerate(effects)}, {c: 0 for c in range(cases)})
-        assert r["se"] == pytest.approx(se) and r["df"] == pytest.approx(7)
-
-
-@pytest.mark.parametrize("sd_seed, sd_case", [(0.0, 0.05), (0.03, 0.05), (0.02, 0.28)])
-def test_false_positive_rate_is_controlled(sd_seed, sd_case):
-    rng = random.Random(7)
-    strata = {c: c % 3 for c in range(48)}
-    hits = sum(A.crossed_test(simulate(rng, 8, 48, sd_seed, sd_case), strata)["p"] < 0.05 for _ in range(300))
-    assert hits / 300 < 0.09
-
-
-def test_a_seed_by_stratum_effect_is_not_counted_as_noise():
-    """Seeds that differ by position must not inflate the residual that is subtracted."""
-    strata = {c: c % 3 for c in range(30)}
-    rng = random.Random(5)
-    shift = {(s, k): rng.gauss(0, 0.1) for s in range(8) for k in range(3)}
-    r = A.crossed_test({s: {c: shift[s, strata[c]] for c in strata} for s in range(8)}, strata)
-    assert r["mean_squares"]["residual"] == pytest.approx(0, abs=1e-12) and r["df"] == pytest.approx(7)
-
-
-def test_degrees_of_freedom_never_fall_below_the_seeds():
-    rng = random.Random(3)
-    for _ in range(50):
-        r = A.crossed_test(simulate(rng, 5, 9, 0.0, 0.0, effect=0.5), {c: c % 3 for c in range(9)})
-        assert r["df"] >= 4 and r["p"] < 0.05
-
-
-def test_zero_difference_and_missing_cells():
-    zero = {s: {c: 0.0 for c in range(5)} for s in range(3)}
-    assert A.crossed_test(zero, {c: 0 for c in range(5)})["p"] == 1.0
-    del zero[1][2]
-    with pytest.raises(SystemExit):
-        A.crossed_test(zero, {c: 0 for c in range(5)})
-
-
-def test_holm_stops_at_the_first_acceptance():
-    r = A.holm([{"p": 0.04}, {"p": 0.01}, {"p": 0.03}], 0.05)
-    assert [x["reject"] for x in r] == [False, True, False]
-    assert [x["p_holm"] for x in r] == pytest.approx([0.06, 0.03, 0.06])
+    E.check_pairing({1: [("x", {"a": torch.zeros(2)}), ("y", {"a": torch.zeros(2)})]})
+    with pytest.raises(SystemExit, match="initial weights"):
+        E.check_pairing({1: [("x", {"a": torch.zeros(2)}), ("y", {"a": torch.ones(2)})]})
 
 
 # ---------------------------------------------------------------- analysis
 
+def test_primary_numbers_equal_t2s_own_analysis(plan_jobs):
+    """Same estimates, p values and intervals as T2's analyze() on the raw score tensor."""
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: {"shock": 0.9, "fixed": 0.7}.get(n, 0.8))
+    em, strata, _ = A.collect(plan, rows)
+    cases, trajectories = sorted(strata), list(plan["trajectories"])
+    scores = [[[[em[g][s][c][t] for g in A.T2.GROUPS] for t in trajectories] for c in cases] for s in SEEDS]
+    theirs = A.T2.analyze(scores, [strata[c] for c in cases])["contrasts"]
+    ours = A.analyze(plan, jobs, rows, configs, ASPEC, MATRIX)["holm_family"]
+    for a, b in zip(ours, theirs, strict=True):
+        assert a["name"] == b["name"] and a["estimate"] == pytest.approx(b["estimate"])
+        assert (a["p"], a["p_holm"]) == pytest.approx((b["p_two_sided_exact_signflip"], b["p_holm"]))
+        assert a["ci95"] == pytest.approx(b["ci95_crossed_seed_case"])
+        assert list(a["per_seed"].values()) == pytest.approx(b["seed_differences"])
+        assert (a["supported"], a["supported_for_new_cases"]) == (b["benchmark_superiority_supported"],
+                                                                  b["case_distribution_support"])
+
+
+def test_spec_contrasts_equal_t2s_code():
+    assert [(c["name"], c["a"], c["b"]) for c in ASPEC["primary_contrasts"]] == [
+        (n, A.T2.GROUPS[i], A.T2.GROUPS[j]) for n, i, j in A.T2.CONTRASTS]
+
+
 def test_claims_follow_the_declared_rules(plan_jobs, tmp_path):
     plan, jobs = plan_jobs
-    rates = {"shock": 0.97, "fixed": 0.4, "episode_random": 0.4, "shock_masked": 0.97, "full_cache": 1.0}
-    result = A.analyze(plan, jobs, *make_rows(plan, jobs, lambda n: rates.get(n, 0.2)), ASPEC)
-    assert result["claims"] == {"shock_better_than_both_controls": True, "projection_features_add_value": False}
-    assert not result["confirmatory"] and result["new_seeds"] == [1, 2]
+    rates = {"shock": 0.97, "fixed": 0.4, "episode_random": 0.4, "projection_masked": 0.97, "full_cache": 1.0}
+    result = A.analyze(plan, jobs, *make_rows(plan, jobs, lambda n: rates.get(n, 0.2)), ASPEC, MATRIX)
+    assert result["claims"]["shock_superiority"] == {"supported": True, "supported_for_new_cases": True}
+    assert result["claims"]["projection_increment"]["supported"] is False
+    assert not result["confirmatory"] and result["new_seeds"] == MATRIX["new_seeds"]
     text = A.tables(result)
     assert "DEVELOPMENT DATA" in text and "not established" in text
     pytest.importorskip("matplotlib")
@@ -227,18 +195,18 @@ def test_claims_follow_the_declared_rules(plan_jobs, tmp_path):
 
 def test_one_shock_contrast_is_not_enough(plan_jobs):
     plan, jobs = plan_jobs
-    rates = {"shock": 0.95, "fixed": 0.3, "episode_random": 0.95, "shock_masked": 0.95}
-    result = A.analyze(plan, jobs, *make_rows(plan, jobs, lambda n: rates.get(n, 0.2)), ASPEC)
-    assert result["holm_family"][0]["verdict"] == "a better than b"
-    assert result["claims"]["shock_better_than_both_controls"] is False
+    rates = {"shock": 0.95, "fixed": 0.3, "episode_random": 0.95, "projection_masked": 0.95}
+    result = A.analyze(plan, jobs, *make_rows(plan, jobs, lambda n: rates.get(n, 0.2)), ASPEC, MATRIX)
+    assert result["holm_family"][0]["supported"]
+    assert result["claims"]["shock_superiority"]["supported"] is False
 
 
 def test_a_worse_result_is_reported_as_worse(plan_jobs):
     plan, jobs = plan_jobs
-    rates = {"shock": 0.3, "fixed": 0.95, "episode_random": 0.95, "shock_masked": 0.95}
-    result = A.analyze(plan, jobs, *make_rows(plan, jobs, lambda n: rates.get(n, 0.2)), ASPEC)
+    rates = {"shock": 0.3, "fixed": 0.95, "episode_random": 0.95, "projection_masked": 0.95}
+    result = A.analyze(plan, jobs, *make_rows(plan, jobs, lambda n: rates.get(n, 0.2)), ASPEC, MATRIX)
     assert {r["verdict"] for r in result["holm_family"]} == {"a worse than b"}
-    assert not any(result["claims"].values())
+    assert not any(c["supported"] for c in result["claims"].values())
 
 
 @pytest.mark.parametrize("fault", ["missing", "duplicate", "wrong_trajectory", "wrong_residency", "wrong_seed",
@@ -267,4 +235,4 @@ def test_incomplete_batches_are_rejected(plan_jobs, fault):
     else:
         configs = {}
     with pytest.raises(SystemExit, match="Batch rejected"):
-        A.analyze(plan, jobs, rows, configs, ASPEC)
+        A.analyze(plan, jobs, rows, configs, ASPEC, MATRIX)

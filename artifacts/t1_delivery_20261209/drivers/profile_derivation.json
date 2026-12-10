@@ -1,0 +1,5 @@
+{
+  "original_driver_sha256": "8636852d689b43d8e48787f46bb34057f82d5a782fe5cce8f3f681d7b5362e53",
+  "portable_driver_sha256": "31212a16df1105f1ea8689697196333fc5e7a097c0d504c7d22437d266cd0b24",
+  "changes": "Only command-line/environment overrides for model directory, gate and run root; measured rows retain original driver identity."
+}

@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "reviewed_head": "69a7f33ec22d6e4d5225924e440a08b8c04009fc",
+  "rows": 20544,
+  "runs": 12,
+  "analysis_exact": true,
+  "failure_examples": 89,
+  "failure_cells": 1152,
+  "coverage": {
+    "missing": 0,
+    "duplicate": 0,
+    "policy_cells_missing_seeds": 0
+  },
+  "output_hashes_verified": 13,
+  "scored_sha256": "sha256:a679ed69e79d38f91ac51791cc7c36a95f244f30d3fc1d829e5b13f513ae7db9",
+  "labels_sha256": {
+    "data/t3_final/synp-v3-qwen3-nonthinking-code-cue/labels.jsonl.gz": "sha256:918bf8f2b5bed8a039d9d23d32a426e5a8204c6edf6df6479ae4e206d99f5b8b",
+    "data/t3_final/qwen3-nonthinking-prefix-v2-code-cue/labels.jsonl.gz": "sha256:58c3e5190c3a4111ff6b5e0847e9fdd3e25d4440bf3ef20ca942832ef9dc29af",
+    "data/t3_final/qa-v1-qwen3-nonthinking-answercue/labels.jsonl.gz": "sha256:fc3b7465db83293d315743cbcc08b5917c61a9265fa4492bc23816a06498f937"
+  },
+  "integration_t1_head": "97543db96f071bceaf4785be97178fe9a3115cd7",
+  "targeted_tests_passed": 72,
+  "training_freeze_passed": true
+}
