@@ -36,18 +36,25 @@ The current prototype verifies physical KV-cache compaction and a short RL train
 
 ### T2 · RL training and ablation
 
-**Dec 3 trainer audit:** [current report](T2_TRAINER_REVIEW_20261203.md) integrates T3-taskP `bcdc9b5`
+**Dec 9 v3.1 acceptance:** [independent B5 review](T2_B5_REVIEW_20261209.md) verifies all 9 main,
+3 projection-feature ablations and 3 Task U controls, all 45 checkpoints and 18 evaluation slots.
+[T2 training analysis](T2_FINAL_TRAINING_ANALYSIS.md) supplies all learning/ID-validation curves,
+seed-level results and the predeclared content-feature ablation. T2.4/T2.5 are complete for this frozen
+version; a nonsignificant ablation and negative Task U/QA results remain valid reported outcomes.
+The shared paper/submission and dependency PR merges are separate completion gates.
+
+**Historical Dec 3 trainer audit:** [report](T2_TRAINER_REVIEW_20261203.md) integrates T3-taskP `bcdc9b5`
 and adds group-wise backward, T1-style locking/hashed commits, strict data and numerical provenance,
 and prediction-derived paired validation gates. Reward/hyperparameters remain the predeclared equal-weight v1.
 See [updated criteria](T2_V3_ACCEPTANCE.md). CPU engineering completion does not complete T2.4/T2.5;
-real trainer-v3.1 pilot/main completion is 0/2 and 0/9.
+real trainer-v3.1 pilot/main completion at that date was 0/2 and 0/9, superseded by the Dec 9 acceptance above.
 
 **Dec 2 v3 delivery:** [implementation/CPU report](T2_V3_IMPLEMENTATION_20261202.md),
 [predeclared acceptance and research criteria](T2_V3_ACCEPTANCE.md), [runbook](T2_V3_RUNBOOK.md).
 Extends the author's canonical prefix-v2 with content features, a new policy, vectorized deletion,
 and grouped leave-one-out proxy-reward training. 120 CPU tests pass; the candidate matrix is
 9 Task P main + 3 content ablations + 3 Task U controls, with two short GPU pilots before freezing.
-v3 GPU pilots remain 0/2, main runs 0/9, content ablations 0/3. These are implementation deliverables,
+At that historical handoff, v3 GPU pilots were 0/2, main runs 0/9, content ablations 0/3. These were implementation deliverables,
 not completion of T2.4/T2.5 or shared M3; prior v2 GPU gates/costs do not certify the new runtime.
 
 T2 working materials: [experimental protocol](T2_EXPERIMENT_DESIGN.md),
@@ -63,10 +70,10 @@ mark the shared milestones complete; natural-task evaluation, system profiling,
 sample-size freeze, and cross-package review remain required.
 
 - [x] **T2.1 · Define the policy and training interface.** Specify available features, valid eviction actions, reward, and checkpoint format. Adapt the pilot REINFORCE policy to the shared environment. Prefix-v2 implements the T3 input/label boundary and strict reward; see [compatibility contract](T2_T3_COMPATIBILITY.md).
-- [x] **T2.2 · Configure the three training settings.** Define fixed, per-episode randomized, and within-episode shock schedules. Match case counts and update budgets, and record the realized capacities. Use separate, recorded seeds for policy training and task sampling. Versioned pilot and nine candidate main configurations are in `configs/t2/t3_prefix_v2_codecue_fp16/`; final main scale remains unfrozen. Plain-prompt development configurations are retained separately.
-- [x] **T2.3 · Validate learning on a short run.** Check finite gradients, controller parameter updates, frozen LLM weights, and checkpoint loading. Inspect reward frequency and action distributions so that a failed training setup is distinguishable from a valid negative result. Three real Qwen/MPS/FP16 prefix-v2 short runs passed on Dec 1; this is engineering/learning diagnostics, not evidence of RL superiority or CUDA validation. See [checkpoint audit](../evidence/t2_t3_20261201/pilot_checkpoint_index.json).
-- [ ] **T2.4 · Define and verify the main training matrix.** Give T1 the nine job configurations, track completed checkpoints against that matrix, and summarize learning curves and variation across three policy seeds. Select settings on validation data before opening the final test split.
-- [ ] **T2.5 · Analyze one focused ablation if the schedule permits.** Compare the same controller with and without capacity-change or history features under the same training budget. Report the result and any learning limitations.
+- [x] **T2.2 · Configure the three training settings.** Frozen v3.1 configs in `configs/t2/v3_bf16/` cover fixed, episode_random and shock, with three policy seeds, matched cases/update budgets and separately recorded actual occupancy. The 15-job training freeze and final analysis choices were locked on Dec 6; older FP16 candidates are historical.
+- [x] **T2.3 · Validate learning on a short run.** Both real CUDA/BF16 v3.1 pilots and 24-case ID diagnostics passed the predeclared go/no-go, as independently replayed in the [Dec 6 freeze](T2_V31_FREEZE_20261206.md). Historical MPS/FP16 pilots are not counted as v3.1 evidence.
+- [x] **T2.4 · Define and verify the main training matrix.** All 9 real main runs pass strict current-source journal/checkpoint audit, 48 updates each; learning curves, ID-selected checkpoints and all three seeds are reported in [T2 final training analysis](T2_FINAL_TRAINING_ANALYSIS.md). No final result selected a training setting or checkpoint.
+- [x] **T2.5 · Analyze the frozen focused ablation.** All 3 shock projection-feature-masked runs completed under matched seeds/budget. This is the content-feature ablation frozen before final, not the older proposed capacity/history ablation. The declared full-minus-masked contrast is -2.95 pp, CI [-9.03,+3.30], Holm p=0.3246; no benefit or equivalence established. See [analysis and limitations](T2_FINAL_TRAINING_ANALYSIS.md).
 
 **Done when:** T1 can run the declared training configurations and T3 can load every final policy without changing the environment or scorer.
 

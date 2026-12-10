@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "delivery_files": 43,
+  "archive_entries": 2079,
+  "full_run_audit": true,
+  "seconds": 223.15365886688232,
+  "torch": "2.11.0+cpu",
+  "cpu_capability": "AVX2",
+  "model_execution": false
+}

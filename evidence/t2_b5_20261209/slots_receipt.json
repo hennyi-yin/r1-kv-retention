@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "resolved_slots": 18,
+  "report": {
+    "resolved": 18,
+    "pending": [],
+    "pilot_substitutes": [],
+    "shared_initialization": {
+      "7917": [
+        "episode_random",
+        "fixed",
+        "shock"
+      ],
+      "15511": [
+        "episode_random",
+        "fixed",
+        "shock"
+      ],
+      "29009": [
+        "episode_random",
+        "fixed",
+        "shock"
+      ]
+    }
+  },
+  "torch": "2.11.0+cpu",
+  "cpu_capability": "AVX2"
+}

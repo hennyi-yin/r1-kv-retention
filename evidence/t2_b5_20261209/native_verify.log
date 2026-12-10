@@ -1,0 +1,41 @@
+wine: created the configuration directory '/tmp/r1-freeze-wine'
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+rosetta error: invalid gdt selector index 5
+ {"python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]", "torch": "2.11.0+cpu", "cpu_capability": "AVX2", "worktree": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209"}
+Z:\Users\kaffy\Documents\RL\Project\r1-kv-retention-t2-b5-20261209\scripts\t2v3\training.py:61: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  if any(not torch.isfinite(p).all() for p in policy.state_dict().values()) or not -4 <= float(policy.log_tau) <= 2:
+Audited v3-main-episode_random-s15511
+Audited v3-main-episode_random-s29009
+Audited v3-main-episode_random-s7917
+Audited v3-main-fixed-s15511
+Audited v3-main-fixed-s29009
+Audited v3-main-fixed-s7917
+Audited v3-main-shock-s15511
+Audited v3-main-shock-s29009
+Audited v3-main-shock-s7917
+Audited v3-ablation-shock-s15511
+Audited v3-ablation-shock-s29009
+Audited v3-ablation-shock-s7917
+Audited v3-control-fixed-s15511
+Audited v3-control-fixed-s29009
+Audited v3-control-fixed-s7917
+{"pass": true, "delivery_files": 43, "archive_entries": 2079, "full_run_audit": true, "seconds": 223.15365886688232, "torch": "2.11.0+cpu", "cpu_capability": "AVX2", "model_execution": false}
+{
+  "pass": true,
+  "outer_artifact_hashes_verified": 24,
+  "raw_file_hashes_verified": 57,
+  "canonical_run_audits": 2,
+  "diagnostic_predictions_replayed": 360,
+  "formal_configs_verified": 15,
+  "original_diagnosis_sha256": "19250951a2813e590cb97455aa924dd228f5382bd8186e59d356f71c628bfc14",
+  "pilot_archive_sha256": "69fe765e9fc02843d911792fa511633126f01ccc5675dfb89827e6e1690c383f",
+  "current_source_matches_pilots": true,
+  "assessments": [
+    "proceed_to_frozen_main",
+    "proceed_to_frozen_main"
+  ],
+  "final_evaluation_authorized": false
+}
