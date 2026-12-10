@@ -1,0 +1,14 @@
+{
+  "observed_unix": 1796671374.29894,
+  "scope": "T1 formal queue interruption recovery",
+  "previous_processes_missing": true,
+  "previous_committed_updates": 13,
+  "new_committed_updates": 15,
+  "restored_run": "v3-main-shock-s7917",
+  "launcher_method": "Windows Start-Process hidden with independent file output",
+  "launcher_pid": 34492,
+  "resume_from_committed_checkpoint": true,
+  "formal_jobs_complete": 0,
+  "learning_method_or_budget_changed": false,
+  "final_evaluation_executed": false
+}

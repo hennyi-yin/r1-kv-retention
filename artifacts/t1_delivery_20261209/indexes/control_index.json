@@ -1,0 +1,134 @@
+{
+  "schema_version": "t2-t3-prefix-v3",
+  "trainer_version": "group-loo-prefix-v3.1",
+  "stage": "control",
+  "expected": 3,
+  "checkpoints": [
+    {
+      "run_id": "v3-control-fixed-s15511",
+      "checkpoint_id": "v3-control-fixed-s15511-best",
+      "training_setting": "fixed",
+      "policy_seed": 15511,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s15511\\best.pt",
+      "checkpoint_sha256": "e3cd4b12070893650caadda8451bbd0f09e72d68b98e9612182b2049caf9f54c",
+      "config_sha256": "c96e0fea5063b2db8cd4e4cef62414f1eaa5bf6e015d67bdbf2e6e795c128a90",
+      "selection_update": 40,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s15511\\initial.pt",
+      "initial_checkpoint_sha256": "6dca1389ec68605cf33cca401604d03d4234f19f79de232bd4a55041b1fbc0ad",
+      "final_checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s15511\\final.pt",
+      "final_checkpoint_sha256": "8756bdeadc180cdbd4c7ac5040394ac52a68e1526414d40c336d71d31b0ecaf3"
+    },
+    {
+      "run_id": "v3-control-fixed-s29009",
+      "checkpoint_id": "v3-control-fixed-s29009-best",
+      "training_setting": "fixed",
+      "policy_seed": 29009,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s29009\\best.pt",
+      "checkpoint_sha256": "8f5f44d519714d56355ad4ac61c46209b096fa99f21a54484716525c1c9c4d42",
+      "config_sha256": "53c971deb253a5157e8fc79624b0d3006ee6b67e002a1023176a48defa0366e2",
+      "selection_update": 8,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s29009\\initial.pt",
+      "initial_checkpoint_sha256": "87b53e9939ebc4a8d14d94a796f88c41ed22723cc7cee08c6a4b9a57d34af4ac",
+      "final_checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s29009\\final.pt",
+      "final_checkpoint_sha256": "8a9c6ac7a282d3523c88c55e3b33ebb98603663400abf56f19279d428924c12e"
+    },
+    {
+      "run_id": "v3-control-fixed-s7917",
+      "checkpoint_id": "v3-control-fixed-s7917-best",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s7917\\best.pt",
+      "checkpoint_sha256": "40e47b98a888091194cbc278ae2747cd770aad4ec397bbdb9de7a2241aab1a8c",
+      "config_sha256": "603f9d3afd4906adc7b18653e0f3c918e6401ce99b68ccdfff9403b393e788e3",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s7917\\initial.pt",
+      "initial_checkpoint_sha256": "bcf1eb24da5ffaa61423865be9166451add4255af1a67e792fe312c5fb4c0ec6",
+      "final_checkpoint_path": "C:\\Users\\25696\\Documents\\ChatGPT\\r1-t1-v31\\results\\t1_formal_v31_20261207\\runs\\v3-control-fixed-s7917\\final.pt",
+      "final_checkpoint_sha256": "767ad920f40bfa992f24b20d22a5b4acdf8a91264c73c3e458333de03bb00c41"
+    }
+  ],
+  "complete_real_runs": 3,
+  "consistent_environment_source_bank_projection": true,
+  "pass": true
+}

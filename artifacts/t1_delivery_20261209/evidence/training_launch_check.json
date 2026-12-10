@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "owner": "T1 / Hengyi",
+  "execution_commit": "5c4d31a07bdc5c492f5ffeb601bc8d9054bb0f5f",
+  "runner_acceptance_head": "4779b96c239a90edc33564cf1b0dec14ee44c64a",
+  "training_source_files": 57,
+  "model_gate_execution_identities_match": true,
+  "runner_acceptance_receipt_sha256": "0c366582456ee399f978f666603e2354a866b63f848aa4dbb99f5170bc0ac32f",
+  "freeze_sha256": "73ddc8bc69967fef3264d86ef8d937888007643a09b9ac392d02df98ccbc95b0",
+  "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+  "formal_configs_verified": 15,
+  "training_rollouts_planned": 23040,
+  "main_jobs": 9,
+  "ablation_jobs": 3,
+  "control_jobs": 3,
+  "data_files_match_launch_snapshot": true,
+  "precision": "bf16",
+  "final_evaluation_authorized": false
+}

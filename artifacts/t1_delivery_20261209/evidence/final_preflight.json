@@ -1,0 +1,284 @@
+{
+  "plan": "artifacts/t3_v3/final_plan.json",
+  "split": "final",
+  "matrix_hash": "sha256:3e403efdd41f4ecc53c5379c5f077c83bc79bf1f7d8e7567e7606ca8132e1ac5",
+  "jobs": 20544,
+  "jobs_by_task_method": {
+    "squad_qa|closed_book": 96,
+    "squad_qa|full_cache": 96,
+    "squad_qa|k_norm": 480,
+    "squad_qa|random": 480,
+    "squad_qa|rl": 4320,
+    "squad_qa|sink_recent": 480,
+    "synthetic_code|full_cache": 96,
+    "synthetic_code|k_norm": 480,
+    "synthetic_code|position_prior": 480,
+    "synthetic_code|random": 480,
+    "synthetic_code|rl": 1440,
+    "synthetic_code|sink_recent": 480,
+    "synthetic_priority|full_cache": 96,
+    "synthetic_priority|k_norm": 480,
+    "synthetic_priority|oracle": 480,
+    "synthetic_priority|position_prior": 480,
+    "synthetic_priority|random": 480,
+    "synthetic_priority|rl": 7200,
+    "synthetic_priority|sink_recent": 480,
+    "synthetic_priority|untrained": 1440
+  },
+  "sources_match_plan": true,
+  "bindings": "T2 decision, analysis spec, task decisions, priors and model-asset contract match the plan",
+  "plan_id": "sha256:df0337f7e0519fcc2b79fb4413e5b912a10b9d5053a5d2973111d6c8dc683115",
+  "model_assets_match_training": true,
+  "cases_verified": 384,
+  "block_scores": {
+    "position_prior": 192,
+    "oracle": 96
+  },
+  "checkpoints": {
+    "resolved": 18,
+    "pending": [],
+    "pilot_substitutes": [],
+    "shared_initialization": {
+      "7917": [
+        "episode_random",
+        "fixed",
+        "shock"
+      ],
+      "15511": [
+        "episode_random",
+        "fixed",
+        "shock"
+      ],
+      "29009": [
+        "episode_random",
+        "fixed",
+        "shock"
+      ]
+    }
+  },
+  "slots": {
+    "ablation:shock:s15511:best": {
+      "checkpoint_id": "v3-ablation-shock-s15511-best",
+      "checkpoint_sha256": "328a4083502d0943b53b3a738628cc456f5872ccbe16656ccebda97fb01c936c",
+      "run_id": "v3-ablation-shock-s15511",
+      "training_stage": "ablation",
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 8,
+      "pilot_substitute": false
+    },
+    "ablation:shock:s29009:best": {
+      "checkpoint_id": "v3-ablation-shock-s29009-best",
+      "checkpoint_sha256": "90321012b2a34ab03534220135f9f4b5a5a2db33b508fda178560e59cab9ab1a",
+      "run_id": "v3-ablation-shock-s29009",
+      "training_stage": "ablation",
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 16,
+      "pilot_substitute": false
+    },
+    "ablation:shock:s7917:best": {
+      "checkpoint_id": "v3-ablation-shock-s7917-best",
+      "checkpoint_sha256": "4b1268cfa7b021a3a3fc109e2822e85d6a2f8c7eb5d670384ffee92b0461442c",
+      "run_id": "v3-ablation-shock-s7917",
+      "training_stage": "ablation",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 16,
+      "pilot_substitute": false
+    },
+    "control:fixed:s15511:best": {
+      "checkpoint_id": "v3-control-fixed-s15511-best",
+      "checkpoint_sha256": "e3cd4b12070893650caadda8451bbd0f09e72d68b98e9612182b2049caf9f54c",
+      "run_id": "v3-control-fixed-s15511",
+      "training_stage": "control",
+      "training_setting": "fixed",
+      "policy_seed": 15511,
+      "training_task": "synthetic_code",
+      "precision": "bf16",
+      "completed_updates": 40,
+      "pilot_substitute": false
+    },
+    "control:fixed:s29009:best": {
+      "checkpoint_id": "v3-control-fixed-s29009-best",
+      "checkpoint_sha256": "8f5f44d519714d56355ad4ac61c46209b096fa99f21a54484716525c1c9c4d42",
+      "run_id": "v3-control-fixed-s29009",
+      "training_stage": "control",
+      "training_setting": "fixed",
+      "policy_seed": 29009,
+      "training_task": "synthetic_code",
+      "precision": "bf16",
+      "completed_updates": 8,
+      "pilot_substitute": false
+    },
+    "control:fixed:s7917:best": {
+      "checkpoint_id": "v3-control-fixed-s7917-best",
+      "checkpoint_sha256": "40e47b98a888091194cbc278ae2747cd770aad4ec397bbdb9de7a2241aab1a8c",
+      "run_id": "v3-control-fixed-s7917",
+      "training_stage": "control",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "training_task": "synthetic_code",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:episode_random:s15511:best": {
+      "checkpoint_id": "v3-main-episode_random-s15511-best",
+      "checkpoint_sha256": "67a20ad163021b0ff0d3fd4bce0d383fd3b7dc146aefa7b7190c917be64c1d55",
+      "run_id": "v3-main-episode_random-s15511",
+      "training_stage": "main",
+      "training_setting": "episode_random",
+      "policy_seed": 15511,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:episode_random:s29009:best": {
+      "checkpoint_id": "v3-main-episode_random-s29009-best",
+      "checkpoint_sha256": "ace5fd3f82c3c0aaaf451ed934495ee8fab115d4efdb1fe918416dedcbf924b1",
+      "run_id": "v3-main-episode_random-s29009",
+      "training_stage": "main",
+      "training_setting": "episode_random",
+      "policy_seed": 29009,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 32,
+      "pilot_substitute": false
+    },
+    "main:episode_random:s7917:best": {
+      "checkpoint_id": "v3-main-episode_random-s7917-best",
+      "checkpoint_sha256": "97f6a1ee4c75c9d553c1f2f5044e5588c2ea13134aaead2872311c523c2d4f9b",
+      "run_id": "v3-main-episode_random-s7917",
+      "training_stage": "main",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:fixed:s15511:best": {
+      "checkpoint_id": "v3-main-fixed-s15511-best",
+      "checkpoint_sha256": "19f73d198676aeb834002bd456c8b89da450bec2e5a4818bef8baaea1b565494",
+      "run_id": "v3-main-fixed-s15511",
+      "training_stage": "main",
+      "training_setting": "fixed",
+      "policy_seed": 15511,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:fixed:s29009:best": {
+      "checkpoint_id": "v3-main-fixed-s29009-best",
+      "checkpoint_sha256": "98765b968ec7101b17528b849431dfce8709b279b4a6677376d2d710b180bf47",
+      "run_id": "v3-main-fixed-s29009",
+      "training_stage": "main",
+      "training_setting": "fixed",
+      "policy_seed": 29009,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 32,
+      "pilot_substitute": false
+    },
+    "main:fixed:s7917:best": {
+      "checkpoint_id": "v3-main-fixed-s7917-best",
+      "checkpoint_sha256": "30b0b6c4366382119ef8fba4180397718c6db60b97163a80768062b18a3a0713",
+      "run_id": "v3-main-fixed-s7917",
+      "training_stage": "main",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:shock:s15511:best": {
+      "checkpoint_id": "v3-main-shock-s15511-best",
+      "checkpoint_sha256": "d9f857c248e0474e9f99eaeada62614ac297ef6edfc4232cb7e06b7a3f27d7c2",
+      "run_id": "v3-main-shock-s15511",
+      "training_stage": "main",
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 8,
+      "pilot_substitute": false
+    },
+    "main:shock:s15511:initial": {
+      "checkpoint_id": "v3-main-shock-s15511-initial",
+      "checkpoint_sha256": "ad8790fc1e3679b91e7391b0524c5bc04ac6a8a8b8475b3733afe5eb6c2b9bae",
+      "run_id": "v3-main-shock-s15511",
+      "training_stage": "main",
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 0,
+      "pilot_substitute": false
+    },
+    "main:shock:s29009:best": {
+      "checkpoint_id": "v3-main-shock-s29009-best",
+      "checkpoint_sha256": "825d6668e86e837a8f7732d7f45b038d3f9567b4eaef16ec8196a8fb0a0d79f5",
+      "run_id": "v3-main-shock-s29009",
+      "training_stage": "main",
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:shock:s29009:initial": {
+      "checkpoint_id": "v3-main-shock-s29009-initial",
+      "checkpoint_sha256": "812039cadfbf1e739d6f7ef51a3fc9ac14879e7cbd8f694736b16b108fa6eac6",
+      "run_id": "v3-main-shock-s29009",
+      "training_stage": "main",
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 0,
+      "pilot_substitute": false
+    },
+    "main:shock:s7917:best": {
+      "checkpoint_id": "v3-main-shock-s7917-best",
+      "checkpoint_sha256": "02f085206aa199692afc1b5d56c0b0c75f7057cbb6fdcdd9606ab0f7245d6f5a",
+      "run_id": "v3-main-shock-s7917",
+      "training_stage": "main",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 48,
+      "pilot_substitute": false
+    },
+    "main:shock:s7917:initial": {
+      "checkpoint_id": "v3-main-shock-s7917-initial",
+      "checkpoint_sha256": "7a886fb072df885557b450276fcff18566581e584157d0cdd5cb31a00210f643",
+      "run_id": "v3-main-shock-s7917",
+      "training_stage": "main",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "training_task": "synthetic_priority",
+      "precision": "bf16",
+      "completed_updates": 0,
+      "pilot_substitute": false
+    }
+  },
+  "roles": {
+    "untrained:main": 3,
+    "rl:main": 9,
+    "rl:control": 3,
+    "rl:ablation": 3
+  },
+  "status": "ready"
+}
