@@ -1,0 +1,48 @@
+{
+  "scope": "PR20 data review, PR22 baseline/index integration, and T2 supplementary index generator",
+  "reviewed_heads": {
+    "20": "1512d9d3ff8b9ae9808403da09085a825224086b",
+    "22": "640d8aaacef25cd6288cf7c238d778f0e7e3abb2"
+  },
+  "date": "2026-12-10",
+  "tests": {
+    "exact_pr20": 18,
+    "own_index_regressions": 13,
+    "t2_full": 283,
+    "integrated_with_pr22": 308
+  },
+  "new_training_completed_here": 0,
+  "supplementary_final_generated_or_evaluated": false,
+  "baseline_ids": [
+    "sink_recent",
+    "k_norm",
+    "random",
+    "position_prior"
+  ],
+  "reference": "full_cache once per case, unconstrained",
+  "source_sha256": {
+    "tools/t2_supp_index.py": "9a6031e3636ac96af0ca9fc815b8e82d581470a5ed55f644fa3e868c6ac678cb",
+    "tests/test_t2_supp_index.py": "beec699c5473575e0727a774aa966a1a57b2b5c02080b3abba010df2cfba53f6"
+  },
+  "files": {
+    "cpu_tests.log": "f89341d4728783a7a59df8740f43a55cc3f5d5765912c0b25fd5895c5dcf59d3",
+    "failure_paths.json": "36ad6043132322fef97c54f27e1f4d74663cbe723b472921df1a871b263677f5",
+    "integrated_cpu_tests.log": "cb056ec87df971ab47d13f5291a8de421023cf4a4170484fee77edd30be30f96",
+    "native.log": "489602ea97ee1396cdb09023d9ce9a22ef7f121ec15b20cce1b052814d372f6f",
+    "native_entry.py": "2a083d7ab2cd50c2b4991b99a8cc6e0cc5a311b0b4613c91266e080bee598995",
+    "native_reused_ablation_index.json": "983eabc5b74061fd64856250dee39e807a705891c2765653903acd8f3669b126",
+    "native_reused_audit.json": "b5382e8df5b2b49f97278901906f5bffd4463331c186c46672b420458ca841ea",
+    "native_reused_main_index.json": "636240344dbcdb2cd5df54ab5fdfdf4ba096d7b8e46e729c44467259648fd172",
+    "native_reused_receipt.json": "2db9424667d692bfe791a6ccf58c7c7786269e40dc296f589acde4528c67bab6",
+    "native_t3.log": "e90080f2f8c6d460e16dadab51efc81b83e792c830a88372abb0a459fb99bcad",
+    "native_t3_entry.py": "95c7bb7910d03db4d21f4abf73595e680797066ae81dfb14cbb4d2c6cc2d0fec",
+    "native_t3_receipt.json": "a3139a3d42c603954b2567aa416b98f43e1ee37536bdcb88e2aa16777721b34a",
+    "review20.json": "b728a3e2030340627fb2891b9ca60be23b78e23c5c11f3f7786aae892f34bb2e"
+  },
+  "limitations": [
+    "Unit tests use explicitly labelled synthetic verifier fixtures; these are not new real training runs.",
+    "Native strict audit and PR22 checkpoint resolution use original twelve real runs only.",
+    "CUDA execution-machine smoke and twenty new-seed trainings remain T1 responsibilities.",
+    "No merge performed in this review."
+  ]
+}
