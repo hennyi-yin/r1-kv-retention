@@ -1,13 +1,16 @@
 {
-  "spec_hash": "sha256:3005d8b2f5ea7c398d328431865f4c567415fbc843892f7733a144f3fb2a17bf",
+  "rules_hash": "sha256:3063b113c6a3926e248672d559a8e0f4b0c37b3dd9ad3f5c8e4fe3ab67365182",
   "checks": {
     "six": true,
     "distinct": true,
     "nominal_budget_matches_fixed_448": true,
     "range_256_512": true,
     "unseen": true,
+    "unseen_residency": true,
+    "distinct_residency": true,
     "ends_recovered": true,
-    "first_drop_binds": true
+    "every_reduced_chunk_evicts": true,
+    "starts_follow_rule": true
   },
   "trajectories": {
     "twin_s4": {
@@ -133,19 +136,19 @@
       "mean_resident_tokens": 296.0,
       "resident_at_query": 384
     },
-    "ramp_s4": {
+    "stair_s6": {
       "capacities": [
         512,
         512,
         512,
         512,
-        384,
-        384,
-        256,
-        256,
-        384,
-        384,
         512,
+        512,
+        384,
+        384,
+        256,
+        256,
+        256,
         512,
         512,
         512,
@@ -160,21 +163,21 @@
         256,
         320,
         384,
+        384,
+        384,
+        256,
         256,
         256,
         320,
         384,
         448,
         512,
-        512,
-        512,
-        512,
         512
       ],
-      "mean_resident_tokens": 348.0,
+      "mean_resident_tokens": 316.0,
       "resident_at_query": 512
     },
-    "ramp_s6": {
+    "stair_s7": {
       "capacities": [
         512,
         512,
@@ -182,12 +185,12 @@
         512,
         512,
         512,
+        512,
         384,
         384,
         256,
         256,
-        384,
-        384,
+        256,
         512,
         512,
         512,
@@ -201,21 +204,21 @@
         256,
         320,
         384,
+        448,
         384,
         384,
+        256,
         256,
         256,
         320,
         384,
         448,
-        512,
-        512,
         512
       ],
-      "mean_resident_tokens": 332.0,
+      "mean_resident_tokens": 312.0,
       "resident_at_query": 512
     },
-    "ramp_s8": {
+    "stair_s9": {
       "capacities": [
         512,
         512,
@@ -225,12 +228,12 @@
         512,
         512,
         512,
+        512,
         384,
         384,
         256,
         256,
-        384,
-        384,
+        256,
         512,
         512
       ],
@@ -244,17 +247,17 @@
         384,
         448,
         512,
+        512,
         384,
         384,
+        256,
         256,
         256,
         320,
-        384,
-        448,
-        512
+        384
       ],
-      "mean_resident_tokens": 328.0,
-      "resident_at_query": 512
+      "mean_resident_tokens": 316.0,
+      "resident_at_query": 384
     }
   }
 }

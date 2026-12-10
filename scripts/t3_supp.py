@@ -2,6 +2,7 @@
 
   trajectories       Print the six trajectories with their nominal budget and resident tokens.
   build-dev          Write the 96 development cases (artifacts/t3_supp/data).
+  check-dev          BF16 GPU check on the development cases, without any policy.
   freeze-final       Once, after spec data.final.cases is fixed: generate the final cases into data/t3_supp_final
                      (ignored by Git) and record their hashes in artifacts/t3_supp/freeze.json.
   materialize-final  Rebuild the final cases and verify them against the freeze, hash for hash.
@@ -11,6 +12,7 @@ training-bound source changes: the runtime already accepts explicit capacity pla
 """
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,9 +31,24 @@ FREEZE = ART / "freeze.json"
 FINAL_DIR = ROOT / "data" / "t3_supp_final"
 
 
+def rules_hash(spec):
+    """Hash of every rule except the final case count, which T2 fixes later without changing anything else."""
+    rules = {"trajectory_rule": spec["trajectory_rule"], "data": json.loads(json.dumps(spec["data"]))}
+    del rules["data"]["final"]["cases"]
+    return obj_hash(rules)
+
+
+def active_spec():
+    """The committed spec; once the final is frozen, it must still equal the frozen one."""
+    spec = load_json(SPEC)
+    if FREEZE.exists() and load_json(FREEZE)["spec"] != spec:
+        raise SystemExit("spec.json differs from the frozen spec")
+    return spec
+
+
 def trajectory_ids(spec):
     r = spec["trajectory_rule"]
-    return [f"{shape}_s{start}" for shape in r["shapes"] for start in r["start_chunks"]]
+    return [f"{name}_s{start}" for name, shape in r["shapes"].items() for start in shape["start_chunks"]]
 
 
 def trajectory(spec, trajectory_id):
@@ -41,12 +58,13 @@ def trajectory(spec, trajectory_id):
     r = spec["trajectory_rule"]
     shape, start = trajectory_id.rsplit("_s", 1)
     caps = [r["high"]] * (r["prefix_tokens"] // r["chunk_tokens"])
-    caps[int(start):int(start) + len(r["shapes"][shape])] = r["shapes"][shape]
+    pattern = r["shapes"][shape]["pattern"]
+    caps[int(start):int(start) + len(pattern)] = pattern
     return caps
 
 
 def capacity_plan(trajectory_id, spec=None):
-    spec = spec or load_json(SPEC)
+    spec = spec or active_spec()
     n = spec["trajectory_rule"]["chunk_tokens"]
     rows = [{"start": i * n, "end": (i + 1) * n, "capacity": c} for i, c in enumerate(trajectory(spec, trajectory_id))]
     return validate_plan(rows, spec["trajectory_rule"]["prefix_tokens"], n)
@@ -61,6 +79,20 @@ def residency(caps, chunk=64):
         resident = min(min(resident, c) + chunk, c)
         out.append(resident)
     return out
+
+
+def idle_steps(caps, high=512):
+    """Reduced-capacity chunks that evict nothing: the declared drop would have no effect there."""
+    before = [0] + residency(caps)[:-1]
+    return [i for i, c in enumerate(caps) if c < high and before[i] + 64 <= c]
+
+
+def start_rule(pattern, high=512, chunks=16):
+    """Earliest start where every reduced chunk evicts, latest start that leaves two recovered chunks, midpoint."""
+    def caps(s):
+        return [high] * s + pattern + [high] * (chunks - s - len(pattern))
+    valid = [s for s in range(chunks - len(pattern) - 1) if not idle_steps(caps(s))]
+    return [valid[0], (valid[0] + valid[-1]) // 2, valid[-1]] if valid else None
 
 
 def seen_trajectories():
@@ -82,9 +114,12 @@ def check_trajectories(spec):
               "nominal_budget_matches_fixed_448": all(sum(c) == target for c in caps.values()),
               "range_256_512": all((min(c), max(c)) == (256, 512) for c in caps.values()),
               "unseen": all(c not in seen for c in caps.values()),
+              "unseen_residency": all(residency(c) not in [residency(x) for x in seen] for c in caps.values()),
+              "distinct_residency": len({tuple(residency(c)) for c in caps.values()}) == 6,
               "ends_recovered": all(c[-2:] == [512, 512] for c in caps.values()),
-              "first_drop_binds": all(residency(c)[:4] == [64, 128, 192, 256] and residency(c) != residency([512] * 16)
-                                      for c in caps.values())}
+              "every_reduced_chunk_evicts": all(not idle_steps(c) for c in caps.values()),
+              "starts_follow_rule": all(s["start_chunks"] == start_rule(s["pattern"])
+                                        for s in spec["trajectory_rule"]["shapes"].values())}
     if not all(checks.values()):
         raise SystemExit(f"Trajectory rule failed: {checks}")
     return caps, checks
@@ -122,15 +157,15 @@ def describe(cases, labels, part, spec, tok):
     strata = {s: sum(l["position_stratum"] == s for l in labels) for s in tasks.STRATA}
     if len(set(strata.values())) != 1:
         raise SystemExit(f"Unbalanced strata {strata}")
-    return manifest(cases, labels, f"t3-supp-{part}", {"spec_hash": obj_hash(spec), "strata": strata,
+    return manifest(cases, labels, f"t3-supp-{part}", {"rules_hash": rules_hash(spec), "strata": strata,
                     "tokenizer": tokenizer_identity(tok),
                     "sources": {f: sha256_file(ROOT / f) for f in ("scripts/t2v3/tasks.py", "scripts/t3_supp.py")}})
 
 
 def cmd_trajectories(args):
-    spec = load_json(args.spec)
+    spec = active_spec()
     caps, checks = check_trajectories(spec)
-    out = {"spec_hash": obj_hash(spec), "checks": checks, "trajectories": {}}
+    out = {"rules_hash": rules_hash(spec), "checks": checks, "trajectories": {}}
     for t, c in caps.items():
         res = residency(c)
         out["trajectories"][t] = {"capacities": c, "mean_capacity": sum(c) / len(c), "resident_tokens": res,
@@ -141,7 +176,7 @@ def cmd_trajectories(args):
 
 
 def cmd_build_dev(args):
-    spec = load_json(args.spec)
+    spec = active_spec()
     check_trajectories(spec)
     tok = load_tokenizer()
     folder = ART / "data" / "development"
@@ -158,6 +193,43 @@ def cmd_build_dev(args):
     print(json.dumps({k: man[k] for k in ("cases", "inputs_hash", "labels_hash", "strata", "compared_with_published_contexts")}))
 
 
+def cmd_check_dev(args):
+    """BF16 check on development cases only: traces of non-learned baselines, and full-cache answerability."""
+    import torch
+    from t3.common import load_model
+    from t3.runtime import run_episode
+    spec = active_spec()
+    caps, _ = check_trajectories(spec)
+    folder = ART / "data" / "development"
+    cases = read_jsonl(folder / "inputs.jsonl.gz")
+    labels = {l["case_id"]: l for l in read_jsonl(folder / "labels.jsonl.gz")}
+    tok, model = load_tokenizer(), load_model(precision="bf16")
+    episodes, failed, correct = 0, [], 0
+    with torch.no_grad():
+        for t, c in caps.items():
+            for case in cases[:2]:
+                for method in ("sink_recent", "random"):
+                    row = run_episode(model, tok, case, t, method, capacity_plan=capacity_plan(t, spec))
+                    trace = row["prefix_trace"]
+                    episodes += 1
+                    if ([x["capacity"] for x in trace] != c or row["evictions_after_prefix"] or row["schedule_id"] != t
+                            or [x["resident_tokens_after_append"] for x in trace] != residency(c)
+                            or row["nominal_prefix_budget"] != 64 * sum(c)):
+                        failed.append([t, case["case_id"], method])
+        for case in cases:
+            row = run_episode(model, tok, case, "unconstrained", "full_cache")
+            correct += int(tasks.score(row["prediction_raw"], labels[case["case_id"]]["gold_aliases"]))
+    out = {"scope": "development cases only; no policy checkpoint was run", "precision": "bf16",
+           "device": torch.cuda.get_device_name(), "rules_hash": rules_hash(spec),
+           "inputs_hash": load_json(folder / "manifest.json")["inputs_hash"], "trajectory_episodes": episodes,
+           "trajectory_failures": failed, "full_cache_correct": correct, "full_cache_cases": len(cases),
+           "full_cache_gate": 0.9, "pass": not failed and correct / len(cases) >= 0.9}
+    dump_json(ART / "evidence" / "dev_check.json", out)
+    print(json.dumps(out))
+    if not out["pass"]:
+        raise SystemExit("Development check failed")
+
+
 def final_cases(spec):
     n = spec["data"]["final"]["cases"]
     if n is None:
@@ -168,14 +240,16 @@ def final_cases(spec):
 
 
 def cmd_freeze_final(args):
-    spec = load_json(args.spec)
+    spec = active_spec()
     final_cases(spec)
     if FREEZE.exists():
         raise SystemExit("The supplementary final is already frozen; never regenerate it")
     _, checks = check_trajectories(spec)
     git = git_state()
-    if git.get("dirty_tracked_sources"):
-        raise SystemExit("Commit the sources before freezing")
+    changed = subprocess.run(["git", "status", "--porcelain", "--", "scripts", "configs", "artifacts/t3_supp"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    if changed:
+        raise SystemExit("Commit the sources and artifacts/t3_supp before freezing")
     tok = load_tokenizer()
     used = used_context_hashes()
     cases, labels = generate(tok, spec["data"], "final")
@@ -206,10 +280,9 @@ def cmd_materialize_final(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in [("trajectories", cmd_trajectories), ("build-dev", cmd_build_dev),
+    for name, fn in [("trajectories", cmd_trajectories), ("build-dev", cmd_build_dev), ("check-dev", cmd_check_dev),
                      ("freeze-final", cmd_freeze_final), ("materialize-final", cmd_materialize_final)]:
         p = sub.add_parser(name)
-        p.add_argument("--spec", default=str(SPEC))
         if name == "trajectories":
             p.add_argument("--output")
         p.set_defaults(fn=fn)

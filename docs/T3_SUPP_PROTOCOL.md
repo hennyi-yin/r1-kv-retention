@@ -7,30 +7,31 @@
 
 ## 1. Six capacity trajectories
 
-Each prefix has 16 chunks of 64 tokens. Capacity is 512 except during a six-chunk pattern:
+Each prefix has 16 chunks of 64 tokens. Capacity is 512 except during a drop pattern:
 
-- **`twin`:** 256, 256, 512, 512, 256, 256. Two abrupt drops with a recovery between them.
-- **`ramp`:** 384, 384, 256, 256, 384, 384. One gradual drop and recovery.
+- **`twin`:** 256, 256, 512, 512, 256, 256. Two drops with a recovery between them. Starts at chunk 4, 6 or 8 (zero-based).
+- **`stair`:** 384, 384, 256, 256, 256. One drop in two steps, then recovery. Starts at chunk 6, 7 or 9.
 
-Each pattern starts at chunk 4, 6 or 8 (zero-based):
+**Start rule, per pattern:**
 
-- **Chunk 4** is the earliest chunk where capacity 256 forces an eviction.
-- **Chunk 8** is the last start that leaves two chunks at 512 after the pattern.
-- **Chunk 6** is their midpoint.
+- The earliest start is the first chunk where every reduced capacity forces an eviction. At earlier starts, the cache is still too small for the drop to have any effect.
+- The latest start is the last one that leaves two chunks at 512 after the pattern.
+- The middle start is their midpoint, rounded down.
 
-| Trajectory | Chunks at 256 | Chunks at 384 | Mean capacity | Mean resident tokens | Resident at query |
+| Trajectory | Chunks at 384 | Chunks at 256 | Mean capacity | Mean resident tokens | Resident at query |
 |---|---|---|---:|---:|---:|
-| `twin_s4` | 4, 5, 8, 9 | | 448 | 316 | 512 |
-| `twin_s6` | 6, 7, 10, 11 | | 448 | 296 | 512 |
-| `twin_s8` | 8, 9, 12, 13 | | 448 | 296 | 384 |
-| `ramp_s4` | 6, 7 | 4, 5, 8, 9 | 448 | 348 | 512 |
-| `ramp_s6` | 8, 9 | 6, 7, 10, 11 | 448 | 332 | 512 |
-| `ramp_s8` | 10, 11 | 8, 9, 12, 13 | 448 | 328 | 512 |
+| `twin_s4` | | 4, 5, 8, 9 | 448 | 316 | 512 |
+| `twin_s6` | | 6, 7, 10, 11 | 448 | 296 | 512 |
+| `twin_s8` | | 8, 9, 12, 13 | 448 | 296 | 384 |
+| `stair_s6` | 6, 7 | 8, 9, 10 | 448 | 316 | 512 |
+| `stair_s7` | 7, 8 | 9, 10, 11 | 448 | 312 | 512 |
+| `stair_s9` | 9, 10 | 11, 12, 13 | 448 | 316 | 384 |
 
 - **Matched nominal budget:** all six have mean capacity 448, minimum 256 and maximum 512, like `id_shock`, `early_drop` and `late_drop`.
-- **Unseen:** none equals a trajectory used in training, checkpoint selection, the original final or T1's engineering probe. What is new is the pattern: repeated drops, gradual drops and the 384 level. Individual chunks can still overlap `id_shock` (chunks 8–11 at 256).
-- **Actual residency:** it differs across trajectories but is identical for every policy on the same trajectory, because whole 16-token blocks are evicted until the cap holds. It therefore cannot explain a difference between training settings. The formula matches all 11,040 constrained Task P rows of the original final.
-- **No selection:** the rule was fixed before any policy ran on these trajectories. None may be added, dropped or reweighted after a result is seen.
+- **Unseen:** none equals a trajectory used in training, checkpoint selection, the original final or T1's engineering probe, in capacity or in resident tokens. What is new is the pattern: repeated drops, stepped drops and the 384 level. Individual chunks can still overlap `id_shock` (chunks 8–11 at 256).
+- **Actual residency:** it differs slightly across trajectories but is identical for every policy on the same trajectory, because whole 16-token blocks are evicted until the cap holds. It therefore cannot explain a difference between training settings. The formula matches all 11,040 constrained Task P rows of the original final.
+- **Two end states:** four trajectories reach the query with 512 resident tokens; the latest of each pattern reaches it with 384. Report per-trajectory results for this reason.
+- **No selection:** the rule was fixed before any policy ran on these trajectories. An earlier draft (`ramp`, commit `9965297`) was replaced because its 384 steps often evicted nothing; that follows from the capacity arithmetic, not from any accuracy. None may be added, dropped or reweighted after a result is seen.
 - **Primary estimand:** the equal-weight mean over the six trajectories. Per-trajectory results are descriptive.
 
 ## 2. Data
@@ -53,6 +54,7 @@ Both sets are Task P, made by the unchanged generator with the same prompt versi
 ```bash
 python scripts/t3_supp.py trajectories        # rules and checks
 python scripts/t3_supp.py build-dev           # reproduces the committed development set
+python scripts/t3_supp.py check-dev           # BF16 GPU check, no policy
 python scripts/t3_supp.py freeze-final        # once, after data.final.cases is fixed
 python scripts/t3_supp.py materialize-final   # other machines: rebuild and verify
 ```
@@ -64,3 +66,4 @@ Runner: `run_episode(model, tokenizer, case, trajectory_id, method, policy, capa
 1. **T2:** 192 or 384 final cases.
 2. **T2:** the analysis spec, covering the three primary contrasts and how training seeds enter the uncertainty.
 3. **T1/T2:** the entry point for the five new seeds. The bound `t2v3/contract.py` lists only the original three, so the new runs need a separate entry point and freeze record.
+4. **T1/T3:** the evaluation entry point. `t3_v3_run.py` and `t3_v3_analysis.py` accept only the original schedules, so the new trajectories need their own plan, runner and analysis.

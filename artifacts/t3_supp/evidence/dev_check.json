@@ -2,12 +2,12 @@
   "scope": "development cases only; no policy checkpoint was run",
   "precision": "bf16",
   "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
-  "spec_hash": "sha256:3005d8b2f5ea7c398d328431865f4c567415fbc843892f7733a144f3fb2a17bf",
-  "tool_sha256": "50abcca65983dc2422839c9a20765e741056130ac1d88cad1b00454d8f1e8f98",
+  "rules_hash": "sha256:3063b113c6a3926e248672d559a8e0f4b0c37b3dd9ad3f5c8e4fe3ab67365182",
+  "inputs_hash": "sha256:c0eaaccb04b5ef71f55dff32a28af245ecbfa3e80c17ef3821b3e8c8c75fb896",
   "trajectory_episodes": 24,
-  "trajectory_checks_pass": true,
+  "trajectory_failures": [],
+  "full_cache_correct": 95,
   "full_cache_cases": 96,
-  "full_cache_em": 0.9895833333333334,
   "full_cache_gate": 0.9,
   "pass": true
 }
