@@ -1,0 +1,117 @@
+{
+  "schema": "t2-b5-acceptance-v1",
+  "date": "2026-12-09",
+  "pass": true,
+  "reviewed_pr17_head": "3d580b6872cd4f7fd8d777bab1176a38231d5df3",
+  "reviewed_pr18_head": "93d1ce51cce092d37fb32cb9e68e2b16f26ea08c",
+  "review_base": "efdf909acd140e14d3b4f4e812bcd74853ed6985",
+  "native_training_audit": {
+    "pass": true,
+    "delivery_files": 43,
+    "archive_entries": 2079,
+    "full_run_audit": true,
+    "seconds": 223.15365886688232,
+    "torch": "2.11.0+cpu",
+    "cpu_capability": "AVX2",
+    "model_execution": false
+  },
+  "slots": {
+    "pass": true,
+    "resolved_slots": 18,
+    "report": {
+      "resolved": 18,
+      "pending": [],
+      "pilot_substitutes": [],
+      "shared_initialization": {
+        "7917": [
+          "episode_random",
+          "fixed",
+          "shock"
+        ],
+        "15511": [
+          "episode_random",
+          "fixed",
+          "shock"
+        ],
+        "29009": [
+          "episode_random",
+          "fixed",
+          "shock"
+        ]
+      }
+    },
+    "torch": "2.11.0+cpu",
+    "cpu_capability": "AVX2"
+  },
+  "final_and_cost_replay": {
+    "scope": "T2 B5 independent CPU replay, no model execution",
+    "pass": true,
+    "reviewed_pr17_head": "3d580b6872cd4f7fd8d777bab1176a38231d5df3",
+    "reviewed_pr18_head": "93d1ce51cce092d37fb32cb9e68e2b16f26ea08c",
+    "frozen_sources": 60,
+    "artifact_hashes": 13,
+    "rows": 20544,
+    "scored_sha256": "a679ed69e79d38f91ac51791cc7c36a95f244f30d3fc1d829e5b13f513ae7db9",
+    "run_configs": 12,
+    "coverage": {
+      "missing": 0,
+      "duplicate": 0,
+      "policy_cells_missing_seeds": 0
+    },
+    "analysis_exact": true,
+    "tables_and_failure_templates_byte_identical": true,
+    "failure_cells": 1152,
+    "sampled_annotations": 89,
+    "system_cost_replay": {
+      "table_rows": 114,
+      "measured": 856,
+      "warmups": 214,
+      "numerical_mismatches": 0
+    },
+    "label_canonical_hashes_checked_by_scorer": true,
+    "label_compressed_hashes_identical": true,
+    "driver_sha256": "556433acd20d1c1695df0f26b908e19f94749be1d9d0bd3c9fb8730efce5a5dc"
+  },
+  "tests": {
+    "passed": 239,
+    "skipped": 0,
+    "deselected": 0,
+    "warnings": 1,
+    "warning_scope": "intentional duplicate-ZIP corruption fixture"
+  },
+  "figures_visually_reviewed": {
+    "T1": 2,
+    "T3": 4,
+    "T2_new": 2
+  },
+  "training_analysis": {
+    "runs": 15,
+    "per_update_records": 720,
+    "ID_validation_records": 105,
+    "summary_sha256": "fb641e0c4d3dbf9424274cc55883ab396735b9e874964ef60240f0bbe510e9fc",
+    "document_numeric_check": true
+  },
+  "training_or_inference_performed": false,
+  "final_choices_changed": false,
+  "blocking_findings": [],
+  "nonblocking_publication_notes": [
+    "Use projection-feature-masked rather than no-content in T1 cost figure caption.",
+    "Keep finite bootstrap resolution note with figures showing p=0.000."
+  ],
+  "drivers_sha256": {
+    "tools/t2_b5_review.py": "556433acd20d1c1695df0f26b908e19f94749be1d9d0bd3c9fb8730efce5a5dc",
+    "tools/t2_training_analysis.py": "22bb8ecc287b3596f7490a85f8550563f84ae3dfe452c8c302bc7523f6034633"
+  },
+  "evidence_sha256": {
+    "fetch.log": "702cb60f823aa045af043993111c037584a39685ce2b8006aeed7f7558625c6a",
+    "native_driver.py": "47882a968bdbc2ae71b927016c81b144cc3a0f13874ec6dd6ca5af6202ae97f8",
+    "native_receipt.json": "0864e4ceb05e1455c6a5f713b5ca78258fc1616446c456a2a50f837269e8d193",
+    "native_verify.log": "1f7b6cd0746f4537bc48d450c46462624e6d29625efc5878a22e3b4a722ba8d4",
+    "pytest.log": "f27514ad952a35ab16a54e94d22446693cb0e07f4f69ba602362605e500b4623",
+    "replay.log": "82237f1964a900142862fdaf7e4435e70152d889fc454d5d091c864391b65744",
+    "replay_receipt.json": "f5751542d681cff40b6f56e39b9f03192fcea7fe5cfd4475c4dd662dcb8efb0f",
+    "slots_driver.py": "dd4b0865539ab5993ba8fc30f038912efac277a73536b4cf302a0f61a930f2f6",
+    "slots_receipt.json": "35925fe9ae36abe64071266e1a3dcee3c56e50ea26ac8cf0b0237a3f10a9f5c3",
+    "slots_verify.log": "d90565ad847384c38e3b57fc4648715085dfc4a4898d07129cdef65f52fd5eed"
+  }
+}
