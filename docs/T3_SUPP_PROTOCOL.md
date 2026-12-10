@@ -90,7 +90,7 @@ python scripts/t3_supp_analysis.py --plan artifacts/t3_supp/final_plan.json --sc
 
 **What the runner requires of the checkpoints:**
 
-- **Index files:** the original format, with stages still called `main` and `ablation`, `expected` equal to the number of rows, and `pass: true`. `t2v3/handoff.py` cannot write the new-seed index, because it accepts only the original seeds.
+- **Index files:** the original format, with stages still called `main` and `ablation`, `expected` equal to the number of rows, and `pass: true`. `tools/t2_supp_index.py` writes the new-seed indexes.
 - **Configuration:** each checkpoint's configuration hash must equal the one in T2's matrix.
 - **Reuse:** the twelve original checkpoints must be the exact files T2 declared.
 - **Pairing:** within a seed, all four groups must start from the same weights, and every run must share the case bank and projection.
