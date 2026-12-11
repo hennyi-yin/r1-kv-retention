@@ -190,9 +190,11 @@ def fit(features, output):
                         "coef": clf.coef_.tolist(), "intercept": clf.intercept_.tolist(), "iterations": int(clf.n_iter_[0])}
     # A single train-only label shuffle can accidentally rank the true held-out
     # labels despite near-constant probabilities. Preserve it above, but never
-    # interpret its AUC as a calibrated null. For a real end-to-end null, shuffle
+    # interpret its AUC as a calibrated null. For a GLOBAL label-null diagnostic, shuffle
     # both train and held-out labels independently within context, refit BOTH
     # nested probes, and retain every replicate rather than selecting a seed.
+    # This destroys the baseline RMS/structure signal too: it is NOT a
+    # conditional test of additional projection information given that baseline.
     null_rng = np.random.default_rng(SEED + 2)
     null = []
     transformed = {}
@@ -227,10 +229,13 @@ def fit(features, output):
            "probe_hyperparameters": {"C": 1, "solver": "lbfgs", "class_weight": "balanced", "threshold": .5,
                                      "max_iter": 2000, "tuning": "none; scaler and probes fit on train only"},
            "sklearn": sklearn.__version__, "metrics": scores, "paired_differences": paired,
-           "interpretation_limit": "Information decodability is not evidence that the RL policy exploits it or improves EM.",
+           "interpretation_limit": "Observed AUC differences and context-bootstrap intervals are descriptive, conditional on the fixed training bank and fitted probes. The global label-null diagnostic is not a conditional incremental test beyond RMS/structure. Decodability does not establish RL use or improved EM.",
            "train_only_shuffle_warning": "Single train-only shuffled-label AUC is not a calibrated null; all original results retained.",
            "permutation_null": {"repetitions": 199, "both_train_and_development_labels_shuffled_within_context": True,
-                                "primary_auc_increment_p_mc": (1 + sum(r["increment"] >= paired["auc"]["full_minus_legacy"] for r in null)) / 200,
+                                "global_label_null_diagnostic_p_mc": (1 + sum(r["increment"] >= paired["auc"]["full_minus_legacy"] for r in null)) / 200,
+                                "statistic": "full_minus_legacy_mean_context_auc",
+                                "null_scope": "Both-split within-context label shuffles destroy all feature-label association, including the RMS/structure baseline relationship.",
+                                "conditional_increment_test": False,
                                 "full_auc_mean": float(np.mean([r["full"] for r in null])), "replicates": null},
            "models": models, "context_metrics": context_scores, "driver_sha256": sha(Path(__file__))}
     dump(output, out); print(json.dumps({"metrics": scores, "paired_differences": paired}, indent=2), flush=True)

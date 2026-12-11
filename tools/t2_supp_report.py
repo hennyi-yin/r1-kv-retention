@@ -16,8 +16,18 @@ def read(name): return json.loads((ART / name).read_text(encoding="utf-8"))
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def probe_diagnostic(probe):
+    null = probe["permutation_null"]
+    if "primary_auc_increment_p_mc" in null or null.get("conditional_increment_test") is not False:
+        raise ValueError("Relabel the global label-null diagnostic before reporting; it is not an incremental test")
+    return {"global_label_null_diagnostic_p_mc": null["global_label_null_diagnostic_p_mc"],
+            "null_scope": null["null_scope"], "conditional_increment_test": False,
+            "interval_scope": "Descriptive context-bootstrap interval conditional on the fixed training bank and fitted probes; not refit or RL-seed uncertainty."}
+
+
 def main():
     probe, power, budget, matrix = (read(x) for x in ["probe.json", "power.json", "budget.json", "training_matrix.json"])
+    diagnostic = probe_diagnostic(probe)
     names = ["structure", "legacy_rms_structure", "projection_only", "full", "projection_permuted"]
     labels = ["Structure", "RMS + structure", "Projection only", "Full", "RMS + shuffled\nprojection"]
     fig, ax = plt.subplots(figsize=(9, 4))
@@ -51,8 +61,11 @@ def main():
     for name in probe["metrics"]:
         m = probe["metrics"][name]; lines.append(f"| {name} | {m['auc']:.6f} | {m['balanced_accuracy']:.6f} |")
     d = probe["paired_differences"]["auc"]
-    lines += ["", f"Full-minus-legacy AUC: {d['full_minus_legacy']:.6f}; paired context CI {d['ci95_context_bootstrap']}.",
-              "The train-only shuffled-label probe is retained but is not a calibrated null. Both-split permutation results are in probe.json.",
+    lines += ["", f"Observed full-minus-legacy AUC: {d['full_minus_legacy']:.6f}; descriptive paired context 95% CI {d['ci95_context_bootstrap']}.",
+              diagnostic["interval_scope"],
+              f"Global label-null diagnostic: Monte Carlo p={diagnostic['global_label_null_diagnostic_p_mc']:.3f} from 199 both-split within-context label shuffles (minimum resolution 1/200).",
+              "These shuffles also destroy the RMS/structure baseline relationship. This number is NOT a calibrated conditional test of projection information beyond RMS/structure; no conditional incremental p-value is claimed.",
+              "The train-only shuffled-label probe is retained but is not a calibrated null. All original both-split label-shuffle replicates are retained in probe.json.",
               "", "## Planning power (not observed performance)", "",
               "| Cases | Paired seed SD | True effect each | Test power C1 | Test power C2 | Test power C3 | Both shock comparisons | All three |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -70,6 +83,7 @@ def main():
     lines += ["", "Total includes an optional full development evaluation plus 25% reserve. This is a forecast, not reserved GPU time.", ""]
     (ART / "tables.md").write_text("\n".join(lines), encoding="utf-8")
     receipt = {"scope": "probe observations and planning sensitivity; no supplementary final opened",
+               "probe_interpretation": diagnostic,
                "inputs_sha256": {n: sha(ART / n) for n in ["probe.json", "power.json", "budget.json", "training_matrix.json"]},
                "outputs_sha256": {n: sha(ART / n) for n in ["probe_auc.png", "power_sensitivity.png", "training_matrix.csv", "tables.md"]},
                "driver_sha256": sha(Path(__file__))}
