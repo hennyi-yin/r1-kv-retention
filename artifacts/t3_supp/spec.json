@@ -1,0 +1,71 @@
+{
+  "spec_id": "t3-supp-v1",
+  "status": "proposed; frozen when T2 fixes final.cases and the team accepts",
+  "scope": "Supplementary Task P experiment: new shock trajectories and new cases. The original final experiment is unchanged.",
+  "trajectory_rule": {
+    "prefix_tokens": 1024,
+    "chunk_tokens": 64,
+    "high": 512,
+    "shapes": {
+      "twin": {
+        "pattern": [
+          256,
+          256,
+          512,
+          512,
+          256,
+          256
+        ],
+        "start_chunks": [
+          4,
+          6,
+          8
+        ]
+      },
+      "stair": {
+        "pattern": [
+          384,
+          384,
+          256,
+          256,
+          256
+        ],
+        "start_chunks": [
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    "shape_meaning": {
+      "twin": "two drops to 256 with a recovery between them",
+      "stair": "one drop in two steps, 512 to 384 to 256, then recovery"
+    },
+    "start_rule": "Per shape. Earliest start: the first chunk where every reduced capacity forces an eviction. Latest start: the last one that leaves two chunks at 512 after the pattern. Middle start: their midpoint, rounded down. Every other chunk has capacity 512.",
+    "match_rule": "All six equal fixed_448, early_drop, late_drop and id_shock in nominal budget (458752, tokens x capacity), with minimum 256 and maximum 512 as in the shocks.",
+    "selection": "Fixed by rule before any policy was run on them. No trajectory may be added, dropped or reweighted after a result is seen.",
+    "primary_estimand": "Equal-weight mean over the six trajectories."
+  },
+  "data": {
+    "task_id": "synthetic_priority",
+    "prompt_version": "synp-v3-qwen3-nonthinking-code-cue",
+    "markers": "default",
+    "generator": "scripts/t2v3/tasks.py, unchanged",
+    "development": {
+      "split": "validation",
+      "first_index": 300,
+      "cases": 96,
+      "use": "engineering checks, runtime and power estimates only; never checkpoint selection or training"
+    },
+    "final": {
+      "split": "final",
+      "first_index": 300,
+      "allowed_cases": [
+        192,
+        384
+      ],
+      "cases": null,
+      "use": "generated once, after cases is fixed; results are opened once, after every planned run"
+    }
+  }
+}
