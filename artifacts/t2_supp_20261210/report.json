@@ -1,0 +1,22 @@
+{
+  "scope": "probe observations and planning sensitivity; no supplementary final opened",
+  "probe_interpretation": {
+    "global_label_null_diagnostic_p_mc": 0.005,
+    "null_scope": "Both-split within-context label shuffles destroy all feature-label association, including the RMS/structure baseline relationship.",
+    "conditional_increment_test": false,
+    "interval_scope": "Descriptive context-bootstrap interval conditional on the fixed training bank and fitted probes; not refit or RL-seed uncertainty."
+  },
+  "inputs_sha256": {
+    "probe.json": "ee240518ef60c02a30a3c77062cacefed8c3a36f7ad2ef64b2e5baa182e1c5ab",
+    "power.json": "39faf38f07c747f39fe738eee5f57bed8580edf739d756842e107a80044bf723",
+    "budget.json": "16250e08fa35dd6a1a897098d323ff1685ae43eddbf170034da33bb9b12916ae",
+    "training_matrix.json": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09"
+  },
+  "outputs_sha256": {
+    "probe_auc.png": "d9415e69cfa2128a421efb30fd47a82fbc0cab33f7aa625fe8b0c93bcb09bbcd",
+    "power_sensitivity.png": "c87f6e1e164ed7b209777bbad3480af8385ed8100039c1653df0718eb0f0c971",
+    "training_matrix.csv": "af231c19e5430cc281a37bf870dafee9552f5791cf48734b30b7b8c700c8d960",
+    "tables.md": "c5d9655ac05e4566b1dc71a332acf2c0a585b65ccdde4411a7f0d5403bab8353"
+  },
+  "driver_sha256": "f9489cef48ea5fe603a96dccb76e5741a1e77b4c96729f0c391e95616e904c99"
+}

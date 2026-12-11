@@ -1,0 +1,38 @@
+{
+  "scope": "representation information, common unpruned prefix state; not online policy efficacy",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "model_assets_match_training": true,
+  "device": "mps",
+  "precision": "bf16",
+  "torch": "2.7.0",
+  "transformers": "4.57.6",
+  "feature_reductions": "original FP32 feature functions on CPU, archived fixed projection",
+  "cache_state": "full 1024-token prefix, causal trunk, capacity feature 448, delta 0",
+  "prefix_only": true,
+  "query_tokens_fed": 0,
+  "final_cases_accessed": false,
+  "contexts": {
+    "train": 256,
+    "development": 96
+  },
+  "block_rows": 20416,
+  "model_parameter_hash": "4fb0feb9f4149c52f96cdc7f1e8fa91f22c5957ae5472fc1b93b413d60fb10bd",
+  "model_weights_unchanged": true,
+  "projection_sha256": "d3c7aadc6e651d7f8ab58a9cc194e015604a029cddc0b7b589890b7de5f626a9",
+  "features_sha256": "f6f0c1db95e28075770996a5fa491fe77c2ff4bd55950dc344e273d738d7bac5",
+  "seconds": 182.92254379112273,
+  "extractor_driver_sha256": "a994e13ec20dbd917559fda2bf41faa3cce82d1ec88673b6d03045ef744b0fea",
+  "bound_feature_sources_sha256": {
+    "scripts/t2v3/features.py": "a91366d3c0b6c7cd738619723ae51ce6d5bff9be3e2ecf0d5c7793468112328d",
+    "scripts/t2/block_ops.py": "59af3452781e09496d1d3a52ed5a10b13a4727789d9ffff5bb8c4776a743fca2",
+    "scripts/t2v3/tasks.py": "a4af4d818913a58520db947ade2bf93f5afdaaa63e2714173dae5210ae6e69c9"
+  },
+  "inputs_sha256": {
+    "artifacts/t3_taskp/data/train/synp-v3-qwen3-nonthinking-code-cue/inputs.jsonl.gz": "a1b33a99c71cb13b9e220092e53c5bbcad6f393b16eff4f838b8382a4c86ff9d",
+    "artifacts/t3_taskp/data/train/synp-v3-qwen3-nonthinking-code-cue/labels.jsonl.gz": "6c639dd3f1d46d45d022c3e0394fe3ddafbd2ddcf766f9ce170595e235d14602",
+    "artifacts/t3_taskp/data/train/synp-v3-qwen3-nonthinking-code-cue/manifest.json": "ea0a761fddb8ed37c71db83260c9699082d075a7331a282cc4d1e79bbb7d2762",
+    "artifacts/t3_supp/data/development/inputs.jsonl.gz": "771d10d93df6956f2d3761fd41a91834e7b106bd0c6d78f6354920f7b82c7b03",
+    "artifacts/t3_supp/data/development/labels.jsonl.gz": "383f913c3b537aa44b807e0caa35f96101b206d759270b85a880a89320e0f772",
+    "artifacts/t3_supp/data/development/manifest.json": "adbe84465f33c7da517eeaf564b5ca1dc319fade7d75d2e3ae1db529cabb8b51"
+  }
+}

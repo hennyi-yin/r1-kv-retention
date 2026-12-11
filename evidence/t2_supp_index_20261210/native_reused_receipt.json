@@ -1,0 +1,18 @@
+{
+  "scope": "Original twelve real runs only; NOT twenty new training runs",
+  "pass": true,
+  "seconds": 94.072,
+  "counts": {
+    "main": {
+      "expected": 9,
+      "complete_real_runs": 9,
+      "pass": true
+    },
+    "ablation": {
+      "expected": 3,
+      "complete_real_runs": 3,
+      "pass": true
+    }
+  },
+  "issues": []
+}

@@ -1,0 +1,480 @@
+{
+  "schema_version": "t2-t3-prefix-v3",
+  "trainer_version": "group-loo-prefix-v3.1",
+  "stage": "main",
+  "expected": 9,
+  "checkpoints": [
+    {
+      "run_id": "v3-main-fixed-s7917",
+      "checkpoint_id": "v3-main-fixed-s7917-best",
+      "training_setting": "fixed",
+      "policy_seed": 7917,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s7917\\best.pt",
+      "checkpoint_sha256": "30b0b6c4366382119ef8fba4180397718c6db60b97163a80768062b18a3a0713",
+      "config_sha256": "36f7dd33f72ffa3128974c8d60c5176094a082b4ca6ffe652860a450c9fe6d6a",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s7917\\initial.pt",
+      "initial_checkpoint_sha256": "569d1ffcc1a7a15af003d5fc6f6bce35e7366e2fd2bd0b7e4bf7d6710c64fcf1",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s7917\\final.pt",
+      "final_checkpoint_sha256": "dd9e67a0d752a79c00ad66b2b07055356e918fe694bc1553b8b2eb9d50cc384f"
+    },
+    {
+      "run_id": "v3-main-fixed-s15511",
+      "checkpoint_id": "v3-main-fixed-s15511-best",
+      "training_setting": "fixed",
+      "policy_seed": 15511,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s15511\\best.pt",
+      "checkpoint_sha256": "19f73d198676aeb834002bd456c8b89da450bec2e5a4818bef8baaea1b565494",
+      "config_sha256": "b4341bdb24918bd57974a8cff476f9f40771078d5de55c812897f8c522c0d99c",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s15511\\initial.pt",
+      "initial_checkpoint_sha256": "2eb2c9e8639c494bf533bb197bb4438a5cc32546d6a9fd34c6e976cdc6afd3d1",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s15511\\final.pt",
+      "final_checkpoint_sha256": "7d662054ac94b50b519250fe58b6b1d4afdf94688850cae03777defb71bc973d"
+    },
+    {
+      "run_id": "v3-main-fixed-s29009",
+      "checkpoint_id": "v3-main-fixed-s29009-best",
+      "training_setting": "fixed",
+      "policy_seed": 29009,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s29009\\best.pt",
+      "checkpoint_sha256": "98765b968ec7101b17528b849431dfce8709b279b4a6677376d2d710b180bf47",
+      "config_sha256": "99e8b9a658537823d61fd277a076a4b8ec9b1f3f79eff4b1333d75ecce617a2c",
+      "selection_update": 32,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s29009\\initial.pt",
+      "initial_checkpoint_sha256": "fc3b09528658d4af6c4f7536f55e0403fc9dd60679b4c2e0facbed15fa6081a7",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-fixed-s29009\\final.pt",
+      "final_checkpoint_sha256": "626120a901ca97097703bc4aefe88e6c453248218de9641f92967586eb645f9a"
+    },
+    {
+      "run_id": "v3-main-episode_random-s7917",
+      "checkpoint_id": "v3-main-episode_random-s7917-best",
+      "training_setting": "episode_random",
+      "policy_seed": 7917,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s7917\\best.pt",
+      "checkpoint_sha256": "97f6a1ee4c75c9d553c1f2f5044e5588c2ea13134aaead2872311c523c2d4f9b",
+      "config_sha256": "95a069c62af61df7fcbddba3090e67a4c9fd68dcdf1efd2a73968fd427959df0",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s7917\\initial.pt",
+      "initial_checkpoint_sha256": "5fb12e0fc09cd6ad646ebab52d18642699bba4f77ca89cd170161cdcf633dab3",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s7917\\final.pt",
+      "final_checkpoint_sha256": "5066b9cb87791eb7d2cb443a6781c130c3f4795c48a25dba383f71cc5b437bd3"
+    },
+    {
+      "run_id": "v3-main-episode_random-s15511",
+      "checkpoint_id": "v3-main-episode_random-s15511-best",
+      "training_setting": "episode_random",
+      "policy_seed": 15511,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s15511\\best.pt",
+      "checkpoint_sha256": "67a20ad163021b0ff0d3fd4bce0d383fd3b7dc146aefa7b7190c917be64c1d55",
+      "config_sha256": "94d0840a5ae65ccddbbe2aa970d0b18b2b34989fe7bb686407dcf9e463a2bd1f",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s15511\\initial.pt",
+      "initial_checkpoint_sha256": "100316724c9f573974a6b97f8b895880352035f7d48d8e828497b919ee96d8dc",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s15511\\final.pt",
+      "final_checkpoint_sha256": "0b2cc0e9bc215f6a092e356bb50f9161dbde885369420afc2f7a637605e22a13"
+    },
+    {
+      "run_id": "v3-main-episode_random-s29009",
+      "checkpoint_id": "v3-main-episode_random-s29009-best",
+      "training_setting": "episode_random",
+      "policy_seed": 29009,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s29009\\best.pt",
+      "checkpoint_sha256": "ace5fd3f82c3c0aaaf451ed934495ee8fab115d4efdb1fe918416dedcbf924b1",
+      "config_sha256": "23c37c546e922235336731c63afd8e323ee94341a5e2cf80ce43153c576653cf",
+      "selection_update": 32,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s29009\\initial.pt",
+      "initial_checkpoint_sha256": "52363646e5d38d7e4465b6f48f258d259b55eed11bf07c10a1218e8b86e0d335",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-episode_random-s29009\\final.pt",
+      "final_checkpoint_sha256": "621bfcf16349b05ff02bdb902bffa7f0a3f6a50ef756fc51a20b8f575f4058c7"
+    },
+    {
+      "run_id": "v3-main-shock-s7917",
+      "checkpoint_id": "v3-main-shock-s7917-best",
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s7917\\best.pt",
+      "checkpoint_sha256": "02f085206aa199692afc1b5d56c0b0c75f7057cbb6fdcdd9606ab0f7245d6f5a",
+      "config_sha256": "f4cf8678920e50ebaf4640a9dcc73d0c21ba93eb4dfc6a3885808a4ec095afc2",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s7917\\initial.pt",
+      "initial_checkpoint_sha256": "7a886fb072df885557b450276fcff18566581e584157d0cdd5cb31a00210f643",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s7917\\final.pt",
+      "final_checkpoint_sha256": "ba95dd4815dff7d0cbd0163ea853d0ca4358ceb6c66ec332a1b94aaa8d9e96d1"
+    },
+    {
+      "run_id": "v3-main-shock-s15511",
+      "checkpoint_id": "v3-main-shock-s15511-best",
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s15511\\best.pt",
+      "checkpoint_sha256": "d9f857c248e0474e9f99eaeada62614ac297ef6edfc4232cb7e06b7a3f27d7c2",
+      "config_sha256": "96fbf8a0106dd796200434cb0e64fa53fc14a1076efd354ac7f1f1df54a0b823",
+      "selection_update": 8,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s15511\\initial.pt",
+      "initial_checkpoint_sha256": "ad8790fc1e3679b91e7391b0524c5bc04ac6a8a8b8475b3733afe5eb6c2b9bae",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s15511\\final.pt",
+      "final_checkpoint_sha256": "0bd8eb9b26c0cb091c05253982be1966d03a5b16a2e951acee93a9f66f0fa466"
+    },
+    {
+      "run_id": "v3-main-shock-s29009",
+      "checkpoint_id": "v3-main-shock-s29009-best",
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "status": "complete",
+      "issues": [],
+      "checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s29009\\best.pt",
+      "checkpoint_sha256": "825d6668e86e837a8f7732d7f45b038d3f9567b4eaef16ec8196a8fb0a0d79f5",
+      "config_sha256": "98a36682b9facb3da35e33f15cadd438c34a9a7d9207e4be3217fe7170dff37b",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s29009\\initial.pt",
+      "initial_checkpoint_sha256": "812039cadfbf1e739d6f7ef51a3fc9ac14879e7cbd8f694736b16b108fa6eac6",
+      "final_checkpoint_path": "Z:\\Users\\kaffy\\Documents\\RL\\Project\\r1-kv-retention-t2-b5-20261209\\results\\t1_formal_v31_20261207\\runs\\v3-main-shock-s29009\\final.pt",
+      "final_checkpoint_sha256": "0506eed5012157929a1eac2f60cb8388628c2bbae7c14ae5b90328f4343b62a8"
+    }
+  ],
+  "complete_real_runs": 9,
+  "consistent_environment_source_bank_projection": true,
+  "paired_initialization": true,
+  "cohort_audit": {
+    "schema": "t2-supp-index-audit-v1",
+    "origin": "reused",
+    "matrix_sha256": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+    "index_driver_sha256": "9a6031e3636ac96af0ca9fc815b8e82d581470a5ed55f644fa3e868c6ac678cb",
+    "training_sources": {
+      "scripts/t2/__init__.py": "a3f918591b49dc32ebb5f42405502c597d823f6f9d6cfc59ab78fd6c362cb69e",
+      "scripts/t2/audit.py": "522404e9c38200b112d35f89ff4daf54d5fa94a73546d56df66c0f23a41a165a",
+      "scripts/t2/backends.py": "a61786415c2727e03e5ff08e16a2d5a0f381327bb19db7adfdbdb66774f7e42d",
+      "scripts/t2/block_ops.py": "59af3452781e09496d1d3a52ed5a10b13a4727789d9ffff5bb8c4776a743fca2",
+      "scripts/t2/eviction.py": "8e18d2519ec4cd7e4564d338c00d543c9c8eb351dc3c3c31fe9d80fd58b8fd32",
+      "scripts/t2/policy.py": "3480943425b3b40736616dc5c69f956cc15b702233bebde9703d985c840e6749",
+      "scripts/t2/protocol.py": "8fa221f1686ecfcc0c651d63849c994855401805aaeca01e5d7d6a5a34f179e6",
+      "scripts/t2/trainer.py": "60723184c17a3cd33963fe891bc7086885dca37f63155a053aefb97348f7ae1c",
+      "scripts/t2v2/__init__.py": "9f99bac5bb11029e00704fd1570761bcabf090bd76859d7bbbef10d0fdb8d477",
+      "scripts/t2v2/backend.py": "3375402e5ad00554e51598b02482c721a5bc0f7374fb411a52c71a504997741a",
+      "scripts/t2v2/contract.py": "8836656f95a7f4cf5622bfa8168e7f980f32f01b14395679e17800ee933f74e8",
+      "scripts/t2v2/handoff.py": "5f96eddb3f159faf4665c019a93fb3e9d473dda4cd16aff9f462bf58d63946cd",
+      "scripts/t2v2/runtime.py": "0038211ef32c1c00ebd8377420410beb20d406676d11db21e4fd4eca2b670ac4",
+      "scripts/t2v2/tasks.py": "1be5643a6b17392406e58cccfe78aaa7e7266ccc9fa0c6226797fdfc94fef415",
+      "scripts/t2v2/training.py": "09a2efc2718361ed902e15824da0d184b89ae9ea1b56e0ed42a6a7daff25262c",
+      "scripts/t2v3/__init__.py": "f308c7d6663e7f070abee2720558bbe5817b2264d62cc1ad15a5482ca23cc67d",
+      "scripts/t2v3/acceptance.py": "d5e5c15485bd8259552dd54b66bbd6fc6efd381c81f0f5c99de0d8e23061ea38",
+      "scripts/t2v3/audit.py": "39d24ba18c1a550dd4f9e280144d130b23cb036a9696018c2011a909edb18849",
+      "scripts/t2v3/contract.py": "28ab2e5983d1a1b60222da8890b5bf5ef855c2a6ab19ff6a6a92c3aa8e97c0cc",
+      "scripts/t2v3/cpu_backend.py": "a2a9568abd3b117c86c294474400c5090accb1a4ce6847f6d5d1e1f3aaeb1d5e",
+      "scripts/t2v3/data.py": "c22e1c71f5f2d1451ba59aff2cc6f1065c2bf37a238e34b0ab696c42ca303d50",
+      "scripts/t2v3/evaluation.py": "6bbdc09bdc53020f41031c719c35733675e2e2b02446b83c01c4aab64cd5cf90",
+      "scripts/t2v3/execution.py": "e4811c9f313dacc16015d79d4e11441e0f0748f8cc74f45d5df3d7c466c761ca",
+      "scripts/t2v3/features.py": "a91366d3c0b6c7cd738619723ae51ce6d5bff9be3e2ecf0d5c7793468112328d",
+      "scripts/t2v3/freeze.py": "920dd9564e08170779b17843e651cb3319de0927e8a3c1e6955e681e00be9686",
+      "scripts/t2v3/handoff.py": "137b4dfce6413845537c475527c6f1bcd677a52287a40e761799468936643754",
+      "scripts/t2v3/objective.py": "846fe2062ee19ef09f759f72630c2a76be797acd4193058339aa8b87d603b0af",
+      "scripts/t2v3/policy.py": "5c0e7e6890d3dd322668964d94db3d4db6c3844129417594e358ba9b663c1c91",
+      "scripts/t2v3/rollout.py": "a74b36025b13366af46ae6a627bade2ad3f4faabd9419640cd3293c1acca85a5",
+      "scripts/t2v3/runtime.py": "10e0d7b746f9bdf2a2464bee3cc2f329538c6604d3b106abd2557c92da200233",
+      "scripts/t2v3/storage.py": "3f51584965f52d26f07188150ac56def6832cda68a37da7ef0e9124d2ea34b4d",
+      "scripts/t2v3/task_adapter.py": "e51e74d67baf7d0dc81c103573c917aa89f7d151f697e9e8ccba261f75ac1679",
+      "scripts/t2v3/tasks.py": "a4af4d818913a58520db947ade2bf93f5afdaaa63e2714173dae5210ae6e69c9",
+      "scripts/t2v3/training.py": "9ac0ca3ce928b876423de16d690f92720041abb7255388614c2387f7351df525",
+      "scripts/t1/__init__.py": "7c95f58add29c0f1495c86fda18a41b79b7179d51adf1c6984b6ae9f72f18f41",
+      "scripts/t1/gates.py": "e9f5681d6ca105cb5c72e7cd9fb21f806daa14f00a3982e1ea8d4a4b7d3dda09",
+      "scripts/t1/policies.py": "112100e3ffc91c1640e7fbb32cc720b76f80259044fb805adaa7cb0023647729",
+      "scripts/t1/queue.py": "cd87be623f4ac7c7f1f04ab5985fa96993137c7742c3cd4a5a08bec743d91c01",
+      "scripts/t1/runtime.py": "d82679f04783e23ba27da7b0c3fe7a0ac3dc7686b5981b3f7a02095657bc9740",
+      "scripts/t1/schedules.py": "44dd3fc92d07f03eab6a9f89f80c4ba5401b156ec70f6853900766cdd2402190",
+      "scripts/t3/__init__.py": "213f4e2f23843112a7807ce67237045406a414576ee0a03624a5c602b4fa74b9",
+      "scripts/t3/analysis.py": "327e3ca432afc15ba93964585f95ceee478135515051f3f53d48367db8d23e32",
+      "scripts/t3/baselines.py": "1d2e54f6c9b1608fba66f1861df287df491d4104dca532fc9bb427607e4a5465",
+      "scripts/t3/common.py": "8a4b3e09feb9039c91c11b71f01f6e821e9e896b5d2a882d1627518ed186b390",
+      "scripts/t3/data.py": "99999c946bff85d607a6ffc4e64d60c53a9ab0b3ea6ecce115cc94eb1000eccc",
+      "scripts/t3/freeze.py": "6dd191fa8267d8effc8981faa23ea284f8d8179444a768abf458c73b28335273",
+      "scripts/t3/matrix_run.py": "4112305ee3eb9c18eb1b6aa19cff184268911edac6fe48648e554fdc047f89ab",
+      "scripts/t3/policy.py": "d6d78ec885ad8d680973a4b62a974dd93fd0beb34cdfe0f7aed03978276907fc",
+      "scripts/t3/runtime.py": "842e03ec043939cd1cc3c43ac686b6ae000dd9c36a36ffcd499bc5b5253c75b9",
+      "scripts/t3/schedules.py": "63af85e37e1090539d462c4ad72513130732ef891f9c316faf02916677aecca2",
+      "scripts/t3/scoring.py": "034445ce4f0996964a5699a16fd11e0ffb1a5f0985868f4185d7ea8aa172cde7",
+      "scripts/r1_common.py": "960dfbed7efa9e190a248d9415ca1252c0b86d2cc5661905bf09b4096049ac6a",
+      "scripts/r1_feasibility.py": "d14433406a412ea2110933a85a65d96291e8819a8272fe769aa2b7138704796a",
+      "scripts/t2v3_run.py": "c9feeb116fae930801f4d33f77932641234302b269036dbb95eb56f3ef744367",
+      "scripts/t1_native.py": "49fc81a68bced8b9a709752340c85266dbb20e0e94d169bcadffc7df577067d9",
+      "scripts/t3_run.py": "ba4cf7e02bcdedd441a1ba8ba477ef1c328bca91bcaee2db907bbe77d18c9181",
+      "scripts/t3_taskp.py": "11a95b87337d1cacff0ea95fa244ee8ce936409ec94ba6096ec4ad398cda8d48"
+    },
+    "expected_runs": 12,
+    "initial_pairing": {
+      "7917": {
+        "runs": [
+          "v3-main-fixed-s7917",
+          "v3-main-episode_random-s7917",
+          "v3-main-shock-s7917",
+          "v3-ablation-shock-s7917"
+        ],
+        "four_groups_identical_initial_weights": true
+      },
+      "15511": {
+        "runs": [
+          "v3-main-fixed-s15511",
+          "v3-main-episode_random-s15511",
+          "v3-main-shock-s15511",
+          "v3-ablation-shock-s15511"
+        ],
+        "four_groups_identical_initial_weights": true
+      },
+      "29009": {
+        "runs": [
+          "v3-main-fixed-s29009",
+          "v3-main-episode_random-s29009",
+          "v3-main-shock-s29009",
+          "v3-ablation-shock-s29009"
+        ],
+        "four_groups_identical_initial_weights": true
+      }
+    },
+    "issues": [],
+    "pass": true,
+    "supplementary_freeze_sha256": null,
+    "gate_sha256": null
+  },
+  "pass": true
+}

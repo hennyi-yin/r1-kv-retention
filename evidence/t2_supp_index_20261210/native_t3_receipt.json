@@ -1,0 +1,44 @@
+{
+  "scope": "PR22 consumer reads actual original-run indexes from new T2 audit tool; no new training",
+  "reviewed_head": "640d8aaacef25cd6288cf7c238d778f0e7e3abb2",
+  "pass": true,
+  "checkpoint_report": {
+    "resolved": 12,
+    "pending": [
+      "ablation:shock:s1833216338:best",
+      "ablation:shock:s2028297465:best",
+      "ablation:shock:s260995943:best",
+      "ablation:shock:s90518592:best",
+      "ablation:shock:s980189404:best",
+      "main:episode_random:s1833216338:best",
+      "main:episode_random:s2028297465:best",
+      "main:episode_random:s260995943:best",
+      "main:episode_random:s90518592:best",
+      "main:episode_random:s980189404:best",
+      "main:fixed:s1833216338:best",
+      "main:fixed:s2028297465:best",
+      "main:fixed:s260995943:best",
+      "main:fixed:s90518592:best",
+      "main:fixed:s980189404:best",
+      "main:shock:s1833216338:best",
+      "main:shock:s2028297465:best",
+      "main:shock:s260995943:best",
+      "main:shock:s90518592:best",
+      "main:shock:s980189404:best"
+    ],
+    "paired_seeds": [
+      7917,
+      15511,
+      29009
+    ],
+    "distinct_training_sources": 1
+  },
+  "jobs": 651,
+  "baselines": [
+    "sink_recent",
+    "k_norm",
+    "random",
+    "position_prior"
+  ],
+  "seconds": 1.190999999999974
+}

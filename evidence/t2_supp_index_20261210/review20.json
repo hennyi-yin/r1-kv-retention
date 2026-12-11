@@ -1,0 +1,22 @@
+{
+  "reviewed_head": "1512d9d3ff8b9ae9808403da09085a825224086b",
+  "trajectory_checks": {
+    "six": true,
+    "distinct": true,
+    "nominal_budget_matches_fixed_448": true,
+    "range_256_512": true,
+    "unseen": true,
+    "unseen_residency": true,
+    "distinct_residency": true,
+    "ends_recovered": true,
+    "every_reduced_chunk_evicts": true,
+    "starts_follow_rule": true
+  },
+  "regenerated_development_cases": 96,
+  "inputs_identical": true,
+  "labels_identical": true,
+  "overlap_other_published_contexts": 0,
+  "training_bound_sources_unchanged": true,
+  "training_bound_sources_count": 57,
+  "final_not_generated_or_frozen": true
+}

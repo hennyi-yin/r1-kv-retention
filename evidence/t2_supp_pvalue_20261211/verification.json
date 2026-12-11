@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-11",
+  "current_receipt_hash_inventory_verified": true,
+  "report_hash_inventory_verified": true,
+  "raw_probe_numeric_fields_and_199_replicates_unchanged": true,
+  "feature_npz_sha256": "f6f0c1db95e28075770996a5fa491fe77c2ff4bd55950dc344e273d738d7bac5",
+  "training_sources_unchanged": 57,
+  "supplementary_training_bindings_unchanged": [
+    "artifacts/t2_supp_20261210/training_matrix.json",
+    "artifacts/t2_supp_20261210/analysis_spec.json",
+    "artifacts/t3_supp/spec.json",
+    "tools/t2_supp_train.py",
+    "tools/t2_supp_design.py",
+    "tools/t2_supp_stats.py"
+  ],
+  "supplementary_final_generated_or_opened_here": false,
+  "merge_test_base": "7286ef16cfb0b4e2570b32632b0d4bfa7f4658dc",
+  "merge_test_clean": true,
+  "merge_test_tree_before_correction_commit": "973d4795187c8208c2c8e39c8c0b2c62fee6857d",
+  "tests": {
+    "targeted_passed": 29,
+    "targeted_failed": 0
+  },
+  "review_scope": "p=0.005 global-label-null relabel; original observed metrics, fit, configs, primary RL statistics and raw features retained"
+}

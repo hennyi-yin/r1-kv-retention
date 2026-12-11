@@ -1,0 +1,37 @@
+{
+  "schema": "t2-supp-budget-v1",
+  "hardware": "RTX 5070, Qwen3-1.7B BF16, 1024-token prefix, 48 updates",
+  "new_runs": 20,
+  "reused": 12,
+  "median_main_minutes": 35.715521846214926,
+  "median_masked_minutes": 22.631097129980724,
+  "original_final_seconds_per_job": 0.9249913652900409,
+  "options": [
+    {
+      "cases": 192,
+      "final_jobs": 41664,
+      "optional_full_dev_jobs": 9312,
+      "training_hours_median": 10.814805222385461,
+      "evaluation_hours": 10.70523340095674,
+      "total_hours_with_25pct_reserve": 29.890853693615547,
+      "slow_scenario_hours_with_25pct_reserve": 44.87005764239364
+    },
+    {
+      "cases": 384,
+      "final_jobs": 83328,
+      "optional_full_dev_jobs": 9312,
+      "training_hours_median": 10.814805222385461,
+      "evaluation_hours": 21.41046680191348,
+      "total_hours_with_25pct_reserve": 43.272395444811465,
+      "slow_scenario_hours_with_25pct_reserve": 63.676724309060305
+    }
+  ],
+  "selected_cases": 192,
+  "planning_ceiling_gpu_hours": 50,
+  "stop_new_computation_date": "2026-12-14 America/New_York",
+  "not_a_reservation": true,
+  "no_training_started": true,
+  "limits": "Non-exclusive historical GPU; new-trajectory timings unmeasured; no guarantee of wall-clock completion",
+  "training_ledger_sha256": "00cc4620cfdd0d80100eb25e5cb06081c322bfe29f9c89fbf9e9571a4b0363a1",
+  "final_ledger_sha256": "ff324f9f6f9d166b1e058b25fb2d1bdc2b9b3d5a520a185f73aac1c9d6360b70"
+}

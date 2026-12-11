@@ -1,0 +1,12 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 70%]
+........................................................................ [ 93%]
+....................                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_t2_v31_freeze.py::test_archive_is_checked_before_any_extraction[duplicate]
+  /opt/anaconda3/lib/python3.12/zipfile/__init__.py:1598: UserWarning: Duplicate name: 'run/manifest.json'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+308 passed, 1 warning in 55.15s
