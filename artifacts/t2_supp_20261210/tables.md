@@ -11,8 +11,11 @@
 | projection_permuted | 0.925722 | 0.860008 |
 | train_labels_permuted | 0.767478 | 0.700232 |
 
-Full-minus-legacy AUC: 0.052602; paired context CI [0.04406988411255588, 0.06144527021205494].
-The train-only shuffled-label probe is retained but is not a calibrated null. Both-split permutation results are in probe.json.
+Observed full-minus-legacy AUC: 0.052602; descriptive paired context 95% CI [0.04406988411255588, 0.06144527021205494].
+Descriptive context-bootstrap interval conditional on the fixed training bank and fitted probes; not refit or RL-seed uncertainty.
+Global label-null diagnostic: Monte Carlo p=0.005 from 199 both-split within-context label shuffles (minimum resolution 1/200).
+These shuffles also destroy the RMS/structure baseline relationship. This number is NOT a calibrated conditional test of projection information beyond RMS/structure; no conditional incremental p-value is claimed.
+The train-only shuffled-label probe is retained but is not a calibrated null. All original both-split label-shuffle replicates are retained in probe.json.
 
 ## Planning power (not observed performance)
 

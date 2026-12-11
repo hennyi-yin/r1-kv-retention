@@ -108,12 +108,11 @@
       ]
     }
   },
-  "interpretation_limit": "Information decodability is not evidence that the RL policy exploits it or improves EM.",
+  "interpretation_limit": "Observed AUC differences and context-bootstrap intervals are descriptive, conditional on the fixed training bank and fitted probes. The global label-null diagnostic is not a conditional incremental test beyond RMS/structure. Decodability does not establish RL use or improved EM.",
   "train_only_shuffle_warning": "Single train-only shuffled-label AUC is not a calibrated null; all original results retained.",
   "permutation_null": {
     "repetitions": 199,
     "both_train_and_development_labels_shuffled_within_context": true,
-    "primary_auc_increment_p_mc": 0.005,
     "full_auc_mean": 0.4991762534598689,
     "replicates": [
       {
@@ -1310,7 +1309,11 @@
         "full": 0.5080798050200971,
         "increment": 0.0005788372436541511
       }
-    ]
+    ],
+    "global_label_null_diagnostic_p_mc": 0.005,
+    "statistic": "full_minus_legacy_mean_context_auc",
+    "null_scope": "Both-split within-context label shuffles destroy all feature-label association, including the RMS/structure baseline relationship.",
+    "conditional_increment_test": false
   },
   "models": {
     "structure": {
@@ -5872,5 +5875,13 @@
       "log_loss": 0.6928407427488202
     }
   ],
-  "driver_sha256": "a994e13ec20dbd917559fda2bf41faa3cce82d1ec88673b6d03045ef744b0fea"
+  "driver_sha256": "a994e13ec20dbd917559fda2bf41faa3cce82d1ec88673b6d03045ef744b0fea",
+  "interpretation_revision": {
+    "date": "2026-12-11",
+    "parent_commit": "209e5531fa7e8f687214d13c40dc68c8bb771e53",
+    "original_probe_sha256": "6cf4b091771a20c7ddddc7381216410fb8096cb085feab343a7ceb8ccbeb8866",
+    "scope": "Metadata relabel only; original execution driver_sha256 retained, no extraction or probe refit.",
+    "relabel_driver_sha256": "a58802175eec508cfa34f0967bcd08977d1d1ffea24481789921f92594781ec5",
+    "withdrawn_interpretation": "Calibrated conditional incremental significance beyond RMS/structure."
+  }
 }

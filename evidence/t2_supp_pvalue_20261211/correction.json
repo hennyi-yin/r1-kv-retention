@@ -1,0 +1,19 @@
+{
+  "schema": "t2-probe-interpretation-correction-v1",
+  "date": "2026-12-11",
+  "parent_commit": "209e5531fa7e8f687214d13c40dc68c8bb771e53",
+  "original_probe_sha256": "6cf4b091771a20c7ddddc7381216410fb8096cb085feab343a7ceb8ccbeb8866",
+  "corrected_probe_sha256": "ee240518ef60c02a30a3c77062cacefed8c3a36f7ad2ef64b2e5baa182e1c5ab",
+  "original_receipt_sha256": "716e736a1ec8ae18aa101edf807fdee8235384296385c879a6524e83168e19af",
+  "numeric_payload_sha256": "ad1c3f3b1883cc7be7a03b1665458aa5a7b0de107f0602c4ac5ac91ad0963549",
+  "all_original_numeric_records_unchanged": true,
+  "label_permutation_replicates": 199,
+  "global_label_null_diagnostic_p_mc": 0.005,
+  "conditional_increment_test": false,
+  "diagnostic_tail_exceedances": 0,
+  "feature_npz_sha256": "f6f0c1db95e28075770996a5fa491fe77c2ff4bd55950dc344e273d738d7bac5",
+  "probe_driver_changed_for_future_labels_only": true,
+  "no_probe_refit_or_extraction": true,
+  "new_training_started_here": false,
+  "supplementary_final_accessed_here": false
+}
