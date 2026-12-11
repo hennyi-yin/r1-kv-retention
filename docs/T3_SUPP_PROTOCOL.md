@@ -94,6 +94,7 @@ python scripts/t3_supp_analysis.py --plan artifacts/t3_supp/final_plan.json --sc
 - **Configuration:** each checkpoint's configuration hash must equal the one in T2's matrix.
 - **Reuse:** the twelve original checkpoints must be the exact files T2 declared.
 - **Pairing:** within a seed, all four groups must start from the same weights, and every run must share the case bank and projection.
+- **Scoring check and analysis:** both refuse a batch whose rows or run configurations name a split other than the plan's, or whose checkpoints differ from the plan. A reused slot must hold the checkpoint the plan pins; a new slot must hold its training run from T2's matrix and come from an audited index. Only a final plan with final rows gives a confirmatory report.
 
 ## 5. Open before the final
 

@@ -408,11 +408,37 @@ def cmd_score(args):
         raise SystemExit(1)
 
 
+def slot_problem(s, c):
+    """Whether a run configuration's checkpoint entry differs from the plan's slot (see resolve_slots)."""
+    return ((c.get("run_id"), c.get("training_stage"), c.get("training_setting"), c.get("policy_seed"), c.get("group"))
+            != (s["run_id"], s["stage"], s["regime"], s["policy_seed"], s["group"])
+            or not str(c.get("checkpoint_id", "")).startswith(f"{s['run_id']}-")
+            or s["checkpoint_sha256"] not in (None, c.get("checkpoint_sha256"))
+            or (s["checkpoint_sha256"] is None and not (c.get("index") or {}).get("sha256")))
+
+
 def coverage(plan, jobs, rows, configs):
-    """Failure counts; the original runner's coverage plus trajectory, residency and slot-identity checks."""
+    """Failure counts; the original runner's coverage plus split, trajectory, residency and slot-identity checks.
+
+    Every slot is anchored to the plan, not only to the run configuration: a reused slot must name the original
+    checkpoint the plan pins, a new one its training run from T2's matrix and an audited index.
+    """
     fails = Counter(R.coverage(plan, jobs, rows, configs))
+    if plan.get("split") != ("final" if plan.get("purpose") == "final" else "validation"):
+        fails["plan_split_purpose_mismatch"] += 1
+    for config in configs.values():
+        if config.get("plan_id") != plan["plan_id"]:
+            continue
+        if config.get("split") != plan["split"]:
+            fails["run_config_wrong_split"] += 1
+        for sid, c in config.get("checkpoint_slots", {}).items():
+            s = plan["slots"].get(sid)
+            if s is None or slot_problem(s, c):
+                fails["checkpoint_not_in_plan"] += 1
     shas, strata = defaultdict(set), defaultdict(set)
     for r in rows:
+        if r.get("plan_id") == plan["plan_id"] and r.get("split") != plan["split"]:
+            fails["row_wrong_split"] += 1
         if r.get("status") != "ok":
             continue
         strata[r["case_id"]].add(r.get("position_stratum"))
@@ -427,6 +453,8 @@ def coverage(plan, jobs, rows, configs):
             if ((r.get("training_stage"), r.get("training_setting"), r.get("policy_seed"))
                     != (s.get("stage"), s.get("regime"), s.get("policy_seed"))):
                 fails["wrong_slot_identity"] += 1
+            if s.get("checkpoint_sha256") not in (None, r.get("checkpoint_sha256")):
+                fails["not_the_reused_checkpoint"] += 1
     fails["slot_with_several_checkpoints"] = sum(len(v) > 1 for v in shas.values())
     fails["inconsistent_stratum"] = sum(len(v) > 1 or None in v for v in strata.values())
     return dict(fails)

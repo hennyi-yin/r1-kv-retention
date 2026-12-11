@@ -29,21 +29,28 @@ def make_rows(plan, jobs, rate):
     strata = {l["case_id"]: l["position_stratum"]
               for l in read_jsonl(S.ART / "data" / "development" / "labels.jsonl.gz")}
     rng = random.Random(0)
+    slots = {sid: {"checkpoint_sha256": s["checkpoint_sha256"] or f"new-{sid}", "checkpoint_id": f"{s['run_id']}-best",
+                   "run_id": s["run_id"], "training_stage": s["stage"], "training_setting": s["regime"],
+                   "policy_seed": s["policy_seed"], "group": s["group"],
+                   "index": {"path": "index.json", "sha256": "audited"}} for sid, s in plan["slots"].items()}
     config = {"plan_id": plan["plan_id"], "matrix_hash": plan["matrix_hash"], "precision": "bf16",
-              "model_assets": plan["expected_model_assets"]["assets"],
-              "checkpoint_slots": {sid: {"checkpoint_sha256": sid, "checkpoint_id": sid} for sid in plan["slots"]}}
+              "split": plan["split"], "model_assets": plan["expected_model_assets"]["assets"],
+              "checkpoint_slots": slots}
     rows = []
     for j in jobs:
         s = plan["slots"].get(j["slot"])
         caps = plan["trajectories"].get(j["schedule_id"])
         row = {k: j[k] for k in ("task_id", "case_id", "prompt_version", "method_id", "schedule_id")}
-        row |= {"status": "ok", "plan_id": plan["plan_id"], "run_config_id": "c.json", "checkpoint_slot": j["slot"],
+        row |= {"status": "ok", "plan_id": plan["plan_id"], "split": plan["split"], "run_config_id": "c.json",
+                "checkpoint_slot": j["slot"],
                 "exact_match": int(rng.random() < rate(s["group"] if s else j["method_id"])), "evidence_retained": True,
                 "position_stratum": strata[j["case_id"]],
                 "prefix_trace": [{"capacity": c, "resident_tokens_after_append": r}
                                  for c, r in zip(caps, S.residency(caps))] if caps else []}
         if s:
-            row |= {"checkpoint_sha256": j["slot"], "checkpoint_id": j["slot"], "training_precision": "bf16",
+            c = slots[j["slot"]]
+            row |= {"checkpoint_sha256": c["checkpoint_sha256"], "checkpoint_id": c["checkpoint_id"],
+                    "training_precision": "bf16",
                     "training_stage": s["stage"], "training_setting": s["regime"], "policy_seed": s["policy_seed"]}
         rows.append(row)
     return rows, {"c.json": config}
@@ -236,3 +243,70 @@ def test_incomplete_batches_are_rejected(plan_jobs, fault):
         configs = {}
     with pytest.raises(SystemExit, match="Batch rejected"):
         A.analyze(plan, jobs, rows, configs, ASPEC, MATRIX)
+
+
+def reject(plan, jobs, rows, configs):
+    """Both the check command's coverage and the analysis entry point refuse the batch."""
+    assert any(E.coverage(plan, jobs, rows, configs).values())
+    with pytest.raises(SystemExit, match="Batch rejected"):
+        A.analyze(plan, jobs, rows, configs, ASPEC, MATRIX)
+
+
+def test_fixture_batch_is_accepted(plan_jobs):
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: 0.5)
+    assert not any(E.coverage(plan, jobs, rows, configs).values())
+
+
+@pytest.mark.parametrize("reused", [True, False])
+def test_a_swapped_checkpoint_is_refused_even_with_its_config(plan_jobs, reused):
+    """Rows and the run configuration changed together to one foreign checkpoint still disagree with the plan."""
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: 0.5)
+    sid = next(sid for sid, s in plan["slots"].items() if bool(s["checkpoint_sha256"]) == reused)
+    entry = configs["c.json"]["checkpoint_slots"][sid]
+    if reused:
+        entry |= {"checkpoint_sha256": "foreign", "checkpoint_id": "foreign"}
+    else:  # a new slot filled with another training run's checkpoint
+        entry |= {"run_id": "other-run", "checkpoint_id": "other-run-best"}
+    for r in rows:
+        if r["checkpoint_slot"] == sid:
+            r |= {k: entry[k] for k in ("checkpoint_sha256", "checkpoint_id")}
+    assert not R.coverage(plan, jobs, rows, configs).get("wrong_checkpoint")  # the original check alone passes
+    reject(plan, jobs, rows, configs)
+
+
+def test_new_checkpoints_need_an_audited_index(plan_jobs):
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: 0.5)
+    sid = next(sid for sid, s in plan["slots"].items() if s["checkpoint_sha256"] is None)
+    del configs["c.json"]["checkpoint_slots"][sid]["index"]
+    reject(plan, jobs, rows, configs)
+
+
+@pytest.mark.parametrize("split", ["final", "development", None, "missing"])
+def test_rows_of_another_split_are_refused(plan_jobs, split):
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: 0.5)
+    for r in rows:
+        if split == "missing":
+            del r["split"]
+        else:
+            r["split"] = split
+    reject(plan, jobs, rows, configs)
+
+
+def test_a_final_report_needs_final_rows(plan_jobs):
+    """A final-purpose plan with rows of the validation split is refused, not reported as confirmatory."""
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: 0.5)
+    final = {**plan, "purpose": "final", "split": "final"}
+    reject(final, jobs, rows, configs)
+    reject({**plan, "purpose": "final"}, jobs, rows, configs)  # final purpose but a validation split
+
+
+def test_run_config_of_another_split_is_refused(plan_jobs):
+    plan, jobs = plan_jobs
+    rows, configs = make_rows(plan, jobs, lambda n: 0.5)
+    configs["c.json"]["split"] = "final"
+    reject(plan, jobs, rows, configs)
