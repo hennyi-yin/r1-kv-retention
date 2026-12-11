@@ -1,0 +1,11 @@
+{
+  "scope": "T1 supplementary readiness",
+  "target_machine_acceptance": true,
+  "new_trainings_complete": 0,
+  "new_trainings_running": 0,
+  "planned_new_trainings": 20,
+  "status": "blocked_upstream_PR21_review_fix",
+  "upstream_head": "209e5531fa7e8f687214d13c40dc68c8bb771e53",
+  "runner_accepted_head": "13b87bec6e06f75ac6c98fb347b9e279f6dae51e",
+  "supplementary_final_opened": false
+}

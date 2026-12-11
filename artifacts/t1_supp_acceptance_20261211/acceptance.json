@@ -1,0 +1,27 @@
+{
+  "scope": "development-only execution acceptance, not supplementary final results",
+  "pass": true,
+  "plan_id": "sha256:ba1846cfa6c9a29f37e3dd2bcc365bc4cea191e3fbd2304e598b79508143e0a0",
+  "jobs": 219,
+  "unique_cases": 3,
+  "first_stop": 31,
+  "resumed_jobs": 188,
+  "original_rows_byte_preserved": true,
+  "coverage": {
+    "plan_id": "sha256:ba1846cfa6c9a29f37e3dd2bcc365bc4cea191e3fbd2304e598b79508143e0a0",
+    "jobs": 219,
+    "rows": 219,
+    "failures": {
+      "missing": 0,
+      "duplicate": 0,
+      "policy_cells_missing_seeds": 0,
+      "slot_with_several_checkpoints": 0,
+      "inconsistent_stratum": 0
+    },
+    "pass": true
+  },
+  "seconds": 238.90927147865295,
+  "new_training_started": false,
+  "supplementary_final_opened": false,
+  "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0"
+}

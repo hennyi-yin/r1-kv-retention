@@ -1,4 +1,7 @@
 * text=auto
+
+# Keep T1 supplementary numerical and development receipts byte-identical.
+artifacts/t1_supp_acceptance_20261211/** -text whitespace=cr-at-eol
 *.py text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
