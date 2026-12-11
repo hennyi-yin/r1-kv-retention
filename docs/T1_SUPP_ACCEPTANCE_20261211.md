@@ -2,6 +2,8 @@
 
 The RTX 5070 execution machine passes a fresh target-precision gate and the corrected supplementary runner's development smoke. This supplies T1 engineering acceptance; it is not supplementary final evidence and does not complete any of the twenty new trainings.
 
+**Launch update:** #21's correction was re-reviewed and accepted; #21 and #22 are merged in main `dbaf831`. The new training freeze and merged-main launch receipt are archived in [`artifacts/t1_supp_launch_20261211/`](../artifacts/t1_supp_launch_20261211/), with 70 passing targeted integration tests and a fresh queue plan. The blocked status below describes the earlier readiness snapshot. Actual queue progress is recorded separately in `results/t1_supp_formal_20261211/execution.json`; a launch receipt alone is not evidence of an optimizer update. The Windows queue prevents idle system sleep while running without changing global power settings.
+
 ## Verified execution
 
 | Check | Evidence |

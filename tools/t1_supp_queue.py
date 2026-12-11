@@ -88,7 +88,13 @@ def run(args, plan):
     with os.fdopen(fd, 'w') as f:
         f.write(str(os.getpid()))
     state = None
+    sleep_guard = None
     try:
+        if sys.platform == 'win32':
+            import ctypes
+            sleep_guard = ctypes.windll.kernel32
+            if not sleep_guard.SetThreadExecutionState(0x80000001):
+                raise OSError('Could not prevent idle system sleep during the queue')
         if state_path.exists():
             if not args.resume:
                 raise ValueError('Existing queue requires --resume')
@@ -152,6 +158,8 @@ def run(args, plan):
             write_atomic(state_path, state)
         raise
     finally:
+        if sleep_guard is not None:
+            sleep_guard.SetThreadExecutionState(0x80000000)
         lock.unlink(missing_ok=True)
 
 

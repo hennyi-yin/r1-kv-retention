@@ -38,3 +38,4 @@ artifacts/t1_delivery_20261209/** -text whitespace=cr-at-eol
 
 # Keep T1 supplementary numerical and development receipts byte-identical.
 artifacts/t1_supp_acceptance_20261211/** -text whitespace=cr-at-eol
+artifacts/t1_supp_launch_20261211/** -text whitespace=cr-at-eol
