@@ -1,7 +1,5 @@
 * text=auto
 
-# Keep T1 supplementary numerical and development receipts byte-identical.
-artifacts/t1_supp_acceptance_20261211/** -text whitespace=cr-at-eol
 *.py text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
@@ -36,3 +34,6 @@ artifacts/t1_v31_pilots_20261206/** -text whitespace=cr-at-eol
 
 # Byte-preserved completion receipts, archive inventories and executed drivers.
 artifacts/t1_delivery_20261209/** -text whitespace=cr-at-eol
+
+# Keep T1 supplementary numerical and development receipts byte-identical.
+artifacts/t1_supp_acceptance_20261211/** -text whitespace=cr-at-eol
