@@ -1,0 +1,14 @@
+{
+  "status": "RELEASED_FOR_INDEPENDENT_L4_FINAL",
+  "utc": "2026-12-15T03:43:18.448118+00:00",
+  "plan_id": "sha256:8f6384790503ca8f6dc94b8f43ee63ac450a8d1dfd645a8d8a66060c163c5c2d",
+  "scope_and_budget_approved": true,
+  "budget_usd": 20,
+  "max_vm_seconds": 61200,
+  "authorization_sha256": "07ffe7d05340c360fedb8293ff937e9f8e0c914ea0d39608597ebad0b98a5411",
+  "all_32_exact_pins_preflight_passed": true,
+  "original_guard_still_rejects_replacements": true,
+  "cpu_binding_probes_passed": true,
+  "training_unchanged": true,
+  "no_final_predictions_before_release": true
+}

@@ -1,0 +1,38 @@
+INDEPENDENT HOMOGENEOUS L4 REPLICATION — 2026-12-14
+
+Authorization: explicit owner approval in the project conversation, before viewing
+supplementary final outcomes. USD20 planning budget; maximum VM duration17 hours.
+Original study, old final plan and negative results remain separate and unchanged.
+
+Deviation: all32 policies were retrained on one homogeneous L4 environment, rather
+than reusing12 original checkpoint files and adding20 runs. The old reuse guard
+continues to reject those12 replacements under the original plan. This adapter
+creates a distinct plan/schema with32 exact checkpoint hashes, bound to the signed
+off authorization bytes and the immutable original plan. No null checkpoint pins.
+
+Unchanged:192 frozen cases; six equally weighted unseen trajectories; eight paired
+policy seeds; four groups; checkpoint-selection rule; three primary contrasts;
+exact paired-seed sign-flip tests; Holm family; crossed seed/case intervals.
+The frozen training matrix retains original/new seed-ID labels for provenance.
+Those labels never imply that an old checkpoint is reused in this L4 cohort.
+
+Runner: scripts/t3_l4_replication.py delegates inference, scoring, coverage and
+statistics to isolated imports of the unmodified native implementations. Importing
+the adapter does not modify the original runner module. Every executable command
+recomputes the authorized derivation before accessing checkpoints/model assets.
+
+Before inference: rerun CPU binding probes; verify original1536 training updates;
+rebuild frozen final data byte-for-content against T3 hashes; verify all32 exact
+checkpoint pins, initial-weight pairing, model files, source closure and inputs.
+Only after every check passes may the driver write a release receipt and run final.
+
+Execution:41,664 fixed jobs, zero automatic inference retries. No result-based
+early stopping, changed hypotheses, added seeds or test-case selection. Failed jobs
+are preserved; an incomplete batch is rejected by coverage and not analyzed.
+Successful execution is scored and strictly checked before the frozen statistics
+run. Results, provenance and closure receipts are archived on the retained disk.
+
+Resource ceiling: GCP maximum17-hour VM lifetime, a shorter service deadline for
+export time, and an independent guest shutdown timer. Finish or fail: export the
+available evidence and stop. USD20 is a planning budget, not a billing hard cap.
+The existing100GiB disk is retained and keeps charging approximately USD10/month.

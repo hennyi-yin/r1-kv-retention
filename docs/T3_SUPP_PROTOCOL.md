@@ -1,5 +1,13 @@
 # T3 supplementary experiment: data and trajectory rules
 
+**Execution update, Dec 15:** the independent L4 cohort completed the 192-case, six-trajectory,
+eight-seed final (41,664 jobs). The original plan below remains immutable; its 12 reused-checkpoint
+pins do **not** accept the L4 replacements. The owner-approved pre-final amendment and separate
+32-pin plan are documented in [T2's L4 results](T2_L4_REPLICATION_RESULTS_20261215.md).
+The original runner, data freeze, training matrix and statistical family are unchanged.
+T1/T3 peer review of the new closeout remains pending. Earlier status statements below are retained
+as the record of the parent protocol, not instructions to rerun the completed final.
+
 **Status: proposed.** T2 has fixed 192 final cases; it becomes frozen when the team accepts the scope. It does not change the original final experiment or any training-bound file.
 
 - **Machine-readable rules:** `artifacts/t3_supp/spec.json`

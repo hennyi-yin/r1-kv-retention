@@ -5,6 +5,12 @@
 *.ipynb text eol=lf
 *.md text eol=lf
 
+# Preserve L4 execution/evaluation evidence byte-for-byte across platforms.
+artifacts/l4_replication_20261214/** -text whitespace=cr-at-eol
+artifacts/l4_replication_20261214/training/** linguist-generated=true
+artifacts/l4_replication_20261214/report/** linguist-generated=true
+artifacts/l4_replication_20261214/closeout/** linguist-generated=true
+
 # csv.writer evidence uses CRLF; preserve the recorded bytes.
 *.csv -text whitespace=cr-at-eol
 

@@ -1,0 +1,9 @@
+{
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA L4",
+  "numpy": "2.5.5",
+  "commit": "a3ada0f35d72ee586b7b94f8ed0506a0ef47aed7",
+  "frozen_training_sources_matched": 57
+}

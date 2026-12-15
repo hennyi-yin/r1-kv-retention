@@ -1,0 +1,101 @@
+{
+  "status": "INDEPENDENT_L4_FINAL_COMPLETE",
+  "pass": true,
+  "utc": "2026-12-15T16:31:36.520300+00:00",
+  "plan_id": "sha256:8f6384790503ca8f6dc94b8f43ee63ac450a8d1dfd645a8d8a66060c163c5c2d",
+  "commit": "a3ada0f35d72ee586b7b94f8ed0506a0ef47aed7",
+  "jobs": 41664,
+  "cases": 192,
+  "policy_slots": 32,
+  "paired_seeds": [
+    7917,
+    15511,
+    29009,
+    90518592,
+    260995943,
+    2028297465,
+    1833216338,
+    980189404
+  ],
+  "trajectories": [
+    "twin_s4",
+    "twin_s6",
+    "twin_s8",
+    "stair_s6",
+    "stair_s7",
+    "stair_s9"
+  ],
+  "coverage_passed": true,
+  "training_after_guard": "PASS after 1536",
+  "training_indexes_unchanged": {
+    "/opt/r1/results/gcp_20261211/indexes/main_index.json": "adf8e9032bc6ec4c620078136267f80a27c78609fa6dc9563d221dc86a828c35",
+    "/opt/r1/results/gcp_20261211/indexes/ablation_index.json": "5b3d732b81d959edaf8cfb04c116a929062d629fb92e19927a7f20230ec2d5a4",
+    "/opt/r1/results/gcp_20261211/cloud_freeze.json": "b1727c0b90fc9bad25e407b00de49d1a0437d6f2fc54e228ba984830629352c6",
+    "/opt/r1/results/gcp_20261211/cohort_freeze.json": "646d456564a107a9507195c6c01d3d59a0aaeaa09427e7bde69ed5e1ce538581"
+  },
+  "cohort": {
+    "experiment_id": "independent-l4-replication-20261214",
+    "origin": "independent_homogeneous_L4_replication",
+    "authorization": {
+      "path": "artifacts/l4_replication_20261214/authorization.json",
+      "sha256": "07ffe7d05340c360fedb8293ff937e9f8e0c914ea0d39608597ebad0b98a5411",
+      "canonical": "sha256:3b5278d47b7bf5fa1ec3b05697253900f5c3bbfc02687b50aab18255ea26fa14"
+    },
+    "parent_plan_id": "sha256:b47af8a0297706d35ec6f4cdd9a2b54d1daa5f1fa77b038efb0bb0c3bf1b22f5",
+    "parent_plan_sha256": "2fc36c4fe16d66338419a045bb3a978a43e1fcf90c764ba46c2496bc0ab0ed67",
+    "deviation": "Use 32 audited L4 retrains instead of 12 exact original checkpoints + 20 new runs.",
+    "cohort_audit_sha256": "e1e20b7d3b389dc496d275002414675346d380ae1c48837ffb67e9604fe40919",
+    "original_study_and_negative_results_preserved": true
+  },
+  "raw_predictions_sha256": "f878bb2faa590053afc7bf37286e4243bc461a9319cc662b47b0b4fb58144cda",
+  "scored_sha256": "10fc10231243e94807f4843a9438a3242a57602d70256f12d8452b59854d80ea",
+  "analysis_sha256": "48146bcd4588a96cc29356670db4e81f1355e7307dfe8d51a990a912c51e019c",
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "gpu": "NVIDIA L4"
+  },
+  "phases": {
+    "cpu_bindings": {
+      "returncode": 0,
+      "seconds": 13.280873749000008
+    },
+    "training_before": {
+      "returncode": 0,
+      "seconds": 9.730982097999998
+    },
+    "materialize": {
+      "returncode": 0,
+      "seconds": 16.914339760999994
+    },
+    "original_guard": {
+      "returncode": 1,
+      "seconds": 28.171354297000008
+    },
+    "preflight": {
+      "returncode": 0,
+      "seconds": 17.299241026999994
+    },
+    "inference": {
+      "returncode": 0,
+      "seconds": 46014.143469259994
+    },
+    "score": {
+      "returncode": 0,
+      "seconds": 31.782470878999447
+    },
+    "check": {
+      "returncode": 0,
+      "seconds": 19.442296439003258
+    },
+    "training_after": {
+      "returncode": 0,
+      "seconds": 5.642864728004497
+    },
+    "analysis": {
+      "returncode": 0,
+      "seconds": 27.05665309399774
+    }
+  }
+}

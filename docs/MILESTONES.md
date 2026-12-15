@@ -1,5 +1,14 @@
 # R1 Task Packages and Milestones
 
+**T2 closeout, Dec 15:** the independent homogeneous L4 replication completed **32/32 training runs**,
+**1,536 committed updates** and **41,664/41,664 final jobs**. Raw re-scoring, coverage and independent
+integer paired-seed/Holm re-analysis pass. The three supplementary superiority comparisons remain
+not established. The pre-final cohort amendment uses **32 exact L4 retrain pins**, separately from
+the historical 12-reused/20-new plan. See [methods/claim boundaries](T2_METHOD_AND_CLOSEOUT_20261215.md)
+and [training, ablation and final evidence](T2_L4_REPLICATION_RESULTS_20261215.md).
+T2's closeout is ready for T1/T3 peer review; shared paper/M4/M5 completion is not claimed.
+The dated pending-run statements below describe their historical versions.
+
 **Current T1 delivery, Dec 9:** T1.1–T1.7 now have current v3.1 evidence. The 15 formal runs (23,040 rollouts), all 20,544 final predictions/scored rows, 18 real checkpoint slots and the 1,070-cell trained-cost study are complete and audited. Fresh scoring reproduces the original bytes; fresh reference inference and immutable cost-queue resume pass. See [T1 completion](T1_FINAL_DELIVERY.md) and [reproduction/handoff](T1_REPRODUCTION.md). Timing results are instrumented validation observations without guaranteed external GPU exclusivity. This marks T1 execution/systems delivery complete, not T2/T3 scientific analysis, the shared paper or submission. Older dated snapshots below are retained as history.
 
 **T1 execution update, Dec 6:** Both canonical BF16 v3.1 pilots have now completed (384 training rollouts and 12 updates each), passed run audits, and passed all existing acceptance checks in the independent 360-row/24-case diagnosis. Selected ID validation EM is 68.75% fixed and 66.67% shock, versus the strongest ID baseline random at 54.17%. See [actual pilot results and artifacts](T1_V31_PILOT_RESULTS.md). This clears the missing-pilot execution blocker. It does not complete T1.5: the 9 main, 3 ablation and 3 control jobs remain unstarted, and final evaluation stays closed.

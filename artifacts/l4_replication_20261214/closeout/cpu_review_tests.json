@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "suite": "python -m pytest tests -q",
+  "passed": 341,
+  "skipped": 0,
+  "failed": 0,
+  "duration_seconds": 58.49,
+  "warnings": [
+    "Expected duplicate-ZIP fault-injection warning"
+  ],
+  "runtime": {
+    "python": "3.12.2",
+    "torch": "2.7.0",
+    "transformers": "4.57.6",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.2",
+    "requests": "2.32.3"
+  },
+  "assets": {
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "verified_json_assets": 6,
+    "squad_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+  },
+  "environment": "Offline pinned local tokenizer, R1_MODEL_DIR and R1_TOKENIZER_DIR set; raw SQuAD cache hash checked. No CUDA execution.",
+  "source_sha256": {
+    "scripts/t3_l4_replication.py": "d0e79d808147273c6277518eea522695ed37275a2e6bc10693f7c8a3cee2fbda",
+    "tests/test_l4_replication_binding.py": "7ed253fd513f7a627473ebab4f72cd57383250e0690ec02e10b0a686d537827c",
+    "tests/test_t2_l4_closeout.py": "a247b2afbea97c9f95ddc4853f4d5513438b23e4a1a0fbd6615c11b6d7054a0d",
+    "tools/t2_l4_review.py": "8cebdafe77dcee6035060785d99a4a837f5c72c28354d74d0abb8758e285de44",
+    "tools/t2_l4_report.py": "618e8dc89bab36168cbb059951bdad8de108d083b6357a59a624f0591154662c"
+  },
+  "log_sha256": "e92cea9936b6cde48388ed46fdd80fa4764ca4337c8220dbf4616e091eb3bb4e",
+  "historical_missing_asset_failures_resolved": true,
+  "raw_package_remote_sharing": "Explicitly approved collaborator draft asset; upload/server SHA/download/full scientific audit passed"
+}

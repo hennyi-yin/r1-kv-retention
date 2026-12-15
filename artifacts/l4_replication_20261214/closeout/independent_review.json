@@ -1,0 +1,186 @@
+{
+  "status": "INDEPENDENT_FINAL_REAUDIT_PASS",
+  "verified_at_new_york": "2026-12-15T12:40:02.489019-05:00",
+  "scope": "Independent homogeneous L4 replication; original experiment and negative results remain separate.",
+  "scientific_review_archive_sha256": "44ce1fffe0aa0175242a4db48ed00faace403bc0cf390731733a752a46931b60",
+  "original_return_archive_sha256": "52459bef6f7b8718b4772f33a65d54f0a57410d63fcfceef2a47ee08de5ed761",
+  "raw_score_analysis_sha_verified": true,
+  "source_and_authorization_hashes_verified": true,
+  "training_indexes_unchanged": true,
+  "training_guard": "PASS before/after 1536",
+  "raw_rows_rescored": 41664,
+  "rows_with_scoring_disagreement": 0,
+  "all_jobs_unique_and_covered": true,
+  "all_32_checkpoint_pins_match_accepted_training": true,
+  "all_prefix_capacity_and_residency_traces_match": true,
+  "error_rows": 0,
+  "attempt_counts": {
+    "1": 41664
+  },
+  "methods": {
+    "full_cache": 192,
+    "sink_recent": 1152,
+    "k_norm": 1152,
+    "random": 1152,
+    "position_prior": 1152,
+    "rl": 36864
+  },
+  "position_strata": {
+    "first": 64,
+    "middle": 64,
+    "last": 64
+  },
+  "policy_tensor": [
+    8,
+    192,
+    6,
+    4
+  ],
+  "descriptive_rates": {
+    "full_cache": {
+      "correct": 186,
+      "episodes": 192,
+      "exact_match_percent": 96.875
+    },
+    "sink_recent": {
+      "correct": 506,
+      "episodes": 1152,
+      "exact_match_percent": 43.923611111111114
+    },
+    "k_norm": {
+      "correct": 525,
+      "episodes": 1152,
+      "exact_match_percent": 45.572916666666664
+    },
+    "random": {
+      "correct": 461,
+      "episodes": 1152,
+      "exact_match_percent": 40.017361111111114
+    },
+    "position_prior": {
+      "correct": 467,
+      "episodes": 1152,
+      "exact_match_percent": 40.53819444444444
+    },
+    "fixed": {
+      "correct": 7819,
+      "episodes": 9216,
+      "exact_match_percent": 84.84157986111111,
+      "seed_sd_pp": 2.24208012470346
+    },
+    "episode_random": {
+      "correct": 7798,
+      "episodes": 9216,
+      "exact_match_percent": 84.61371527777777,
+      "seed_sd_pp": 3.292323136894595
+    },
+    "shock": {
+      "correct": 7984,
+      "episodes": 9216,
+      "exact_match_percent": 86.63194444444444,
+      "seed_sd_pp": 2.662621068324076
+    },
+    "projection_masked": {
+      "correct": 7873,
+      "episodes": 9216,
+      "exact_match_percent": 85.42751736111111,
+      "seed_sd_pp": 2.9690029001511835
+    }
+  },
+  "primary_comparisons": [
+    {
+      "name": "shock_vs_fixed",
+      "a": "shock",
+      "b": "fixed",
+      "difference_pp": 1.7903645833333333,
+      "ci95_crossed_pp": [
+        0.11908637152777779,
+        3.5481770833333237
+      ],
+      "exact_p": 0.0546875,
+      "holm_p": 0.1640625,
+      "extreme_assignments_of_256": 14,
+      "positive_seeds": 6,
+      "negative_seeds": 2,
+      "per_seed_correct_count_differences": [
+        34,
+        31,
+        26,
+        -15,
+        43,
+        46,
+        2,
+        -2
+      ],
+      "primary_claim_supported": false
+    },
+    {
+      "name": "shock_vs_episode_random",
+      "a": "shock",
+      "b": "episode_random",
+      "difference_pp": 2.018229166666667,
+      "ci95_crossed_pp": [
+        0.09765624999999972,
+        4.1775173611111045
+      ],
+      "exact_p": 0.0703125,
+      "holm_p": 0.1640625,
+      "extreme_assignments_of_256": 18,
+      "positive_seeds": 7,
+      "negative_seeds": 1,
+      "per_seed_correct_count_differences": [
+        17,
+        55,
+        15,
+        67,
+        32,
+        1,
+        -22,
+        21
+      ],
+      "primary_claim_supported": false
+    },
+    {
+      "name": "projection_increment",
+      "a": "shock",
+      "b": "projection_masked",
+      "difference_pp": 1.2044270833333335,
+      "ci95_crossed_pp": [
+        -4.12353515625001,
+        6.271701388888894
+      ],
+      "exact_p": 0.4375,
+      "holm_p": 0.4375,
+      "extreme_assignments_of_256": 112,
+      "positive_seeds": 6,
+      "negative_seeds": 2,
+      "per_seed_correct_count_differences": [
+        -23,
+        55,
+        60,
+        -82,
+        36,
+        42,
+        7,
+        16
+      ],
+      "primary_claim_supported": false
+    }
+  ],
+  "primary_test": "256 exhaustive integer paired-seed sign assignments, two-sided; Holm family of 3.",
+  "interval": "Frozen 10000 paired crossed seed/case bootstrap; unadjusted approximate intervals, eight seeds.",
+  "primary_claims_supported": false,
+  "shutdown_evidence": {
+    "reported_status": "TERMINATED",
+    "stopped_new_york": "2026-12-15T11:33:21.502000-05:00",
+    "elapsed_hours": 12.877920833333333,
+    "scope": "Archived operational receipt; this CPU scientific audit does not query GCP."
+  },
+  "errors_explained": {
+    "inference": 0,
+    "coverage": 0,
+    "monitor": "Transient IAP/SSH disconnect, recovered.",
+    "expected_negative_guard": "Native parent-plan preflight returns1 on purpose; recorded refusal, not an inference error."
+  },
+  "archive_transfer_sha_verified": true
+}

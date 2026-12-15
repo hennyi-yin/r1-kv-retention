@@ -1,0 +1,12 @@
+{
+  "reported_shutdown_status": "TERMINATED",
+  "stopped_new_york": "2026-12-15T11:33:21.502000-05:00",
+  "elapsed_vm_hours": 12.877920833333333,
+  "estimated_vm_and_disk_cost_usd": 13.05969201624395,
+  "cost_is_estimate_before_credits_taxes": true,
+  "budget_usd": 20,
+  "max_vm_hours": 17,
+  "result_disk_retained": true,
+  "operational_receipt_sha256": "97a154666526222b1c917ced8259205ad1e87e152924f3530f81664eedaa3719",
+  "scope": "Recorded shutdown receipt, not an assertion of a fresh cloud query; operational account and network metadata excluded."
+}

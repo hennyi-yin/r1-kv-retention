@@ -1,0 +1,13 @@
+{
+  "plan_id": "sha256:8f6384790503ca8f6dc94b8f43ee63ac450a8d1dfd645a8d8a66060c163c5c2d",
+  "jobs": 41664,
+  "rows": 41664,
+  "failures": {
+    "missing": 0,
+    "duplicate": 0,
+    "policy_cells_missing_seeds": 0,
+    "slot_with_several_checkpoints": 0,
+    "inconsistent_stratum": 0
+  },
+  "pass": true
+}

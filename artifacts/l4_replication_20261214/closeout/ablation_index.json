@@ -1,0 +1,372 @@
+{
+  "schema_version": "t2-t3-prefix-v3",
+  "trainer_version": "group-loo-prefix-v3.1",
+  "stage": "ablation",
+  "checkpoints": [
+    {
+      "run_id": "v3-ablation-shock-s7917",
+      "checkpoint_id": "v3-ablation-shock-s7917-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 7917,
+      "config_sha256": "b3ae261b0f6b0f50dac18aa10ddcab84584d7ddc4c50375b7242aeb00c5d7d70",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s7917/initial.pt",
+      "initial_checkpoint_sha256": "1840bcec3aa872389a089408e4c04ad86e626fccf133d2604e96d21862353bbb",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s7917/best.pt",
+      "checkpoint_sha256": "62ad62627f0f1598a69439105f042227415fa67dee37ca91539e406b2707dec6",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s7917/final.pt",
+      "final_checkpoint_sha256": "910c5f108665f9ee0c6636fbd124eb2eb8a7bff37a54d4f56f8ad5725888c910"
+    },
+    {
+      "run_id": "v3-ablation-shock-s15511",
+      "checkpoint_id": "v3-ablation-shock-s15511-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 15511,
+      "config_sha256": "7cd511cb7356bb921fb06dff8f58468daebb5f91686860a3c769f1741d39a243",
+      "selection_update": 8,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s15511/initial.pt",
+      "initial_checkpoint_sha256": "7fc55d37466cfcd530c80ee68cc181009863609c029f8659a88229965e0affe2",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s15511/best.pt",
+      "checkpoint_sha256": "bb1abe8bec2c6fd202ef45b2a8a6c66ca55518f66d4a618ed3ba94a5a547eb75",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s15511/final.pt",
+      "final_checkpoint_sha256": "21a70342b058223186c22f81feffa182dc58c56ab64ae2fa93db22425d247d1c"
+    },
+    {
+      "run_id": "v3-ablation-shock-s29009",
+      "checkpoint_id": "v3-ablation-shock-s29009-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 29009,
+      "config_sha256": "1ced5ef720ccb36ce8072e98095fc548417bbba1d0c96d70663b889126e29ed1",
+      "selection_update": 40,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s29009/initial.pt",
+      "initial_checkpoint_sha256": "29ae7903791159b25d3ec19aa7a88a57c9122d1671e2a7bd629eb07671751063",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s29009/best.pt",
+      "checkpoint_sha256": "c4ebc8dc4ba9c2e4916b079ca967105d4b1296e818087c5ab7d020ea8c7342f8",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s29009/final.pt",
+      "final_checkpoint_sha256": "5fd2acf34cde558dd90bffaabc97f6d666af3faa43e4947bfb1cea35d33fd08e"
+    },
+    {
+      "run_id": "v3-ablation-shock-s90518592",
+      "checkpoint_id": "v3-ablation-shock-s90518592-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 90518592,
+      "config_sha256": "79d50bff104dfc18f80caa0153ff69a75343ee1b044326fb24baccad3bdd57d3",
+      "selection_update": 16,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s90518592/initial.pt",
+      "initial_checkpoint_sha256": "fbd659ba3ba8e1f73d90814b07bf4f78c6cf5efe7cf99a39a84177975d5f8b7d",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s90518592/best.pt",
+      "checkpoint_sha256": "f78e5e958786bb0b193e64c3e4836d7158e81245ab73c908d31e387c9a8bd760",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s90518592/final.pt",
+      "final_checkpoint_sha256": "44bcc0796ce38125746504895aec9c1307c35b8524d6ee55a8e03514ca1249a5"
+    },
+    {
+      "run_id": "v3-ablation-shock-s260995943",
+      "checkpoint_id": "v3-ablation-shock-s260995943-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 260995943,
+      "config_sha256": "0c622ce8845fc86c25f79d6729baad3467e1d5c80ed80f021cbe3206bdf9c923",
+      "selection_update": 40,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s260995943/initial.pt",
+      "initial_checkpoint_sha256": "24b81841cb9c897395a9d4b920af946078d9089da6b4aec392cf6ac0d3d28b38",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s260995943/best.pt",
+      "checkpoint_sha256": "e7cdb505788db9522cddc54eee98a36c46a1dc9fefb9ae36fd9f296a04f64296",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s260995943/final.pt",
+      "final_checkpoint_sha256": "63f653d69bdc7b40e6194e8bd94df8f90f37f56eb42b92e72a51853e50187c19"
+    },
+    {
+      "run_id": "v3-ablation-shock-s980189404",
+      "checkpoint_id": "v3-ablation-shock-s980189404-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 980189404,
+      "config_sha256": "47ba3531eb836cf5d53ceadad68a64e4d184f2aa3a3d5808d7e5b40633a366b8",
+      "selection_update": 40,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s980189404/initial.pt",
+      "initial_checkpoint_sha256": "73848089a0c101239747bc00f448047532a039916d556f73c9e579229f547b2a",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s980189404/best.pt",
+      "checkpoint_sha256": "ea9265c771b4e18e55f9548afb78fa3a5309012ac74bd3c5feef44d721b2e61b",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s980189404/final.pt",
+      "final_checkpoint_sha256": "27dae30cc20d1696b8c6c16a2738aba91ce981123c6c766a5c83927604bc88aa"
+    },
+    {
+      "run_id": "v3-ablation-shock-s1833216338",
+      "checkpoint_id": "v3-ablation-shock-s1833216338-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 1833216338,
+      "config_sha256": "233943d93eb59f613a9c1317ad55b480e8a0dfd96bce6eaac9b594effa67913a",
+      "selection_update": 24,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s1833216338/initial.pt",
+      "initial_checkpoint_sha256": "95f3418ad2e247e6dae4d2b174cc41823abcbc4d02793b4adb8bbb4586e9935e",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s1833216338/best.pt",
+      "checkpoint_sha256": "51554719d815e5b9afba45a29c1d8837d3f71e4efdb167fc63a60ac8415a8acb",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s1833216338/final.pt",
+      "final_checkpoint_sha256": "4000c73a300e52f6e47007efed2746d8136614cb6bc66c07efdad337dfd4bf65"
+    },
+    {
+      "run_id": "v3-ablation-shock-s2028297465",
+      "checkpoint_id": "v3-ablation-shock-s2028297465-best",
+      "status": "complete",
+      "issues": [],
+      "training_setting": "shock",
+      "policy_seed": 2028297465,
+      "config_sha256": "6375e4ffad3223eccc57d4f570ed2a4eed44ebe0c08b6215871a9fe1ae38e0e2",
+      "selection_update": 48,
+      "selection_metric": "strict_generated_code_EM",
+      "backend": {
+        "backend": "qwen_cuda",
+        "precision": "bf16",
+        "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "gpu": "NVIDIA L4",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "verified_model_assets": {
+          "verified_weights": {
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "json_files": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+            "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+            "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+            "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+            "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        },
+        "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+        "environment_contract": "prefix-freeze-no-query-eviction-v3"
+      },
+      "initial_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s2028297465/initial.pt",
+      "initial_checkpoint_sha256": "80c34f0e284bdb0f97b748ec110d418d3c0f05473048ebd595def769e952b8ab",
+      "checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s2028297465/best.pt",
+      "checkpoint_sha256": "4ad24233922f9c976637b7200ba07a335a18ee7075d0cfe2c95e3ee96f72f80e",
+      "final_checkpoint_path": "/opt/r1/results/gcp_20261211/runs/v3-ablation-shock-s2028297465/final.pt",
+      "final_checkpoint_sha256": "1c50f1107ee360b35bf84efd42d8c68b7dffbe30ff72d409e446882677299a0d"
+    }
+  ],
+  "expected": 8,
+  "complete_real_runs": 8,
+  "consistent_environment_source_bank_projection": true,
+  "paired_initialization": true,
+  "cohort_audit": {
+    "schema": "r1-cloud-cohort-v1",
+    "matrix_sha256": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+    "pilot_freeze_sha256": "b1727c0b90fc9bad25e407b00de49d1a0437d6f2fc54e228ba984830629352c6",
+    "pilot_receipt_sha256": "1661e2aea7d059777cd04f6b74f22db0b1b44f708fdccc0f3d92a5ae3f238b5d",
+    "driver_sha256": "f568958063feb9c034aeb371c913ddd6482f5b2099fd9eb8438aef50dc4e47ca",
+    "training_bindings": {
+      "artifacts/t2_supp_20261210/training_matrix.json": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+      "artifacts/t2_supp_20261210/analysis_spec.json": "96824cb4e7269a84bb9a6c9e94eab02ee28a595ef3b4e53cfcb8a7af9d79c11d",
+      "artifacts/t3_supp/spec.json": "1414a634ee107494207704c6d901db4b30ef77242416706d1c3c50e33d77117b",
+      "tools/t2_supp_train.py": "0cd3cffa20231fb317879ae47ff94e12452e69d521f642e2d43ad9a3100e91a6",
+      "tools/t2_supp_design.py": "d05f98cec7a26ec8328b7b67b5b274126d0cf70da80176574c1780a48c910be2",
+      "tools/t2_supp_stats.py": "e4b95eb5b50ce348f52a903707de2fdefbb9997cb6f949735907507a31f934e0"
+    },
+    "gate_sha256": "26a0c9a6454340f92232e88ce75ad9ace86ddaf183470fbff88f0d1710815e05",
+    "expected": 32,
+    "final_evaluation": false,
+    "paired_seeds": [
+      7917,
+      15511,
+      29009,
+      90518592,
+      260995943,
+      980189404,
+      1833216338,
+      2028297465
+    ],
+    "origin": "cloud_retrain",
+    "expected_runs": 32,
+    "issues": [],
+    "pass": true
+  },
+  "pass": true
+}
