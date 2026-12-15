@@ -1,0 +1,16 @@
+{
+  "status": "PASS_WITH_SKIPS",
+  "base_main": "2823f04",
+  "pr23_head": "bdf658492702a8f60b491084c946bb21d77a9c85",
+  "command": "python -X utf8 -m pytest tests -q",
+  "passed": 332,
+  "skipped": 15,
+  "failed": 0,
+  "subtests_passed": 14,
+  "duration_seconds": 78.32,
+  "warnings": [
+    "Expected duplicate ZIP member fault-injection warning",
+    "Tensor-to-scalar requires_grad warning"
+  ],
+  "scope": "CPU integration suite. Skipped checks are not counted as passes. No new GPU run."
+}

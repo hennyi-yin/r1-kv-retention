@@ -1,0 +1,198 @@
+{
+  "schema": "t1-supp-queue-v1",
+  "scope": "twenty new trainings only; no supplementary final",
+  "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+  "matrix_sha256": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+  "acceptance_sha256": "4e332961483dc59b30d67394078f41a7680af0ecb6657ce3c730b376b95531a9",
+  "wrapper_bindings": {
+    "artifacts/t2_supp_20261210/training_matrix.json": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+    "artifacts/t2_supp_20261210/analysis_spec.json": "96824cb4e7269a84bb9a6c9e94eab02ee28a595ef3b4e53cfcb8a7af9d79c11d",
+    "artifacts/t3_supp/spec.json": "1414a634ee107494207704c6d901db4b30ef77242416706d1c3c50e33d77117b",
+    "tools/t2_supp_train.py": "0cd3cffa20231fb317879ae47ff94e12452e69d521f642e2d43ad9a3100e91a6",
+    "tools/t2_supp_design.py": "d05f98cec7a26ec8328b7b67b5b274126d0cf70da80176574c1780a48c910be2",
+    "tools/t2_supp_stats.py": "e4b95eb5b50ce348f52a903707de2fdefbb9997cb6f949735907507a31f934e0"
+  },
+  "queue_driver_sha256": "f503edd5bb81284fead231d9978735d632c3af2f3062971e78bcccfc3e1f9cf4",
+  "jobs": [
+    {
+      "run_id": "v3-main-fixed-s90518592",
+      "seed": 90518592,
+      "group": "fixed",
+      "config_path": "configs/t2/supp_20261210/v3-main-fixed-s90518592.json",
+      "config_sha256": "ed935a5c2ca0b1efcaf7223cf8f8aafd1c2998e20fb1a025bf7c62034a286019",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-episode_random-s90518592",
+      "seed": 90518592,
+      "group": "episode_random",
+      "config_path": "configs/t2/supp_20261210/v3-main-episode_random-s90518592.json",
+      "config_sha256": "93d0e67cac26f8d54087d7f80f45d854f257b2b83854d3dc62a332fd380d38f2",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-shock-s90518592",
+      "seed": 90518592,
+      "group": "shock",
+      "config_path": "configs/t2/supp_20261210/v3-main-shock-s90518592.json",
+      "config_sha256": "0ae1861546a1d747d9802356bbc19eaa03989e244b0f6629bb22430d63af242e",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-ablation-shock-s90518592",
+      "seed": 90518592,
+      "group": "projection_masked",
+      "config_path": "configs/t2/supp_20261210/v3-ablation-shock-s90518592.json",
+      "config_sha256": "79d50bff104dfc18f80caa0153ff69a75343ee1b044326fb24baccad3bdd57d3",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-fixed-s260995943",
+      "seed": 260995943,
+      "group": "fixed",
+      "config_path": "configs/t2/supp_20261210/v3-main-fixed-s260995943.json",
+      "config_sha256": "c6e17dd37882afea5d17e2267cc5708ef39dae1cce2564103926834c2e318f5a",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-episode_random-s260995943",
+      "seed": 260995943,
+      "group": "episode_random",
+      "config_path": "configs/t2/supp_20261210/v3-main-episode_random-s260995943.json",
+      "config_sha256": "5c0d7168e21c26c4e88093bb04a2be28ed21cd3b1c28a120ad9f7c6e854847a8",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-shock-s260995943",
+      "seed": 260995943,
+      "group": "shock",
+      "config_path": "configs/t2/supp_20261210/v3-main-shock-s260995943.json",
+      "config_sha256": "19059b64408b493ea217528d20a865629b891ac285c5fd5becf1b19219add9dd",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-ablation-shock-s260995943",
+      "seed": 260995943,
+      "group": "projection_masked",
+      "config_path": "configs/t2/supp_20261210/v3-ablation-shock-s260995943.json",
+      "config_sha256": "0c622ce8845fc86c25f79d6729baad3467e1d5c80ed80f021cbe3206bdf9c923",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-fixed-s2028297465",
+      "seed": 2028297465,
+      "group": "fixed",
+      "config_path": "configs/t2/supp_20261210/v3-main-fixed-s2028297465.json",
+      "config_sha256": "d34288035527786ad73eccbc361742f089c1696cc00b3312e115f42008df19d0",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-episode_random-s2028297465",
+      "seed": 2028297465,
+      "group": "episode_random",
+      "config_path": "configs/t2/supp_20261210/v3-main-episode_random-s2028297465.json",
+      "config_sha256": "b297058620f32ac369236aaf30a08aeef3165871ac2c33acf31384dd0cac6ea1",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-shock-s2028297465",
+      "seed": 2028297465,
+      "group": "shock",
+      "config_path": "configs/t2/supp_20261210/v3-main-shock-s2028297465.json",
+      "config_sha256": "d8a5dcb6d4ba2fae545be82f6dd116221f5f305061af2ba3e5eb28de8404203f",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-ablation-shock-s2028297465",
+      "seed": 2028297465,
+      "group": "projection_masked",
+      "config_path": "configs/t2/supp_20261210/v3-ablation-shock-s2028297465.json",
+      "config_sha256": "6375e4ffad3223eccc57d4f570ed2a4eed44ebe0c08b6215871a9fe1ae38e0e2",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-fixed-s1833216338",
+      "seed": 1833216338,
+      "group": "fixed",
+      "config_path": "configs/t2/supp_20261210/v3-main-fixed-s1833216338.json",
+      "config_sha256": "a0dc41d1cd8bdcde9d12d426266e426714e91aedadac6721317d541c980ff00d",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-episode_random-s1833216338",
+      "seed": 1833216338,
+      "group": "episode_random",
+      "config_path": "configs/t2/supp_20261210/v3-main-episode_random-s1833216338.json",
+      "config_sha256": "b6b110c2355da31a29b6afed4353d04466e453b958dac98712085d047b237cee",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-shock-s1833216338",
+      "seed": 1833216338,
+      "group": "shock",
+      "config_path": "configs/t2/supp_20261210/v3-main-shock-s1833216338.json",
+      "config_sha256": "5fe600b24207fa0b1b8407b9d64997ff2758d88ff2096072ffdb01389be34426",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-ablation-shock-s1833216338",
+      "seed": 1833216338,
+      "group": "projection_masked",
+      "config_path": "configs/t2/supp_20261210/v3-ablation-shock-s1833216338.json",
+      "config_sha256": "233943d93eb59f613a9c1317ad55b480e8a0dfd96bce6eaac9b594effa67913a",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-fixed-s980189404",
+      "seed": 980189404,
+      "group": "fixed",
+      "config_path": "configs/t2/supp_20261210/v3-main-fixed-s980189404.json",
+      "config_sha256": "9c7d7293d9774b8e45d28de812b767c1595492927e955a8233126a4995dda55c",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-episode_random-s980189404",
+      "seed": 980189404,
+      "group": "episode_random",
+      "config_path": "configs/t2/supp_20261210/v3-main-episode_random-s980189404.json",
+      "config_sha256": "73eb78f397f040fc724a8629b5fdd669326de731d9fac953784c3b67d8d071ae",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-main-shock-s980189404",
+      "seed": 980189404,
+      "group": "shock",
+      "config_path": "configs/t2/supp_20261210/v3-main-shock-s980189404.json",
+      "config_sha256": "02b92413b37f936ac190514b826e0f458ea2b4f4f190fd2c2fdf78bed3c39481",
+      "updates": 48,
+      "rollouts": 1536
+    },
+    {
+      "run_id": "v3-ablation-shock-s980189404",
+      "seed": 980189404,
+      "group": "projection_masked",
+      "config_path": "configs/t2/supp_20261210/v3-ablation-shock-s980189404.json",
+      "config_sha256": "47ba3531eb836cf5d53ceadad68a64e4d184f2aa3a3d5808d7e5b40633a366b8",
+      "updates": 48,
+      "rollouts": 1536
+    }
+  ]
+}
