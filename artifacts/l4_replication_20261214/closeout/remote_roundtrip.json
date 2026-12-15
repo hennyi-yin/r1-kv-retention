@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "asset_id": 886340307,
+  "release_id": 483630330,
+  "server_digest": "sha256:44ce1fffe0aa0175242a4db48ed00faace403bc0cf390731733a752a46931b60",
+  "downloaded_sha256": "44ce1fffe0aa0175242a4db48ed00faace403bc0cf390731733a752a46931b60",
+  "bytes": 95273211,
+  "raw_rows_rescored": 41664,
+  "scoring_disagreements": 0,
+  "verified_at_new_york": "2026-12-15T12:40:02.489019-05:00",
+  "entry_point": "python tools/t2_l4_review.py --fetch --output OUTPUT",
+  "repository_collaborator_access_verified": true,
+  "public_release_published": false
+}

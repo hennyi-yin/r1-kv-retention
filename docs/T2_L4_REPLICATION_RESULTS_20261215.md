@@ -111,10 +111,10 @@ masked在ID验证上较高，而final均值低于full shock，说明选择集诊
 
 ## 6. T1/T3的CPU复核入口
 
-科学数据包已在本地生成并完成SHA及逐条复核。上传到协作者draft release被自动审批拦截，
-原因是文档/PR授权未明确覆盖完整预测、输入及标签的共享范围；已另外请求owner批准。
-在批准前，PR提供轻量日志、统计和本地复核记录；T1/T3逐行独立复核仍需获授权的数据交接。
-共享状态、包SHA及获批后的下载入口统一记录在交付清单与PR正文。
+科学数据包经owner单独批准，已上传到[协作者草稿Release](https://github.com/hennyi-yin/r1-kv-retention/releases/tag/untagged-021d0bb37b43b0cd9f42)，
+未公开发布。具有该仓库相应权限的协作者（包括T1/T3，不限二人）可以下载。
+GitHub服务端digest与本地SHA一致；已用下述获取入口下载同一包并完成41664行CPU复算，分歧0。
+共享范围、包SHA及稳定asset API入口记录在交付清单与PR正文。
 包内保留全部raw/scored、输入/标签、计划、索引和源码重建材料；云账户/网络信息及认证日志不发布。
 大体积预测不进入Git历史。训练完整checkpoint/journal仍在原恢复交付中，T1可核对其原始SHA。
 
@@ -122,7 +122,7 @@ Python3.11+，统计/获取/绘图使用NumPy、requests、Matplotlib。统计�
 运行完整现有策略测试另需项目依赖与CPU PyTorch：
 
 ```bash
-# 仅在交付清单出现已获批的api_url后：协作者可获取draft附件并直接复核
+# 先checkout本PR #25；已有GitHub凭证的协作者可获取draft附件并直接复核
 python tools/t2_l4_review.py --fetch --output results/l4_peer_review/independent_review.json
 # 或对已经下载的同一包复核，无需网络
 python tools/t2_l4_review.py --archive /path/to/r1-l4-scientific-review-20261215.tgz \

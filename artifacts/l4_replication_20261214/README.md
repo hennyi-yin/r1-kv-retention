@@ -24,10 +24,10 @@ The training receipt predates final authorization: its `final_evaluation_run: fa
 `final_acceptance.json` record authorization and completion of the distinct L4 final.
 
 The prepared scientific review package contains all final inputs/labels, raw/scored predictions,
-run config, exact plans/indexes and execution-source reconstruction material. Upload to a companion
-draft release is **pending explicit owner approval** after automatic review rejected raw-data sharing
-under the documentation/PR authorization alone. Until then, the package remains local; peer reviewers
-need an authorized handoff for row-level replication. No scientific row or full-cache failure was excluded.
+run config, exact plans/indexes and execution-source reconstruction material. The owner separately
+approved sharing it with repository collaborators through the companion **draft** release. Upload,
+server SHA verification, and an authenticated download/full CPU re-audit all passed. The release is
+not publicly published. No scientific row or full-cache failure was excluded.
 Cloud account/network/session metadata and authentication logs are not included.
 
 ```bash

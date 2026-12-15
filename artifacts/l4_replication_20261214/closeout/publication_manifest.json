@@ -7,7 +7,11 @@
     "name": "r1-l4-scientific-review-20261215.tgz",
     "sha256": "44ce1fffe0aa0175242a4db48ed00faace403bc0cf390731733a752a46931b60",
     "bytes": 95273211,
-    "distribution": "LOCAL_ONLY_PENDING_EXPLICIT_RAW_DATA_SHARING_APPROVAL"
+    "distribution": "COLLABORATOR_DRAFT_RELEASE_UPLOADED",
+    "api_url": "https://api.github.com/repos/hennyi-yin/r1-kv-retention/releases/assets/886340307",
+    "browser_download_url": "https://github.com/hennyi-yin/r1-kv-retention/releases/download/untagged-021d0bb37b43b0cd9f42/r1-l4-scientific-review-20261215.tgz",
+    "asset_id": 886340307,
+    "server_digest": "sha256:44ce1fffe0aa0175242a4db48ed00faace403bc0cf390731733a752a46931b60"
   },
   "original_return_archive_sha256": "52459bef6f7b8718b4772f33a65d54f0a57410d63fcfceef2a47ee08de5ed761",
   "files": {
@@ -50,9 +54,14 @@
   },
   "excluded": "Cloud session/account/network metadata and operational authentication logs. No scientific predictions, cases or outcomes filtered.",
   "sharing_status": {
-    "uploaded": false,
-    "approval": "requested separately; not yet granted",
-    "reason": "Automatic approval rejected creating a draft release for full raw predictions/inputs/labels under documentation-and-PR authorization alone",
-    "intended_recipients": "repository collaborators with draft-release access, including T1/T3"
+    "uploaded": true,
+    "approval": "Explicit user reply: 批准上传到协作者可访问的草稿 Release",
+    "recorded_utc": "2026-12-15T17:39:43.261027+00:00",
+    "recipient_scope": "Repository collaborators with draft-release access, including T1/T3; not restricted to those two",
+    "release_id": 483630330,
+    "release_url": "https://github.com/hennyi-yin/r1-kv-retention/releases/tag/untagged-021d0bb37b43b0cd9f42",
+    "draft": true,
+    "public_release_published": false,
+    "prior_automatic_rejection": "Resolved by separate explicit raw-data-sharing approval before upload"
   }
 }
