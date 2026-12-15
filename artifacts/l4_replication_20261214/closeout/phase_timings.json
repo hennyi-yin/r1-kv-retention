@@ -1,0 +1,42 @@
+{
+  "cpu_bindings": {
+    "returncode": 0,
+    "seconds": 13.280873749000008
+  },
+  "training_before": {
+    "returncode": 0,
+    "seconds": 9.730982097999998
+  },
+  "materialize": {
+    "returncode": 0,
+    "seconds": 16.914339760999994
+  },
+  "original_guard": {
+    "returncode": 1,
+    "seconds": 28.171354297000008
+  },
+  "preflight": {
+    "returncode": 0,
+    "seconds": 17.299241026999994
+  },
+  "inference": {
+    "returncode": 0,
+    "seconds": 46014.143469259994
+  },
+  "score": {
+    "returncode": 0,
+    "seconds": 31.782470878999447
+  },
+  "check": {
+    "returncode": 0,
+    "seconds": 19.442296439003258
+  },
+  "training_after": {
+    "returncode": 0,
+    "seconds": 5.642864728004497
+  },
+  "analysis": {
+    "returncode": 0,
+    "seconds": 27.05665309399774
+  }
+}

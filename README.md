@@ -1,5 +1,13 @@
 # R1 — RL for KV Retention under Time-Varying Memory Budgets
 
+**T2 closeout, Dec 15:** the independent homogeneous L4 replication completed **32 training runs**
+and **41,664 final evaluations**, with a full raw-prediction re-score and exact-test re-audit.
+All three supplementary primary comparisons remain **not established**. See
+[T2 method and claim boundaries](docs/T2_METHOD_AND_CLOSEOUT_20261215.md),
+[training/ablation/final results and CPU review commands](docs/T2_L4_REPLICATION_RESULTS_20261215.md),
+and the [review-package manifest](artifacts/l4_replication_20261214/closeout/publication_manifest.json).
+This is separate from the original three-seed experiment; T1/T3 peer review and the shared paper remain open.
+
 **T1 delivery, Dec 9:** all **15 formal runs**, **20,544 final predictions** and **1,070 trained-system-cost episodes** are complete and audited. Fresh re-scoring is byte-identical; full coverage passes. See the [T1 completion and systems report](docs/T1_FINAL_DELIVERY.md), [reproduction commands](docs/T1_REPRODUCTION.md), [manifest](artifacts/t1_delivery_20261209/manifest.json) and [raw release assets](https://github.com/hennyi-yin/r1-kv-retention/releases/tag/t1-v31-delivery-20261209). T2/T3 scientific analyses and the final paper remain separate work.
 
 The dated implementation notes below are historical snapshots; their pending GPU counts do not describe the completed T1 execution above.

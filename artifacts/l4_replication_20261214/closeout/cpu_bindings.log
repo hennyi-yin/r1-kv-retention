@@ -1,0 +1,12 @@
+test_authorization_and_immutable_decisions_reject_before_native_load (test_l4_replication_binding.BindingTests.test_authorization_and_immutable_decisions_reject_before_native_load) ... ok
+test_changed_jobs_rejected_even_with_valid_plan (test_l4_replication_binding.BindingTests.test_changed_jobs_rejected_even_with_valid_plan) ... ok
+test_import_leaves_original_runner_unmodified (test_l4_replication_binding.BindingTests.test_import_leaves_original_runner_unmodified) ... ok
+test_recomputed_identity_cannot_change_or_unpin_a_checkpoint (test_l4_replication_binding.BindingTests.test_recomputed_identity_cannot_change_or_unpin_a_checkpoint) ... ok
+test_tampered_plan_rejected_by_all_executable_commands_before_assets_or_inference (test_l4_replication_binding.BindingTests.test_tampered_plan_rejected_by_all_executable_commands_before_assets_or_inference) ... ok
+test_valid_derivation_preserves_jobs_and_all_32_exact_pins (test_l4_replication_binding.BindingTests.test_valid_derivation_preserves_jobs_and_all_32_exact_pins) ... ok
+test_wrapper_source_change_rejects_plan (test_l4_replication_binding.BindingTests.test_wrapper_source_change_rejects_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.541s
+
+OK

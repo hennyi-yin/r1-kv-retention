@@ -1,0 +1,23 @@
+{
+  "plan_id": "sha256:8f6384790503ca8f6dc94b8f43ee63ac450a8d1dfd645a8d8a66060c163c5c2d",
+  "purpose": "final",
+  "jobs": 41664,
+  "cases": 192,
+  "sources_match_plan": true,
+  "checkpoints": {
+    "resolved": 32,
+    "pending": [],
+    "paired_seeds": [
+      7917,
+      15511,
+      29009,
+      90518592,
+      260995943,
+      980189404,
+      1833216338,
+      2028297465
+    ],
+    "distinct_training_sources": 1
+  },
+  "status": "ready"
+}
