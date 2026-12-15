@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "command": "python -m pytest tests/test_l4_replication_binding.py tests/test_t3_supp.py tests/test_t3_supp_eval.py -q",
+  "passed": 59,
+  "skipped": 1,
+  "skipped_reason": "Pinned tokenizer unavailable on local CPU machine; frozen final materialization must verify it on the destination before inference.",
+  "duration_seconds": 21.37,
+  "new_adapter_tests": 7,
+  "mutation_probes": [
+    "authorization byte hash",
+    "analysis spec, training matrix, statistics, data spec, data freeze and parent plan",
+    "changed wrapper source",
+    "changed or null checkpoint pin even with recomputed plan identity",
+    "changed job matrix",
+    "rejection by preflight/run/score/check/analyze before model or checkpoint access",
+    "original runner import remains unmodified"
+  ],
+  "final_cases_materialized_locally": false,
+  "formal_final_run": false
+}
