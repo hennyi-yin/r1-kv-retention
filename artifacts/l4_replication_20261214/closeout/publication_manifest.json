@@ -7,7 +7,7 @@
     "name": "r1-l4-scientific-review-20261215.tgz",
     "sha256": "44ce1fffe0aa0175242a4db48ed00faace403bc0cf390731733a752a46931b60",
     "bytes": 95273211,
-    "distribution": "collaborator draft release pending upload"
+    "distribution": "LOCAL_ONLY_PENDING_EXPLICIT_RAW_DATA_SHARING_APPROVAL"
   },
   "original_return_archive_sha256": "52459bef6f7b8718b4772f33a65d54f0a57410d63fcfceef2a47ee08de5ed761",
   "files": {
@@ -48,5 +48,11 @@
     "results/l4_replication_20261214/training_after.log": "8aa3b7a28599a4f2005c6e90457c1ceabb33a2b0c4e04ba115e4a2a32f1247fe",
     "results/l4_replication_20261214/training_before.log": "8aa3b7a28599a4f2005c6e90457c1ceabb33a2b0c4e04ba115e4a2a32f1247fe"
   },
-  "excluded": "Cloud session/account/network metadata and operational authentication logs. No scientific predictions, cases or outcomes filtered."
+  "excluded": "Cloud session/account/network metadata and operational authentication logs. No scientific predictions, cases or outcomes filtered.",
+  "sharing_status": {
+    "uploaded": false,
+    "approval": "requested separately; not yet granted",
+    "reason": "Automatic approval rejected creating a draft release for full raw predictions/inputs/labels under documentation-and-PR authorization alone",
+    "intended_recipients": "repository collaborators with draft-release access, including T1/T3"
+  }
 }

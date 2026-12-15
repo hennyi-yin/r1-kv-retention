@@ -23,15 +23,20 @@ The training receipt predates final authorization: its `final_evaluation_run: fa
 `final_release_authorized: false` describe that earlier checkpoint. The later `release.json` and
 `final_acceptance.json` record authorization and completion of the distinct L4 final.
 
-The companion **draft** release contains all final inputs/labels, raw/scored predictions, run config,
-exact plans/indexes and execution-source reconstruction material. It is accessible to repository
-collaborators before publication. No scientific row or full-cache failure was excluded.
+The prepared scientific review package contains all final inputs/labels, raw/scored predictions,
+run config, exact plans/indexes and execution-source reconstruction material. Upload to a companion
+draft release is **pending explicit owner approval** after automatic review rejected raw-data sharing
+under the documentation/PR authorization alone. Until then, the package remains local; peer reviewers
+need an authorized handoff for row-level replication. No scientific row or full-cache failure was excluded.
 Cloud account/network/session metadata and authentication logs are not included.
 
 ```bash
 python tools/t2_l4_review.py --fetch --output results/l4_peer_review/review.json
 python tools/t2_l4_report.py --output results/l4_peer_review/report
 ```
+
+`--fetch` is enabled only after an approved asset API URL is recorded in the manifest. Otherwise
+use `--archive` with an authorized copy; no download or credential lookup occurs for an unshared asset.
 
 Reviewers should check `docs/T2_L4_REPLICATION_RESULTS_20261215.md` and
 `docs/T2_METHOD_AND_CLOSEOUT_20261215.md`. All three primary claims remain not established;

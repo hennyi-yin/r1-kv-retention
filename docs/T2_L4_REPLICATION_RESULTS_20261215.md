@@ -111,8 +111,10 @@ masked在ID验证上较高，而final均值低于full shock，说明选择集诊
 
 ## 6. T1/T3的CPU复核入口
 
-科学数据包随本PR的协作者draft release提供；具体下载入口和SHA见上面的交付清单及PR正文。
-draft不代表原始科学结果仍未完成；它用于在T1/T3复核前限制发布范围。
+科学数据包已在本地生成并完成SHA及逐条复核。上传到协作者draft release被自动审批拦截，
+原因是文档/PR授权未明确覆盖完整预测、输入及标签的共享范围；已另外请求owner批准。
+在批准前，PR提供轻量日志、统计和本地复核记录；T1/T3逐行独立复核仍需获授权的数据交接。
+共享状态、包SHA及获批后的下载入口统一记录在交付清单与PR正文。
 包内保留全部raw/scored、输入/标签、计划、索引和源码重建材料；云账户/网络信息及认证日志不发布。
 大体积预测不进入Git历史。训练完整checkpoint/journal仍在原恢复交付中，T1可核对其原始SHA。
 
@@ -120,7 +122,7 @@ Python3.11+，统计/获取/绘图使用NumPy、requests、Matplotlib。统计�
 运行完整现有策略测试另需项目依赖与CPU PyTorch：
 
 ```bash
-# 已配置GitHub凭证的协作者可获取draft附件并直接复核
+# 仅在交付清单出现已获批的api_url后：协作者可获取draft附件并直接复核
 python tools/t2_l4_review.py --fetch --output results/l4_peer_review/independent_review.json
 # 或对已经下载的同一包复核，无需网络
 python tools/t2_l4_review.py --archive /path/to/r1-l4-scientific-review-20261215.tgz \
@@ -140,5 +142,5 @@ PNG字节可能随绘图库平台变化，数值及统计语义应一致。
 
 T1复核运行/训练/资源口径；T3复核评分、三项检验及论文措辞。通过后合并，论文提交仍需共同验收。
 
-本次完整CPU回归在锁定分词器及SHA验证后的SQuAD缓存下为**340 passed、0 skipped**；
+本次完整CPU回归在锁定分词器及SHA验证后的SQuAD缓存下为**341 passed、0 skipped**；
 唯一warning来自重复ZIP故障注入。见[本轮测试记录](../artifacts/l4_replication_20261214/closeout/cpu_review_tests.json)。

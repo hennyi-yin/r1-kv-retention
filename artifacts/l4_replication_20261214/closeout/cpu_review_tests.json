@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "suite": "python -m pytest tests -q",
-  "passed": 340,
+  "passed": 341,
   "skipped": 0,
   "failed": 0,
-  "duration_seconds": 59.4,
+  "duration_seconds": 58.49,
   "warnings": [
     "Expected duplicate-ZIP fault-injection warning"
   ],
@@ -25,10 +25,11 @@
   "source_sha256": {
     "scripts/t3_l4_replication.py": "d0e79d808147273c6277518eea522695ed37275a2e6bc10693f7c8a3cee2fbda",
     "tests/test_l4_replication_binding.py": "7ed253fd513f7a627473ebab4f72cd57383250e0690ec02e10b0a686d537827c",
-    "tests/test_t2_l4_closeout.py": "fd6e4aa36cb4c3f991ea5f17b0f0529cee3821f510a5cc709291ec0f80528bae",
-    "tools/t2_l4_review.py": "a68a1c2d3218d6addf3b6c555ce57a3cf8c68430a10311fd2fc3bacc01a6b64e",
+    "tests/test_t2_l4_closeout.py": "a247b2afbea97c9f95ddc4853f4d5513438b23e4a1a0fbd6615c11b6d7054a0d",
+    "tools/t2_l4_review.py": "8cebdafe77dcee6035060785d99a4a837f5c72c28354d74d0abb8758e285de44",
     "tools/t2_l4_report.py": "618e8dc89bab36168cbb059951bdad8de108d083b6357a59a624f0591154662c"
   },
-  "log_sha256": "fdd42e6e0f495bd6735ef28bbe3dce2db035c48a6c14252c214f987c6b58e584",
-  "historical_missing_asset_failures_resolved": true
+  "log_sha256": "e92cea9936b6cde48388ed46fdd80fa4764ca4337c8220dbf4616e091eb3bb4e",
+  "historical_missing_asset_failures_resolved": true,
+  "raw_package_remote_sharing": "pending explicit owner approval; no release or raw upload performed"
 }

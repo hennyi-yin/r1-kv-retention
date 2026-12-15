@@ -108,6 +108,12 @@ def test_fetch_rejects_unexpected_credential_destination(tmp_path, monkeypatch):
         R.fetch(tmp_path)
 
 
+def test_unshared_raw_package_fails_before_authentication(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, 'load', lambda _: {'scientific_review_archive': {}})
+    with pytest.raises(ValueError, match='pending owner approval'):
+        R.fetch(tmp_path)
+
+
 def test_fetch_accepts_verified_cache_without_network_and_preserves_wrong_file(tmp_path, monkeypatch):
     p = tmp_path / 'review.tgz'
     p.write_bytes(b'cached review')

@@ -92,6 +92,8 @@ def fetch(folder):
     manifest = load(PUBLIC / 'publication_manifest.json')
     asset = manifest['scientific_review_archive']
     url = asset.get('api_url', '')
+    if not url:
+        raise ValueError('Raw scientific package sharing is pending owner approval; use --archive after an authorized local handoff')
     if re.fullmatch(r'https://api\.github\.com/repos/hennyi-yin/r1-kv-retention/releases/assets/[0-9]+', url) is None:
         raise ValueError('A verified repository release-asset API URL is required')
     folder.mkdir(parents=True, exist_ok=True)
