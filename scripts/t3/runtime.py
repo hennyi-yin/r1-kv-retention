@@ -27,7 +27,8 @@ from r1_feasibility import cache_bytes, compact, forward  # noqa: E402
 from .common import BLOCK_TOKENS, CHUNK_TOKENS, RECENT_WINDOW, RUNTIME_VERSION, SINK_TOKENS, context_hash, obj_hash  # noqa: E402
 from .schedules import capacities  # noqa: E402
 
-CONSTRAINED = ["sink_recent", "k_norm", "k_norm_min_diag", "random", "rl", "position_prior", "oracle"]
+CONSTRAINED = ["sink_recent", "k_norm", "k_norm_min_diag", "random", "rl", "position_prior", "oracle",
+               "instruction_query"]
 # Baselines driven by fixed per-block keep scores (t3.baselines): the position prior is fitted on train labels
 # only; the oracle reads the case's own labels and is a privileged reference, never a constrained competitor.
 SCORED = ["position_prior", "oracle"]
@@ -117,10 +118,21 @@ class Episode:
         from t2.eviction import evict
         before = len(self.pos)
         collected = []
+        scores, probe_ms = (self.block_scores if self.method in SCORED else self.policy), 0.0
+        if self.method == "instruction_query":
+            # Exploratory, training-free: re-read the prefix instruction and keep what it attends to (t3.instruction_query).
+            from .instruction_query import keep_scores
+            _sync()
+            probe_start = time.perf_counter()
+            scores = keep_scores(self.model, self.cache, self.pos, self.case["prefix_ids"], self.forward_fn,
+                                 -(-len(self.case["prefix_ids"]) // BLOCK_TOKENS))
+            _sync()
+            probe_ms = (time.perf_counter() - probe_start) * 1000
         self.pos, _, _, dropped = evict(self.cache, self.pos, cap,
             {"sink_recent": "recent", "k_norm": "norm_max", "k_norm_min_diag": "norm",
-             "random": "random", "rl": "policy", "position_prior": "scores", "oracle": "scores"}[self.method],
-            self.block_scores if self.method in SCORED else self.policy, False, self.rng, delta,
+             "random": "random", "rl": "policy", "position_prior": "scores", "oracle": "scores",
+             "instruction_query": "scores"}[self.method],
+            scores, False, self.rng, delta,
             history_features=getattr(self.policy, "history_features", True), diagnostics=collected,
             synchronize=_sync, capture_candidates=self.record_candidates)
         self.deleted.update(dropped)
@@ -135,7 +147,7 @@ class Episode:
                 step["candidate_blocks"] = event["candidate_blocks"]
                 if "candidate_k_scores" in event: step["candidate_k_scores"] = event["candidate_k_scores"]
             steps.append(step)
-        selection = sum(e["policy_ms"] for e in collected)
+        selection = sum(e["policy_ms"] for e in collected) + probe_ms
         compaction = sum(e["compaction_ms"] for e in collected)
         self.policy_ms += selection
         self.compaction_ms += compaction
