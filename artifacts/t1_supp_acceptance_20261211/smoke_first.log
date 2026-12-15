@@ -1,0 +1,8 @@
+C:\Users\25696\.codex\worktrees\supp-review\r1-kv-retention\scripts\t2v3\training.py:61: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  if any(not torch.isfinite(p).all() for p in policy.state_dict().values()) or not -4 <= float(policy.log_tau) <= 2:
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 126.25it/s]
+219 jobs, 0 already complete, 31 to run now
+{"done": 30, "of": 31, "failed": 0, "job": "main:fixed:s7917:best", "trajectory": "twin_s8", "status": "ok", "ms": 841}
+{"done": 31, "of": 31, "failed": 0, "job": "main:fixed:s15511:best", "trajectory": "twin_s8", "status": "ok", "ms": 829}

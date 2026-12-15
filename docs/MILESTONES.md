@@ -1,5 +1,7 @@
 # R1 Task Packages and Milestones
 
+**T1 closeout peer review, Dec 15:** fresh authenticated raw-package review reproduces all 41,664 scores and accepted checkpoint pins with zero disagreements. Training recovery lineage and execution receipts reviewed. See [T1 review](T1_CLOSEOUT_REVIEW_20261215.md) and [submission requirements and remaining items](SUBMISSION_READINESS_20261215.md).
+
 **T2 closeout, Dec 15:** the independent homogeneous L4 replication completed **32/32 training runs**,
 **1,536 committed updates** and **41,664/41,664 final jobs**. Raw re-scoring, coverage and independent
 integer paired-seed/Holm re-analysis pass. The three supplementary superiority comparisons remain

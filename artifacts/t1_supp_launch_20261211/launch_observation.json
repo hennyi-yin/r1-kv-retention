@@ -1,0 +1,18 @@
+{
+  "scope": "observed supplementary training launch; not completion",
+  "observed_unix": 1797031534.195104,
+  "queue_status": "running",
+  "queue_pid": 29000,
+  "first_run": "v3-main-fixed-s90518592",
+  "training_process_pid": 41652,
+  "committed_updates_observed": 3,
+  "latest_update_sha256_verified": "a50af8e8d6982da27e777921de3c4c6c87ad2d83a36acbb74d9ff6f2d7bdb44a",
+  "completed_runs": 0,
+  "planned_runs": 20,
+  "launch_code_commit": "6f53c861acf0534399960e7cf985c74e1ca9fa36",
+  "accepted_main": "dbaf831d99b4ed9bb5aedbd21a1b0d408211c226",
+  "matrix_sha256": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+  "training_freeze_sha256": "5582ed1a75747332d28f43a9a0ef92607deb8d0ea0e2291cff8803f252c2af64",
+  "supplementary_final_executed": false,
+  "live_status_path": "C:\\Users\\25696\\.codex\\worktrees\\supp-review\\r1-kv-retention\\results\\t1_supp_formal_20261211\\execution.json"
+}

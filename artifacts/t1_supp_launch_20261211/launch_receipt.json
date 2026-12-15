@@ -1,0 +1,19 @@
+{
+  "scope": "T1 supplementary launch after merged dependency acceptance",
+  "pass": true,
+  "accepted_main": "dbaf831d99b4ed9bb5aedbd21a1b0d408211c226",
+  "dependency_heads": {
+    "21": "fe218ce9265ea1c6ba1de2527eb3add73facaf50",
+    "22": "13b87bec6e06f75ac6c98fb347b9e279f6dae51e"
+  },
+  "matrix_sha256": "1a756272b0edc9f0d47984842d0beae21a8c94c25d74db28c4af415ca2659a09",
+  "gate_sha256": "d5da1224fa1f926c13c82385a3c1e6112454116982f152528e7cdd93896920e0",
+  "acceptance_sha256": "4e332961483dc59b30d67394078f41a7680af0ecb6657ce3c730b376b95531a9",
+  "training_freeze_sha256": "5582ed1a75747332d28f43a9a0ef92607deb8d0ea0e2291cff8803f252c2af64",
+  "new_training_jobs": 20,
+  "optimizer_updates": 960,
+  "rollouts": 30720,
+  "final_evaluation_authorized": false,
+  "runtime_scope": "RTX 5070 CUDA BF16; unchanged T2 training and ID-only checkpoint selection",
+  "queue_driver_sha256": "141e94ac33121bb254104271d08b77c73ebd5afd2eadcfce58c045c7a7d08a3a"
+}
